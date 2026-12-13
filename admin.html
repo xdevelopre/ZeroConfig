@@ -60,6 +60,18 @@ h1,h2,h3,h4,b,strong,button,input,select,textarea{font-family:"Vazirmatn","Inter
 @media(max-width:980px){.admin-layout{grid-template-columns:1fr}.admin-menu{position:static}.admin-menu{display:flex;overflow:auto;gap:5px}.admin-menu a{white-space:nowrap}.overview-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.container{width:calc(100% - 24px)}.page{padding-top:15px;padding-bottom:calc(45px + env(safe-area-inset-bottom))}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat b{font-size:20px}.overview-grid{grid-template-columns:1fr}.day-row{grid-template-columns:68px minmax(50px,1fr) 105px;gap:7px}.admin-top .container{gap:9px}.admin-brand{font-size:13px}.admin-brand img{width:46px;height:32px}.admin-top .btn{font-size:10px;padding:8px 10px}.panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style><style id="zc-interaction-polish">
+:where(button,.btn,.icon-btn,a){-webkit-tap-highlight-color:transparent}
+.zc-with-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.button-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(226,24,54,.28);outline-offset:3px}
+button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)}
+.admin-content section.active{animation:zcAdminSection .28s cubic-bezier(.2,.7,.2,1) both}
+.stat,.panel,.admin-menu a{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease}
+.zc-tap{animation:zcTap .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes zcTap{0%{transform:scale(1)}45%{transform:scale(.975)}100%{transform:scale(1)}}
+@keyframes zcAdminSection{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.admin-content section.active,.zc-tap{animation:none!important}}
 </style></head><body><div class="admin-top"><div class="container">
 <a class="admin-brand" href="index.html"><img alt="" width="53" height="36" src="data:image/webp;base64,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"><span>ZERO CONFIG<small>پنل مدیریت و تحلیل فروشگاه</small></span></a>
 <a class="btn btn-light" href="index.html">مشاهده فروشگاه</a></div></div><main class="container page"><section id="loginBox" class="auth-box"><h1 style="font-size:19px">ورود مدیر</h1><p class="product-desc">دسترسی فقط برای حساب‌های دارای نقش مدیر فعال است.</p><form id="loginForm"><div class="field"><label>ایمیل</label><input id="email" type="email" value="xdeveloper.com@gmail.com" required></div><div class="field"><label>رمز عبور</label><input id="password" type="password" required></div><button class="btn btn-red" style="width:100%">ورود امن</button><p class="msg" id="loginMsg"></p></form><div class="auth-recovery-actions"><button type="button" class="btn btn-light" id="resendConfirm">ارسال مجدد ایمیل تأیید</button><button type="button" class="btn btn-light" id="forgotPassword">بازیابی رمز عبور</button></div><p class="auth-recovery-note">پس از تأیید آدرس ایمیل، با رمز حساب مدیر وارد شوید.</p></section><div id="adminApp" hidden><div class="admin-overview-head"><div><h1>نمای کلی فروشگاه</h1><p>شاخص‌ها مستقیماً از پایگاه داده ZERO Config دریافت می‌شوند.</p></div><button class="btn btn-light" id="refreshAll" type="button">↻ به‌روزرسانی آمار</button></div>
@@ -93,6 +105,68 @@ h1,h2,h3,h4,b,strong,button,input,select,textarea{font-family:"Vazirmatn","Inter
 <section id="tab-security"><div class="panel"><h2>تغییر رمز مدیر</h2><form id="passwordForm"><div class="grid-2"><div class="field"><label>رمز فعلی</label><input id="currentPassword" type="password" required></div><div class="field"><label>رمز جدید</label><input id="newPassword" type="password" minlength="10" required></div></div><button class="btn btn-red">تغییر رمز</button><p class="msg" id="passwordMsg"></p></form></div></section>
 </div></div></div></main><script type="module">async function getSupabase(){if(!window.__zcSupabase)window.__zcSupabase=import('https://esm.sh/@supabase/supabase-js@2.49.1').then(({createClient})=>createClient('https://dutxglpthjdpyurycbuj.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dHhnbHB0aGpkcHl1cnljYnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQzNTMsImV4cCI6MjExMjcwMDM1M30.KANJhU70wJEh1pyVdW5cSqMCOj4a5FZ2lV-x3LxUPMM',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));return window.__zcSupabase}
 const supabase=await getSupabase();const $=s=>document.querySelector(s),fa=n=>Number(n||0).toLocaleString('fa-IR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'),money=(n,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:c==='IRR'?0:2}).format(Number(n||0)/(c==='IRR'?1:100));let user=null,products=[],orders=[],categories=[],reviews=[],builderSettings=null,analytics=null,orderChannel=null,analyticsRefreshTimer=null;
+
+/* Inline SVG controls: icon-only decoration, never inject user-provided markup. */
+const zcAdminIconPaths={
+ login:'<path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>',
+ logout:'<path d="M14 17l5-5-5-5"/><path d="M19 12H7"/><path d="M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/>',
+ save:'<path d="M5 3h12l4 4v14H3V3z"/><path d="M7 3v6h10V3M7 21v-7h10v7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ edit:'<path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4z"/><path d="m14.8 5.7 3.5 3.5"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/><path d="M6 6V4h12"/>',
+ refresh:'<path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/>',
+ shield:'<path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9 2 2-3 3 2 2-3 3-2-2-2 2"/>'
+};
+function zcAdminIcon(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('button-icon');
+ svg.innerHTML=zcAdminIconPaths[name]||zcAdminIconPaths.check;return svg;
+}
+function zcAdminButtonName(button){
+ const label=(button.textContent||'').trim();
+ if(button.matches('#logout')||label.includes('خروج'))return 'logout';
+ if(button.matches('#refreshAll')||label.includes('به‌روزرسانی'))return 'refresh';
+ if(button.matches('#forgotPassword')||label.includes('بازیابی'))return 'key';
+ if(button.matches('#resendConfirm'))return 'send';
+ if(button.matches('#loginForm button')||label.includes('ورود امن'))return 'login';
+ if(button.matches('#resetProduct,#categoryReset')||label.includes('فرم جدید'))return 'plus';
+ if(button.matches('[data-edit],[data-category-edit]'))return 'edit';
+ if(button.matches('[data-delete],[data-category-delete]'))return 'trash';
+ if(button.matches('[data-items]'))return 'list';
+ if(button.matches('[data-accept],[data-review-approve]'))return 'check';
+ if(button.matches('[data-reject],[data-review-reject]'))return 'close';
+ if(button.matches('[data-paid]'))return 'wallet';
+ if(button.closest('#passwordForm'))return 'shield';
+ if(button.closest('#bulkPriceForm'))return 'refresh';
+ if(button.closest('#builderSettingsForm'))return 'wallet';
+ if(button.closest('#productForm,#categoryForm'))return 'save';
+ return null;
+}
+function zcDecorateAdminButtons(root=document){
+ root.querySelectorAll('button,.btn').forEach(button=>{
+  if(button.dataset.zcIconDone)return;
+  const name=zcAdminButtonName(button);button.dataset.zcIconDone='1';
+  if(name){button.prepend(zcAdminIcon(name));button.classList.add('zc-with-icon')}
+ });
+}
+function zcInstallAdminInteractions(){
+ zcDecorateAdminButtons();
+ new MutationObserver(()=>zcDecorateAdminButtons()).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('pointerdown',event=>{
+  const target=event.target.closest('button,a,.admin-menu a,.stat,.panel');
+  if(!target||target.matches(':disabled,[aria-disabled="true"]'))return;
+  target.classList.remove('zc-tap');void target.offsetWidth;target.classList.add('zc-tap');
+ },{passive:true});
+ document.addEventListener('animationend',event=>{
+  if(event.animationName==='zcTap')event.target.classList.remove('zc-tap');
+ });
+}
+
 function msg(id,t,ok=false){$(id).textContent=t;$(id).className='msg'+(ok?' ok':'')}
 function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 document.querySelectorAll('[data-tab]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===a));document.querySelectorAll('.admin-content section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+a.dataset.tab))});
@@ -196,5 +270,6 @@ $('#bulkPriceForm').onsubmit=async e=>{e.preventDefault();const value=+$('#bulkV
 $('#builderSettingsForm').onsubmit=async e=>{e.preventDefault();const p={id:true,base_price_minor:+$('#builderBase').value,per_gb_minor:+$('#builderPerGb').value,per_day_minor:+$('#builderPerDay').value,currency:$('#builderCurrency').value,min_traffic_gb:+$('#builderMinGb').value,max_traffic_gb:+$('#builderMaxGb').value,min_duration_days:+$('#builderMinDays').value,max_duration_days:+$('#builderMaxDays').value,is_active:$('#builderActive').checked,updated_at:new Date().toISOString()};if(p.max_traffic_gb<p.min_traffic_gb||p.max_duration_days<p.min_duration_days){msg('#builderSettingsMsg','حداکثر باید از حداقل بزرگ‌تر یا مساوی باشد.');return}const r=await supabase.from('custom_builder_settings').upsert(p,{onConflict:'id'});if(r.error){msg('#builderSettingsMsg',r.error.message);return}msg('#builderSettingsMsg','تعرفه ذخیره شد.',true);await loadAll()};
 $('#passwordForm').onsubmit=async e=>{e.preventDefault();const current=$('#currentPassword').value,next=$('#newPassword').value;const check=await supabase.auth.signInWithPassword({email:user.email,password:current});if(check.error){msg('#passwordMsg','رمز فعلی نادرست است.');return}const r=await supabase.auth.updateUser({password:next});if(r.error)msg('#passwordMsg',r.error.message);else{msg('#passwordMsg','رمز با موفقیت تغییر کرد.',true);$('#passwordForm').reset()}};
 $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
+zcInstallAdminInteractions();
 try{const {data,error}=await supabase.auth.getSession();if(error)msg('#loginMsg',error.message);else if(data.session){user=data.session.user;await initAdmin()}}catch(err){msg('#loginMsg','ارتباط با Supabase برقرار نشد: '+(err?.message||'خطای شبکه'))}
 </script></body></html>
