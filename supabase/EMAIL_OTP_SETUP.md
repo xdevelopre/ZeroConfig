@@ -6,6 +6,7 @@
 2. قالب **Confirm signup** را باز کنید و Subject را «کد تأیید ثبت‌نام ZERO Config» بگذارید. محتوای HTML فایل `supabase/templates/confirmation.html` را در آن قرار دهید.
 3. قالب **Magic Link** را باز کنید و Subject را «کد ورود ZERO Config» بگذارید. محتوای HTML فایل `supabase/templates/magic_link.html` را در آن قرار دهید.
 4. هر دو قالب را ذخیره کنید و گزینهٔ تأیید ایمیل (Confirm email) را در تنظیمات Email Auth روشن نگه دارید.
+5. در **Authentication → URL Configuration → Redirect URLs** این الگو را اضافه کنید تا لینک جایگزین هم به صفحه ثبت‌نام برگردد: `https://xdevelopre.github.io/ZeroConfig/**`
 
 در هر دو قالب متغیر `{{ .Token }}` باید باقی بماند. اگر قالب هنوز از `{{ .ConfirmationURL }}` استفاده کند، ممکن است ایمیل به‌جای کد، لینک ارسال کند. اگر تأیید ایمیل غیرفعال باشد، ممکن است کاربر بدون دریافت ایمیل تأیید شود.
 
