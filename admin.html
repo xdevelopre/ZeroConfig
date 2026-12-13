@@ -66,8 +66,8 @@ h1,h2,h3,h4,b,strong,button,input,select,textarea{font-family:"Vazirmatn","Inter
 <div class="stats" style="margin-bottom:15px">
 <div class="stat"><small>بازدید امروز</small><b id="pageViewsToday">۰</b></div>
 <div class="stat"><small>بازدید کل</small><b id="pageViewsTotal">۰</b></div>
-<div class="stat"><small>بازدیدکننده امروز</small><b id="visitorsToday">۰</b></div>
-<div class="stat"><small>بازدیدکننده یکتا</small><b id="visitorsTotal">۰</b></div>
+<div class="stat"><small>مرورگرهای امروز</small><b id="visitorsToday">۰</b></div>
+<div class="stat"><small>مرورگرهای یکتا</small><b id="visitorsTotal">۰</b></div>
 <div class="stat"><small>کل سفارش‌ها</small><b id="ordersTotal">۰</b></div>
 <div class="stat"><small>سفارش‌های در انتظار</small><b id="pendingCount">۰</b></div>
 <div class="stat"><small>محصولات فعال</small><b id="activeProductCount">۰</b></div>
@@ -161,7 +161,7 @@ function renderAnalytics(){
    return '<div class="day-row"><span class="day-date"><b>'+label+'</b><small>'+date+'</small></span><span class="day-bar"><span style="width:'+width+'%"></span></span><span class="day-count">'+fa(x.views)+' بازدید · '+fa(x.orders)+' سفارش</span></div>';
   }).join(''):'<p class="muted">هنوز داده‌ای ثبت نشده است.</p>';
  }
- const note=$('#analyticsMsg');if(note)note.textContent='آخرین دریافت: '+new Date().toLocaleTimeString('fa-IR')+' · شناسه بازدیدکننده به‌صورت ناشناس و در مرورگر ساخته می‌شود.';
+ const note=$('#analyticsMsg');if(note)note.textContent='آخرین دریافت: '+new Date().toLocaleTimeString('fa-IR')+' · شناسه تصادفی مرورگر ذخیره می‌شود؛ جدول آمار شماره تماس یا آدرس IP نگه نمی‌دارد.';
 }
 function resetProduct(){$('#productForm').reset();$('#productId').value='';$('#active').checked=false;$('#featured').checked=false;$('#productFormTitle').textContent='ثبت کالای جدید';$('#imagePreview').innerHTML=''}
 $('#resetProduct').onclick=resetProduct;
