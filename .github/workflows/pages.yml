@@ -82,6 +82,21 @@ jobs:
             await store.locator('#traffic').waitFor({ state: 'attached', timeout: 15000 });
             const ranges = await store.locator('input[type="range"]').count();
             if (ranges !== 2) failures.push('Custom builder must expose only duration and traffic sliders');
+            await store.goto(new URL('index.html?page=auth', base).href, { waitUntil: 'domcontentloaded' });
+            await store.locator('#authForm').waitFor({ state: 'attached', timeout: 15000 });
+            const authFields = await store.evaluate(() => ({
+              loginEmail: !!document.querySelector('#loginEmail'),
+              loginPassword: !!document.querySelector('#loginPassword'),
+              signupPhone: !!document.querySelector('#signupPhone'),
+              signupEmail: !!document.querySelector('#signupEmail'),
+              emailOtp: !!document.querySelector('#signupOtp'),
+              newPassword: !!document.querySelector('#newPassword'),
+              smsOtpFlowRemoved: !document.querySelector('#phoneForm')
+            }));
+            if (Object.values(authFields).some(value => !value)) failures.push('Email OTP registration fields are incomplete: ' + JSON.stringify(authFields));
+            await store.locator('[data-auth-mode="signup"]').click();
+            if (!(await store.locator('#signupDetails').isVisible())) failures.push('Signup phone/email fields did not become visible');
+            if (await store.locator('#loginFields').isVisible()) failures.push('Login fields should be hidden while registering');
             const admin = await openPage('admin.html', 'admin');
             await admin.locator('#loginBox').waitFor({ state: 'visible', timeout: 15000 });
             await admin.locator('#loginForm').waitFor({ state: 'visible' });
@@ -93,7 +108,7 @@ jobs:
             });
             if (!api.ok) failures.push('Admin browser could not reach Supabase products API: ' + api.error);
             if (failures.length) throw new Error(failures.join('\n'));
-            console.log('PASS: storefront home/catalog/builder, mobile SVG navigation, admin login shell and Supabase browser API.');
+            console.log('PASS: storefront home/catalog/builder, mobile SVG navigation, email OTP registration shell, admin login shell and Supabase browser API.');
           } finally {
             await browser.close();
           }
