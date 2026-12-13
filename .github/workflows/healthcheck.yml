@@ -1,0 +1,64 @@
+name: ZERO Config scheduled health checks
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zero-config-health-check
+  cancel-in-progress: true
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Check published storefront and registration flow
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const base = 'https://xdevelopre.github.io/ZeroConfig/';
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+          page.on('pageerror', e => failures.push('JS: ' + e.message));
+          page.on('console', m => { if (m.type() === 'error') failures.push('Console: ' + m.text()); });
+          try {
+            const home = await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            if (!home || home.status() >= 400) failures.push('Storefront HTTP status: ' + (home?.status() ?? 'no response'));
+            await page.waitForSelector('#app', { timeout: 20000 });
+            await page.goto(base + 'index.html?page=auth', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await page.waitForSelector('#authForm', { timeout: 20000 });
+            const fields = await page.evaluate(() => ({
+              phone: !!document.querySelector('#signupPhone'),
+              email: !!document.querySelector('#signupEmail'),
+              emailOtp: !!document.querySelector('#signupOtp'),
+              password: !!document.querySelector('#newPassword'),
+              confirmPassword: !!document.querySelector('#confirmPassword'),
+              smsOtpRemoved: !document.querySelector('#phoneOtp, #phoneForm')
+            }));
+            if (Object.entries(fields).some(([k, v]) => !v)) failures.push('Registration UI incomplete: ' + JSON.stringify(fields));
+            await page.locator('[data-auth-mode="signup"]').click();
+            if (!(await page.locator('#signupDetails').isVisible())) failures.push('Signup details stage did not open');
+            if (await page.locator('#loginFields').isVisible()) failures.push('Login fields remained visible during signup');
+            await page.locator('#signupPhone').fill('09121234567');
+            await page.locator('#signupEmail').fill('health-check@example.com');
+            await page.locator('#authSubmit').click();
+            await page.waitForTimeout(1000);
+            if (!(await page.locator('#otpStep').isVisible())) failures.push('Signup did not advance to email OTP stage (check Supabase delivery/config)');
+            const admin = await page.goto(base + 'admin.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            if (!admin || admin.status() >= 400) failures.push('Admin page HTTP status: ' + (admin?.status() ?? 'no response'));
+            if (failures.length) throw new Error(failures.join('\n'));
+            console.log('PASS: published store, signup form, phone/email fields, OTP/password stages and admin page.');
+          } finally {
+            await browser.close();
+          }
+          NODE
