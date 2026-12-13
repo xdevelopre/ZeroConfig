@@ -62,8 +62,21 @@ jobs:
             await store.setViewportSize({ width: 390, height: 844 });
             const navIcons = await store.locator('.mobile-nav svg').count();
             if (navIcons < 4) failures.push('Mobile bottom navigation SVG icons are missing');
+            const pageErrors = [];
+            store.on('pageerror', error => pageErrors.push(error.message));
+            store.on('console', message => { if (message.type() === 'error') pageErrors.push('console: ' + message.text()); });
             await store.goto(new URL('index.html?page=catalog', base).href, { waitUntil: 'domcontentloaded' });
-            await store.locator('#items').waitFor({ state: 'attached', timeout: 15000 });
+            await store.waitForTimeout(2500);
+            const catalogState = await store.evaluate(() => ({
+              url: location.href,
+              title: document.title,
+              app: document.querySelector('#app')?.innerText?.slice(0, 1200) || null,
+              appHtml: document.querySelector('#app')?.innerHTML?.slice(0, 1800) || null,
+              templateStillPresent: !!document.querySelector('#page-catalog'),
+              itemsPresent: !!document.querySelector('#items')
+            }));
+            console.log('CATALOG DIAGNOSTICS', JSON.stringify({ catalogState, pageErrors }));
+            if (!catalogState.itemsPresent) throw new Error('Catalog route did not mount #items: ' + JSON.stringify({catalogState,pageErrors}));
             await store.goto(new URL('index.html?page=builder', base).href, { waitUntil: 'domcontentloaded' });
             await store.locator('#duration').waitFor({ state: 'attached', timeout: 15000 });
             await store.locator('#traffic').waitFor({ state: 'attached', timeout: 15000 });
