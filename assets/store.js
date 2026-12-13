@@ -1,6 +1,6 @@
 import {supabase} from '../supabase-config.js';
 export const $=s=>document.querySelector(s);
-export const money=(n,c='USD')=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);
+export const money=(n,c='USD')=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:c==='IRR'?0:2}).format(Number(n||0)/(c==='IRR'?1:100));
 export const fa=n=>Number(n||0).toLocaleString('fa-IR');
 export function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.append(el)}el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 export function cart(){try{return JSON.parse(localStorage.getItem('zc_cart')||'[]')}catch{return[]}}
