@@ -64,6 +64,74 @@ footer{padding-bottom:35px}
 @media(max-width:800px){.head{grid-template-columns:1fr auto}.hero{grid-template-columns:1fr}.hero-side{min-height:155px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.topline{font-size:9px}.head{gap:9px}.brand b{font-size:18px}.hero{margin:12px 0 22px}.hero-main{min-height:235px;padding:24px}.hero h1{font-size:23px}.hero-side{padding:19px}.section-head{align-items:flex-start;flex-direction:column}.filters{max-width:100%;overflow:auto;white-space:nowrap}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.visual{height:105px}.pbody{padding:11px}.pbody h3{font-size:11px}.pbody p{font-size:10px;min-height:52px}.pfoot{align-items:flex-start;flex-direction:column;gap:9px}.pfoot .btn{width:100%}.price{font-size:11px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{padding:10px;gap:8px}.cat b{font-size:10px}.cat small{font-size:9px}.ico{width:34px;height:34px}.mobile{padding-top:8px}}
 
+
+/* ZERO Config — marketplace layout refinement inspired by Digikala's shopping UX */
+:root{--red:#d71935;--ink:#3b3f47;--muted:#818894;--line:#e6e8eb;--bg:#f1f2f4}
+body{background:#f1f2f4;color:#3b3f47}
+.topline{background:#ef4056;color:#fff;padding:8px 0;font-size:10px}
+.topline .wrap{justify-content:center}
+.topline .wrap span:last-child{display:none}
+.header{box-shadow:0 2px 8px #0000000a}
+.head{grid-template-columns:190px minmax(240px,1fr) auto;gap:22px;padding:16px 0 12px}
+.brand{min-width:0}.brand b{font-size:21px;color:#424750}
+.search{height:46px;border:1px solid transparent;background:#f0f0f1;border-radius:9px;padding-inline:16px}
+.search input{font-size:12px}.search:focus-within{background:#fff;border-color:#d8dbe0;box-shadow:none}
+.head-actions{align-items:center}.head-actions .btn{font-size:11px;padding:10px 14px}
+nav{border-top:1px solid #f0f0f1}
+.nav{gap:24px;padding:12px 0;font-size:11px}
+.nav a{white-space:nowrap}.nav a:first-child{border-left:1px solid #e8e8e8;padding-left:18px}
+.hero{grid-template-columns:minmax(0,1.8fr) minmax(250px,.8fr);gap:10px;margin:17px 0 25px}
+.hero-main{min-height:270px;border-radius:12px;padding:34px;background:linear-gradient(110deg,#3b414c,#252a34);box-shadow:0 3px 10px #0000000a}
+.hero-main:after{font-size:290px;left:28px;top:-30px;color:#ffffff0b}
+.hero h1{font-size:29px;line-height:1.7}
+.hero p{font-size:12px;line-height:2.2}
+.hero-side{border-radius:12px;padding:24px;background:#fff;border:1px solid #e7e8eb;box-shadow:0 2px 8px #00000008}
+.section{margin:25px 0}
+.section-head h2{font-size:17px;color:#3f434b}
+.cats{gap:10px}
+.cat{border-radius:11px;padding:14px;background:#fff;border:1px solid #e7e8eb;box-shadow:0 1px 3px #00000005}
+.cat:hover{transform:translateY(-2px);box-shadow:0 5px 16px #0000000c;border-color:#e2cbd0}
+.ico{background:#fff0f2;color:#d71935}
+#services .section-head{align-items:center}
+.filters{border:0;background:transparent;padding:0;gap:5px}
+.filter{border:1px solid #e3e5e8;background:#fff;color:#555b65;border-radius:7px;padding:7px 12px}
+.filter.active{background:#d71935;border-color:#d71935;color:#fff}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.product{border-radius:10px;border:1px solid #e6e8eb;box-shadow:0 1px 3px #00000005}
+.product:hover{transform:translateY(-2px);box-shadow:0 7px 18px #00000010;border-color:#e1e3e7}
+.visual{height:130px;background:linear-gradient(145deg,#454c59,#242a34)}
+.visual:after{font-size:8px}
+.pbody{padding:13px}
+.pbody h3{font-size:12px;line-height:1.9}
+.pbody p{font-size:10px;line-height:2;min-height:42px}
+.meta{font-size:9px}
+.pfoot{gap:7px}
+.pfoot .btn{border-radius:7px}
+.price{font-size:11px}
+.notice{border-radius:10px;box-shadow:0 1px 3px #00000005}
+.guide,.faq{border-radius:10px;box-shadow:0 1px 3px #00000005}
+.guide{padding:16px}
+footer{background:#fff;color:#424750;border-top:1px solid #e6e8eb}
+.foot p,.foot a{color:#747b85}
+.copy{border-color:#e6e8eb;color:#858b94}
+.mobile{border-radius:13px 13px 0 0;box-shadow:0 -3px 14px #0000000c}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.head{grid-template-columns:1fr auto;gap:10px}.hero{grid-template-columns:1fr}.hero-side{min-height:145px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+.topline .wrap{justify-content:center}.head{padding:10px 0}.brand b{font-size:18px}
+.nav{gap:17px}.nav a:first-child{padding-left:12px}
+.hero{margin:12px 0 20px}.hero-main{min-height:220px;padding:23px}.hero h1{font-size:22px}
+.section{margin:21px 0}.section-head h2{font-size:15px}
+.cats{gap:7px}.cat{padding:10px;min-height:62px}.cat b{font-size:10px}.cat small{font-size:9px}
+.filters{max-width:100%;overflow-x:auto;white-space:nowrap}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.visual{height:100px}.visual strong{font-size:24px}.pbody{padding:10px}
+.pbody h3{font-size:10px;min-height:38px}.pbody p{font-size:9px;min-height:54px}
+.meta{font-size:8px}.pfoot{flex-direction:column;align-items:stretch}
+.pfoot .btn{width:100%;padding:8px 6px}.price{font-size:10px}
+.foot{grid-template-columns:1fr 1fr}.mobile{border-radius:12px 12px 0 0}
+}
+
 </style></head>
 <body>
 <div class="topline"><div class="wrap"><span>ZERO Config | کاتالوگ شفاف خدمات اتصال</span><span>کاتالوگ مستقل ZERO Config · اطلاعات و قیمت‌ها فقط از سامانه مدیریت</span></div></div>
