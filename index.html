@@ -206,7 +206,7 @@ function zcVisitorId(){
  zcVisitorIdCache=id;return id;
 }
 const zcTrackedEvents=new Map();
-async async 
+
 /* Accessible inline SVG icons and lightweight interaction feedback. */
 const zcIconPaths={
  login:'<path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>',
@@ -259,7 +259,7 @@ function zcInstallInteractions(){
  });
 }
 
-function trackStoreEvent(eventType,pagePath,productId=null){
+async function trackStoreEvent(eventType,pagePath,productId=null){
  const dedupeKey=eventType+':'+pagePath+':'+(productId||'');
  const now=Date.now();if(now-(zcTrackedEvents.get(dedupeKey)||0)<1800)return;
  zcTrackedEvents.set(dedupeKey,now);
@@ -288,7 +288,7 @@ const rv=await supabase.from('product_reviews').select('rating,title,body,admin_
 document.querySelector('#reviewsList').innerHTML=rv.error?'<p>دریافت نظرات ممکن نیست.</p>':(rv.data||[]).map(x=>'<article class="review-item"><b>'+escapeHtml(x.title||'نظر کاربر')+'</b><span>'+('★'.repeat(x.rating))+'</span><p>'+escapeHtml(x.body)+'</p>'+(x.admin_reply?'<small>پاسخ مدیر: '+escapeHtml(x.admin_reply)+'</small>':'')+'</article>').join('')||'<p>هنوز نظری تأیید نشده است.</p>';
 document.querySelector('#reviewForm').onsubmit=async e=>{e.preventDefault();const ss=await requireLogin();if(!ss)return;const{error}=await supabase.from('product_reviews').upsert({product_id:p.id,user_id:ss.user.id,rating:+document.querySelector('#reviewRating').value,title:document.querySelector('#reviewTitle').value.trim(),body:document.querySelector('#reviewBody').value.trim(),status:'pending'},{onConflict:'product_id,user_id'});document.querySelector('#reviewMsg').textContent=error?'ثبت نظر ناموفق: '+error.message:'نظر شما برای تأیید مدیر ارسال شد.';if(!error)document.querySelector('#reviewForm').reset()};}}
 }
-async async function init_builder(){const supabase=await getSupabase();
+async function init_builder(){const supabase=await getSupabase();
 const $=s=>document.querySelector(s);let row=null,settings=null;
 const cfg=()=>({duration_days:+$('#duration').value,traffic_gb:+$('#traffic').value});
 const labelText=()=>{const c=cfg();$('#durationLabel').textContent=fa(c.duration_days)+' روز';$('#trafficLabel').textContent=fa(c.traffic_gb)+' گیگابایت';$('#summaryDays').textContent=fa(c.duration_days)+' روز';$('#summaryTraffic').textContent=fa(c.traffic_gb)+' گیگابایت';row=null;$('#add').disabled=true;$('#price').textContent='—';};
@@ -312,10 +312,10 @@ $('#add').onclick=()=>row&&addCustom(cfg(),row.price_minor,row.currency);
 async function init_cart(){
 const $=s=>document.querySelector(s);function render(){const c=cart();if(!c.length){$('#items').innerHTML='<div class="empty">سبد خرید خالی است.<br><a class="text-link" href="index.html?page=catalog">مشاهده فروشگاه</a></div>';$('#total').textContent='—';return}$('#items').innerHTML=c.map((x,i)=>'<div class="cart-item">'+(x.image?'<img src="'+escapeHtml(x.image)+'">':'<div class="category-icon" aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v8.5"/></svg></div>')+'<div><h3>'+escapeHtml(x.title)+'</h3><p>'+(x.kind==='custom'?escapeHtml(fa(x.configuration?.duration_days||0)+' روز · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'محصول فروشگاه')+'</p><div class="qty"><button data-dec="'+i+'">−</button><b>'+x.quantity+'</b><button data-inc="'+i+'">+</button><button data-del="'+i+'" style="width:auto;padding:0 8px;color:#d71935">حذف</button></div></div><strong>'+money(x.price_minor*x.quantity,x.currency)+'</strong></div>').join('');const curr=[...new Set(c.map(x=>x.currency))];$('#total').textContent=curr.length===1?money(c.reduce((a,x)=>a+x.price_minor*x.quantity,0),curr[0]):'ارزهای متفاوت'}document.addEventListener('click',e=>{const c=cart();for(const [a,f] of [['data-inc',i=>c[i].quantity=Math.min(20,c[i].quantity+1)],['data-dec',i=>c[i].quantity=Math.max(1,c[i].quantity-1)],['data-del',i=>c.splice(i,1)]]){const b=e.target.closest('['+a+']');if(b){f(+b.getAttribute(a));saveCart(c);render();return}}});render()
 }
-async async function init_auth(){const supabase=await getSupabase();
+async function init_auth(){const supabase=await getSupabase();
 const $=s=>document.querySelector(s);let mode='email',signup=false,sent=false;const next=new URLSearchParams(location.search).get('next')||'checkout.html';document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));$('#emailForm').hidden=mode!=='email';$('#phoneForm').hidden=mode!=='phone';$('#message').textContent=''});$('#toggleSignup').onclick=()=>{signup=!signup;$('#emailSubmit').textContent=signup?'ثبت‌نام':'ورود';$('#toggleSignup').textContent=signup?'بازگشت به ورود':'حساب ندارید؟ ثبت‌نام'};$('#emailForm').onsubmit=async e=>{e.preventDefault();$('#message').textContent='در حال ارتباط…';const email=$('#email').value.trim(),password=$('#password').value;const r=signup?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(r.error){$('#message').textContent=r.error.message;return}if(signup&&!r.data.session){$('#message').textContent='حساب ایجاد شد؛ لینک تأیید را از ایمیل باز کنید.';return}location.href='index.html?page='+encodeURIComponent(next.replace('.html',''))};$('#phoneForm').onsubmit=async e=>{e.preventDefault();const phone=$('#phone').value.trim();$('#message').textContent='در حال بررسی…';if(!sent){const r=await supabase.auth.signInWithOtp({phone});if(r.error){$('#message').textContent=r.error.message;return}sent=true;$('#otpField').hidden=false;$('#phoneSubmit').textContent='تأیید و ورود';$('#message').textContent='کد تأیید ارسال شد.'}else{const r=await supabase.auth.verifyOtp({phone,token:$('#otp').value.trim(),type:'sms'});if(r.error){$('#message').textContent=r.error.message;return}location.href='index.html?page='+encodeURIComponent(next.replace('.html',''))}}
 }
-async async function init_checkout(){const supabase=await getSupabase();
+async function init_checkout(){const supabase=await getSupabase();
 const $=s=>document.querySelector(s);const user=await requireLogin('checkout.html');if(!user)throw new Error('login required');const c=cart();if(!c.length){location.href='index.html?page=cart';return}trackStoreEvent('checkout_started','/checkout');const currencies=[...new Set(c.map(x=>x.currency))];const sum=c.reduce((a,x)=>a+x.price_minor*x.quantity,0);$('#summary').innerHTML=c.map(x=>'<div class="summary-row"><span>'+escapeHtml(x.title)+' × '+x.quantity+'</span><b>'+money(x.price_minor*x.quantity,x.currency)+'</b></div>').join('')+'<div class="summary-total">'+(currencies.length===1?money(sum,currencies[0]):'چندارزی')+'</div>';if(currencies.length>1){$('#submit').disabled=true;$('#msg').textContent='سبد خرید نمی‌تواند شامل ارزهای متفاوت باشد.'}$('#form').onsubmit=async e=>{e.preventDefault();$('#submit').disabled=true;$('#msg').textContent='در حال ثبت امن سفارش…';const items=c.map(x=>x.kind==='custom'?{kind:'custom',configuration:x.configuration,quantity:x.quantity}:{kind:'product',product_id:x.product_id,quantity:x.quantity});const{data,error}=await supabase.rpc('create_store_order',{p_items:items,p_contact:$('#contact').value.trim(),p_note:$('#note').value.trim()});if(error){$('#msg').textContent='خطا: '+error.message;$('#submit').disabled=false;return}saveCart([]);const o=data?.[0];$('#form').innerHTML='<div class="notice">سفارش ثبت شد.<br>کد رهگیری: <b>'+escapeHtml(o.tracking_code)+'</b><br>وضعیت: در انتظار بررسی مدیر</div><a class="btn btn-red" href="index.html?page=account">پیگیری سفارش</a>'}
 }
 async function init_account(){const supabase=await getSupabase();
