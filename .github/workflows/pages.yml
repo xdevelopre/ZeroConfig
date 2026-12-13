@@ -30,3 +30,58 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Set up Node.js for browser checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Smoke-test storefront and admin in Chromium
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const base = new URL('.', process.env.SITE_URL).href;
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          async function openPage(path, label) {
+            const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+            page.on('pageerror', error => failures.push(label + ' JS: ' + error.message));
+            await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 90000 });
+            await page.waitForTimeout(4500);
+            return page;
+          }
+          try {
+            const store = await openPage('index.html', 'store-home');
+            if (!(await store.locator('#app').count())) failures.push('Store root #app missing');
+            if (!(await store.locator('h1').first().isVisible())) failures.push('Store hero heading is not visible');
+            await store.setViewportSize({ width: 390, height: 844 });
+            const navIcons = await store.locator('.mobile-nav svg').count();
+            if (navIcons < 4) failures.push('Mobile bottom navigation SVG icons are missing');
+            await store.goto(new URL('index.html?page=catalog', base).href, { waitUntil: 'domcontentloaded' });
+            await store.locator('#items').waitFor({ state: 'attached', timeout: 15000 });
+            await store.goto(new URL('index.html?page=builder', base).href, { waitUntil: 'domcontentloaded' });
+            await store.locator('#duration').waitFor({ state: 'attached', timeout: 15000 });
+            await store.locator('#traffic').waitFor({ state: 'attached', timeout: 15000 });
+            const ranges = await store.locator('input[type="range"]').count();
+            if (ranges !== 2) failures.push('Custom builder must expose only duration and traffic sliders');
+            const admin = await openPage('admin.html', 'admin');
+            await admin.locator('#loginBox').waitFor({ state: 'visible', timeout: 15000 });
+            await admin.locator('#loginForm').waitFor({ state: 'visible' });
+            const api = await admin.evaluate(async () => {
+              const client = await window.__zcSupabase;
+              if (!client) return { ok: false, error: 'Supabase client not initialized' };
+              const result = await client.from('products').select('id').limit(1);
+              return { ok: !result.error, error: result.error?.message || null };
+            });
+            if (!api.ok) failures.push('Admin browser could not reach Supabase products API: ' + api.error);
+            if (failures.length) throw new Error(failures.join('\n'));
+            console.log('PASS: storefront home/catalog/builder, mobile SVG navigation, admin login shell and Supabase browser API.');
+          } finally {
+            await browser.close();
+          }
+          NODE
