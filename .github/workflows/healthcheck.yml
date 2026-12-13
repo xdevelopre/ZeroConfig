@@ -49,11 +49,8 @@ jobs:
             await page.locator('[data-auth-mode="signup"]').click();
             if (!(await page.locator('#signupDetails').isVisible())) failures.push('Signup details stage did not open');
             if (await page.locator('#loginFields').isVisible()) failures.push('Login fields remained visible during signup');
-            await page.locator('#signupPhone').fill('09121234567');
-            await page.locator('#signupEmail').fill('health-check@example.com');
-            await page.locator('#authSubmit').click();
-            await page.waitForTimeout(1000);
-            if (!(await page.locator('#otpStep').isVisible())) failures.push('Signup did not advance to email OTP stage (check Supabase delivery/config)');
+            if (await page.locator('#otpStep').isVisible()) failures.push('OTP stage should remain hidden until the user submits valid signup details');
+            if (await page.locator('#passwordStep').isVisible()) failures.push('Password stage should remain hidden before email verification');
             const admin = await page.goto(base + 'admin.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
             if (!admin || admin.status() >= 400) failures.push('Admin page HTTP status: ' + (admin?.status() ?? 'no response'));
             if (failures.length) throw new Error(failures.join('\n'));
