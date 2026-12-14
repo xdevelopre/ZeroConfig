@@ -705,3 +705,14 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .help-done input:focus-visible,.help-wizard-actions button:focus-visible,.help-jump a:focus-visible{outline:3px solid #d7192055;outline-offset:3px}
 @media(max-width:600px){.help-wizard-controls{align-items:stretch;flex-direction:column;padding:13px}.help-wizard-status{gap:7px}.help-wizard-actions{display:grid;grid-template-columns:1fr 1.3fr}.help-wizard-actions button{width:100%;padding:0 9px}.help-jump{scroll-snap-type:x proximity}.help-jump a{scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.help-step.is-active{animation:none}.help-wizard-actions button,.help-progress-track span,.help-jump a{transition:none}}
+
+/* Editable public display name in customer profile */
+.profile-name-editor{padding:18px;border:1px solid var(--line,#e8eaef);border-radius:18px;background:#fff}
+.profile-name-editor h2{font-size:16px;margin:0 0 5px}
+.profile-name-hint{font-size:12px;color:#747d89;line-height:1.9;margin:0 0 12px}
+.profile-name-editor .field{margin:10px 0}
+.profile-name-editor input{width:100%;min-height:46px;border:1px solid #e2e6eb;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px}
+.profile-name-editor input:focus{outline:3px solid #d7192020;border-color:#d71920}
+.profile-name-editor .btn{min-height:43px;padding:0 18px}
+.profile-name-editor .product-desc{font-size:11px;min-height:18px;margin:8px 0 0}
+#signupDisplayName{direction:rtl}
