@@ -302,5 +302,10 @@ $('#builderSettingsForm').onsubmit=async e=>{e.preventDefault();const p={id:true
 $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 zcInstallAdminInteractions();
 try{const {data,error}=await supabase.auth.getSession();if(error)msg('#loginMsg',error.message);else if(data.session){const sessionUser=data.session.user;if(String(sessionUser?.email||'').toLowerCase()===ADMIN_EMAIL){user=sessionUser;await initAdmin()}else{msg('#loginMsg','نشست فعلی متعلق به حساب دیگری است. برای مدیریت، کد را به ایمیل مجاز پنل ارسال کنید.')}}}catch(err){msg('#loginMsg','ارتباط با Supabase برقرار نشد: '+(err?.message||'خطای شبکه'))}
+const authError=new URLSearchParams(location.hash.replace(/^#/,''));
+if(authError.has('error')){
+ history.replaceState(null,'',location.pathname+location.search);
+ msg('#loginMsg','لینک ورود قبلی منقضی یا نامعتبر است. لطفاً کد شش‌رقمی تازه درخواست کنید.');
+}
 $('#sendAdminOtp').disabled=false;$('#loginForm').dataset.authReady='true';
 </script></body></html>
