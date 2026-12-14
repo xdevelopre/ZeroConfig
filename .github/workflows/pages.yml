@@ -164,6 +164,9 @@ jobs:
               return route.continue();
             });
             await signup.locator('[data-auth-mode="signup"]').click();
+            if (!(await signup.locator('#signupDisplayName').isVisible())) failures.push('Signup display-name field is not visible');
+            if (!(await signup.locator('#signupDisplayName').isRequired())) failures.push('Signup display-name field must be required');
+            await signup.locator('#signupDisplayName').fill('کاربر آزمایشی');
             await signup.locator('#signupPhone').fill('09123456789');
             await signup.locator('#signupEmail').fill('signup@example.test');
             await signup.locator('#newPassword').fill('Test-password-123!');
@@ -171,6 +174,7 @@ jobs:
             await signup.locator('#authSubmit').click();
             await signup.waitForURL(/page=account/, { timeout: 20000, waitUntil: 'commit' });
             if (signupCalls.length !== 1) failures.push('Signup did not call Supabase signup exactly once');
+            if (signupCalls[0]?.data?.display_name !== 'کاربر آزمایشی') failures.push('Signup display name was not saved to auth metadata');
             if (signupCalls[0]?.data?.phone_verified !== false) failures.push('Phone must remain unverified');
             if (signupCalls[0]?.data?.account_setup_complete !== true) failures.push('Signup metadata is incomplete');
 
