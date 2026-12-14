@@ -121,6 +121,7 @@ jobs:
 
             await home.goto(new URL('index.html?page=catalog', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#items').waitFor({ state: 'attached', timeout: 30000 });
+            if (await home.locator('.filters').count()) failures.push('Catalog filter sidebar should be removed');
             await home.goto(new URL('index.html?page=builder', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#duration').waitFor({ state: 'attached', timeout: 30000 });
             await home.locator('#traffic').waitFor({ state: 'attached', timeout: 30000 });
