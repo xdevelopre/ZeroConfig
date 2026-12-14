@@ -354,7 +354,10 @@ function activeServiceMarkup(item,d){
  const total=d.traffic_total_gb==null?null:Number(d.traffic_total_gb);
  const percent=total>0&&remaining!=null?Math.max(0,Math.min(100,remaining/total*100)):0;
  const active=(days===null||days>0)&&(remaining===null||remaining>0);
- return '<article class="active-service-card"><div class="active-service-head"><div><small>سرویس فعال شما</small><b>'+escapeHtml(item.title_snapshot||'سرویس ZERO Config')+'</b></div><span class="active-pill" style="'+(active?'':'background:#fff0f2;color:#d51e39')+'">'+(active?'فعال / متصل':'پایان‌یافته')+'</span></div><div class="active-progress"><i style="width:'+(total>0?percent:100)+'%"></i></div><div class="active-metrics"><div><small>حجم باقی‌مانده</small><b>'+(remaining===null?'ثبت نشده':fa(remaining)+' GB')+'</b>'+(total!==null?'<small>از '+fa(total)+' GB</small>':'')+'</div><div><small>روز باقی‌مانده</small><b>'+(days===null?'ثبت نشده':fa(days)+' روز')+'</b></div><div><small>پینگ مرجع</small><b>'+(d.ping_ms?fa(d.ping_ms)+' ms':'ثبت نشده')+'</b></div></div><div class="active-service-foot"><span style="font-size:9px;color:#818894">اطلاعات ثبت‌شده در حساب کاربری</span><a href="index.html?page=account">مشاهده جزئیات ←</a></div></article>';
+ const config=d.config_text||'';
+ const preview=config.length>46?config.slice(0,43)+'…':config;
+ const configBlock=config?'<div class="active-config"><span class="active-config-icon">▧</span><code>'+escapeHtml(preview)+'</code>'+(d.config_format==='file'?'<a href="data:text/plain;charset=utf-8,'+encodeURIComponent(config)+'" download="'+escapeHtml((d.file_name||'zero-config.txt').replace(/[^a-zA-Z0-9._-]/g,''))+'">دریافت فایل</a>':'<button type="button" data-copy-config="'+encodeURIComponent(config)+'">کپی لینک</button>')+'</div>':'';
+ return '<article class="active-service-card"><div class="active-service-head"><div><small>سرویس فعال شما</small><b>'+escapeHtml(item.title_snapshot||'سرویس ZERO Config')+'</b></div><span class="active-pill" style="'+(active?'':'background:#fff0f2;color:#d51e39')+'"><i></i>'+(active?'فعال / متصل':'پایان‌یافته')+'</span></div><div class="active-progress"><i style="width:'+(total>0?percent:100)+'%"></i></div><div class="active-metrics"><div><small>حجم باقی‌مانده</small><b>'+(remaining===null?'ثبت نشده':fa(remaining)+' گیگابایت')+'</b>'+(total!==null?'<small>از '+fa(total)+' گیگابایت</small>':'')+'</div><div><small>روز باقی‌مانده</small><b>'+(days===null?'ثبت نشده':fa(days)+' روز')+'</b></div><div><small>پینگ مرجع</small><b>'+(d.ping_ms?fa(d.ping_ms)+' ms':'ثبت نشده')+'</b></div></div>'+configBlock+'<div class="active-service-foot"><span style="font-size:9px;color:#818894">وضعیت آخرین تحویل ثبت‌شده</span><a href="index.html?page=account">مشاهده جزئیات ←</a></div></article>';
 }
 async function loadActiveServices(supabase,target){
  try{
@@ -379,37 +382,74 @@ async function init_index(){
  const supabase=await getSupabase();
  try{
   const [p,c]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order')]);
-  const featured=p.filter(x=>x.featured).slice(0,4);
-  const chosen=featured.length?featured:p.slice(0,4);
+  if(c.error)throw c.error;
+  const categories=c.data||[];
+  const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
+  const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
   const banner=chosen[0],bannerNode=document.querySelector('#homeBanner');
-  if(bannerNode&&banner){
-   const img=imageUrl(banner);
-   bannerNode.innerHTML='<div class="home-banner-copy"><span class="home-banner-kicker">پیشنهاد منتخب ZERO CONFIG</span><h1>'+escapeHtml(banner.title)+'</h1><p>'+escapeHtml(banner.short_description||'مشخصات سرویس را ببین و متناسب با نیازت انتخاب کن.')+'</p><a class="btn" href="index.html?page=product&slug='+encodeURIComponent(banner.slug)+'">مشاهده و خرید ←</a></div><div class="home-banner-art" aria-hidden="true">'+(img?'<img src="'+escapeHtml(img)+'" alt="">':'<svg viewBox="0 0 220 170"><circle cx="112" cy="85" r="63" fill="none" stroke="#9dc8ff" stroke-opacity=".23" stroke-width="2"/><path d="M75 113 145 43q21-13 30-7-2 23-19 35l-66 63-15-21Z" fill="#d9eaff" stroke="#fff" stroke-width="2"/><circle cx="146" cy="62" r="11" fill="#1e3c6b" stroke="#fff" stroke-width="3"/><path d="M85 123q-7 16 7 19l17-19" fill="none" stroke="#ff9d87" stroke-width="5" stroke-linecap="round"/></svg>')+'</div>';
+  if(banner&&bannerNode){
+   bannerNode.querySelector('.home-banner-copy h1').textContent=banner.title;
+   bannerNode.querySelector('.home-banner-copy p').textContent=banner.short_description||'مشخصات سرویس، حجم و مدت اشتراک را بررسی کن.';
+   bannerNode.querySelector('.home-banner-copy .btn').href='index.html?page=product&slug='+encodeURIComponent(banner.slug);
   }
-  const categories=c.error?[]:(c.data||[]);
-  const quick=categories.slice(0,3).map((x,i)=>'<a class="quick-category" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="quick-category-icon">'+uiCategoryIcon(i===0?'rocket':i===1?'shield':'send')+'</span><b>'+escapeHtml(x.name)+'</b><small>مشاهده سرویس‌ها</small></a>');
-  quick.push('<a class="quick-category" href="index.html?page=builder"><span class="quick-category-icon">'+uiCategoryIcon('plus')+'</span><b>کانفیگ سفارشی</b><small>انتخاب حجم و مدت</small></a>');
-  document.querySelector('#homeQuickCategories').innerHTML=quick.join('');
-  document.querySelector('#featured').innerHTML=chosen.map(x=>'<article class="deal-card"><a class="deal-card-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'Z0')+'</a><div class="deal-card-info"><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده محصول ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی در فروشگاه ثبت نشده است.</div>';
-  document.querySelector('#homeCategories').innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art">'+uiCategoryIcon(i===0?'rocket':i===1?'shield':'send')+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
+  const quick=[
+   {label:'کانفیگ ویژه',sub:'اشتراک پرسرعت',cls:'quick-rocket',href:categoryBySlug['internet-config']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['internet-config'].id):'index.html?page=categories'},
+   {label:'گیمینگ',sub:'پینگ پایین',cls:'quick-game',href:'index.html?page=catalog&usecase=gaming'},
+   {label:'تحریم‌شکن',sub:'دسترسی هوشمند',cls:'quick-globe',href:categoryBySlug['filter-breaker']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['filter-breaker'].id):'index.html?page=categories'},
+   {label:'پروکسی تلگرام',sub:'اتصال سریع',cls:'quick-shield',href:categoryBySlug['proxy']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['proxy'].id):'index.html?page=categories'}
+  ];
+  document.querySelector('#homeQuickCategories').innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><span class="quick-category-icon '+x.cls+'" aria-hidden="true"></span><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
+  document.querySelector('#featured').innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="offer-product-art offer-art-'+i+'">Z0</span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
+  document.querySelector('#homeCategories').innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'" aria-hidden="true"></span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
  }catch(e){console.error('Home catalog failed:',e);document.querySelector('#featured').innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد.</div>';document.querySelector('#homeCategories').innerHTML='<div class="empty">دریافت دسته‌ها ممکن نیست.</div>'}
  await loadActiveServices(supabase,document.querySelector('#activeServices'));
+ document.querySelector('#activeServices')?.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy-config]');if(!b)return;
+  let value='';try{value=decodeURIComponent(b.dataset.copyConfig)}catch{return}
+  try{await navigator.clipboard.writeText(value);toast('لینک کانفیگ کپی شد')}
+  catch{const area=document.createElement('textarea');area.value=value;document.body.append(area);area.select();document.execCommand('copy');area.remove();toast('لینک کانفیگ کپی شد')}
+ });
 }
 async function init_categories(){
  const supabase=await getSupabase(),root=document.querySelector('#categoryList');
  try{
   const [cats,items]=await Promise.all([supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),products()]);
   if(cats.error)throw cats.error;
-  const icons={'internet-config':'rocket','filter-breaker':'shield','proxy':'send'};
-  root.innerHTML=(cats.data||[]).map((c,i)=>{
+  const art={'internet-config':'category-illustration-rocket','filter-breaker':'category-illustration-shield','proxy':'category-illustration-plane'};
+  root.innerHTML=(cats.data||[]).map(c=>{
    const count=items.filter(p=>p.category_id===c.id).length;
    const desc=c.description||'سرویس‌های منتخب این دسته را بررسی کنید.';
-   return '<a class="category-screen-card" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'"><div class="category-screen-copy"><h2>'+escapeHtml(c.name)+'</h2><p>'+escapeHtml(desc)+'</p><small>'+fa(count)+' محصول فعال</small><div style="margin-top:11px"><span class="btn">مشاهده پلن‌ها ←</span></div></div><div class="category-screen-art" aria-hidden="true">'+uiCategoryIcon(icons[c.slug]||(['rocket','shield','send'][i%3]))+'</div></a>';
+   const artClass=art[c.slug]||'category-illustration-rocket';
+   return '<a class="category-screen-card" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'"><div class="category-screen-copy"><h2>'+escapeHtml(c.name)+'</h2><p>'+escapeHtml(desc)+'</p><small>'+fa(count)+' محصول فعال</small><span class="btn">مشاهده پلن‌ها ←</span></div><span class="category-screen-art '+artClass+'" aria-hidden="true"></span></a>';
   }).join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
  }catch(error){console.error('Categories failed:',error);root.innerHTML='<div class="empty">دریافت دسته‌بندی‌ها با خطا روبه‌رو شد. اتصال را بررسی و دوباره تلاش کنید.</div>'}
 }
 async function init_catalog(){
-const supabase=await getSupabase();const $=s=>document.querySelector(s);let all=[];const u=new URLSearchParams(location.search);$('#q').value=u.get('q')||'';$('#protocol').value=u.get('protocol')||'';const cats=await supabase.from('product_categories').select('id,name').eq('is_active',true).order('sort_order');if(!cats.error)$('#category').innerHTML='<option value="">همه دسته‌ها</option>'+(cats.data||[]).map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>').join('');$('#category').value=u.get('category')||'';function render(){const q=$('#q').value.toLowerCase();const p=all.filter(x=>(!$('#category').value||x.category_id===$('#category').value)&&(!$('#protocol').value||x.protocol===$('#protocol').value)&&(!$('#subscription').value||x.subscription_type===$('#subscription').value)&&(!$('#speed').value||x.speed_tier===$('#speed').value)&&(!$('#usecase').value||x.use_case===$('#usecase').value)&&[x.title,x.description,x.protocol].join(' ').toLowerCase().includes(q));$('#items').innerHTML=p.map(productCard).join('')||'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>'}try{all=await products();render()}catch(e){$('#items').innerHTML='<div class="empty">خطا در دریافت محصولات.</div>'}['#q','#category','#protocol','#subscription','#speed','#usecase'].forEach(s=>$(s).addEventListener(s==='#q'?'input':'change',render));$('#clear').onclick=()=>{['#q','#category','#protocol','#subscription','#speed','#usecase'].forEach(s=>$(s).value='');render()}
+ const supabase=await getSupabase(),$=s=>document.querySelector(s);
+ const params=new URLSearchParams(location.search),categoryId=params.get('category'),quickUseCase=params.get('usecase');
+ $('#q').value=params.get('q')||'';
+ let all=[],categoryName='';
+ try{
+  const [productsResult,categoriesResult]=await Promise.all([products(),supabase.from('product_categories').select('id,name,description').eq('is_active',true)]);
+  all=productsResult;
+  if(categoriesResult.error)throw categoriesResult.error;
+  const category=(categoriesResult.data||[]).find(x=>x.id===categoryId);
+  if(category){categoryName=category.name;$('#catalogTitle').textContent=category.name;$('#catalogDescription').textContent=category.description||'پلن‌های فعال این دسته';}
+  else if(quickUseCase==='gaming'){$('#catalogTitle').textContent='سرویس‌های مناسب گیمینگ';$('#catalogDescription').textContent='محصولات مرتبط با بازی و تأخیر کمتر';}
+  else{$('#catalogTitle').textContent='محصولات ZERO Config';$('#catalogDescription').textContent='همه سرویس‌های فعال، بدون فیلترهای اضافی';}
+ }catch(e){console.error(e);$('#items').innerHTML='<div class="empty">دریافت فهرست محصولات با خطا روبه‌رو شد.</div>';return}
+ function render(){
+  const q=$('#q').value.trim().toLocaleLowerCase();
+  const list=all.filter(x=>
+   (!categoryId||x.category_id===categoryId)&&
+   (!quickUseCase||x.use_case===quickUseCase)&&
+   [x.title,x.short_description,x.description,x.protocol,x.category_type].filter(Boolean).join(' ').toLocaleLowerCase().includes(q)
+  );
+  $('#catalogResultCount').textContent=fa(list.length)+' محصول';
+  $('#items').innerHTML=list.map(productCard).join('')||'<div class="empty">در این بخش محصول فعالی پیدا نشد.</div>';
+ }
+ render();
+ $('#q').addEventListener('input',render);
 }
 async function init_product(){const supabase=await getSupabase();
 const root=document.querySelector('#detail'),slug=new URLSearchParams(location.search).get('slug');if(!slug)root.textContent='شناسه محصول معتبر نیست.';else{const{data:p,error}=await supabase.from('products').select('*').eq('slug',slug).eq('is_active',true).single();if(error||!p)root.textContent='محصول پیدا نشد یا غیرفعال است.';else{document.title=p.title+' | ZERO Config';trackStoreEvent('product_view','product:'+p.id,p.id);const imgs=p.image_urls||[];root.className='detail-layout fade-in';root.innerHTML='<section class="gallery"><div class="gallery-main">'+(imgs[0]?'<img id="mainImg" src="'+escapeHtml(imgs[0])+'">':'<span class="image-fallback">ZERO</span>')+'</div><div class="thumbs">'+imgs.map((x,i)=>'<img src="'+escapeHtml(x)+'" data-img="'+i+'">').join('')+'</div></section><section class="detail-info"><span class="status green">فعال</span><h1>'+escapeHtml(p.title)+'</h1><p>'+escapeHtml(p.short_description||p.description)+'</p><div class="specs"><span class="spec">'+escapeHtml(p.protocol)+'</span><span class="spec">'+escapeHtml(p.subscription_type)+'</span><span class="spec">'+escapeHtml(p.speed_tier)+'</span><span class="spec">'+escapeHtml(p.use_case)+'</span></div><div class="detail-price">'+money(p.price_minor,p.currency)+' '+p.currency+'</div><div class="detail-actions"><button class="btn btn-red" id="add">افزودن به سبد خرید</button><a class="btn btn-light" href="index.html?page=cart">سبد خرید</a></div><table class="spec-table"><tr><td>پروتکل</td><td>'+escapeHtml(p.protocol)+'</td></tr><tr><td>نوع اشتراک</td><td>'+escapeHtml(p.subscription_type)+'</td></tr><tr><td>سرعت</td><td>'+escapeHtml(p.speed_tier)+'</td></tr><tr><td>کاربرد</td><td>'+escapeHtml(p.use_case)+'</td></tr><tr><td>مدت</td><td>'+escapeHtml(p.duration_days||'—')+' روز</td></tr><tr><td>حجم</td><td>'+escapeHtml(p.traffic_gb||'—')+' GB</td></tr></table><p>'+escapeHtml(p.description)+'</p></section>';document.querySelector('#add').onclick=()=>addProduct(p);document.querySelectorAll('[data-img]').forEach(t=>t.onclick=()=>document.querySelector('#mainImg').src=imgs[Number(t.dataset.img)]);
@@ -443,13 +483,19 @@ async function init_cart(){
  const $=s=>document.querySelector(s);
  function render(){
   const c=cart(),count=c.reduce((a,x)=>a+(Number(x.quantity)||1),0);
-  $('#cartCount').textContent=fa(count)+' قلم در سبد خرید';$('#cartClear').disabled=!c.length;
-  if(!c.length){$('#items').innerHTML='<div class="empty">سبد خرید شما خالی است.<br><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';$('#subtotal').textContent='—';$('#total').textContent='—';return}
+  $('#cartCount').textContent='سبد خرید ('+fa(count)+' آیتم)';
+  $('#cartClear').disabled=!c.length;
+  $('#checkout').setAttribute('aria-disabled',String(!c.length));
+  if(!c.length){
+   $('#items').innerHTML='<div class="empty">سبد خرید شما خالی است.<br><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';
+   $('#subtotal').textContent='—';$('#total').textContent='—';$('#checkout').href='index.html?page=categories';return;
+  }
+  $('#checkout').href='index.html?page=checkout';
   $('#items').innerHTML=c.map((x,i)=>{
-   const desc=x.kind==='custom'?(fa(x.configuration?.duration_days||0)+' روز اشتراک · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'سرویس آماده';
-   const image=x.image?'<img src="'+escapeHtml(x.image)+'" alt="">':'<span class="cart-item-symbol">Z0</span>';
-   const extra=x.kind==='custom'?'کانفیگ سفارشی با تنظیمات انتخابی شما':'ارائه سرویس پس از تأیید سفارش';
-   return '<article class="cart-item-card"><div class="cart-item-top">'+image+'<div><div class="cart-item-title">'+escapeHtml(x.title)+'</div><div class="cart-item-sub">'+escapeHtml(desc)+'</div></div></div><p class="cart-item-description">'+escapeHtml(extra)+'</p><div class="cart-item-bottom"><div class="cart-quantity"><button type="button" data-dec="'+i+'" aria-label="کاهش تعداد">−</button><b>'+fa(x.quantity)+'</b><button type="button" data-inc="'+i+'" aria-label="افزایش تعداد">＋</button><button type="button" class="cart-remove" data-del="'+i+'">حذف</button></div><strong class="cart-item-price">'+money(x.price_minor*x.quantity,x.currency)+'</strong></div></article>';
+   const desc=x.kind==='custom'?(fa(x.configuration?.duration_days||0)+' ماهه · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'اشتراک '+(x.kind==='product'?'سرویس آماده':'');
+   const image=x.image?'<img src="'+escapeHtml(x.image)+'" alt="">':'<span class="cart-item-symbol cart-item-symbol-image">Z0</span>';
+   const extra=x.kind==='custom'?'اشتراک سفارشی · تحویل پس از تأیید سفارش':'سرعت پایدار · تحویل پس از ثبت پرداخت';
+   return '<article class="cart-item-card"><div class="cart-item-top">'+image+'<div><div class="cart-item-title">'+escapeHtml(x.title)+'</div><div class="cart-item-sub">'+escapeHtml(desc)+'</div></div></div><p class="cart-item-description">'+escapeHtml(extra)+'</p><div class="cart-item-bottom"><div class="cart-quantity"><button type="button" data-dec="'+i+'" aria-label="کاهش تعداد">−</button><b>'+fa(x.quantity)+'</b><button type="button" data-inc="'+i+'" aria-label="افزایش تعداد">＋</button><button type="button" class="cart-remove" data-del="'+i+'">♧ حذف</button></div><strong class="cart-item-price">'+money(x.price_minor*x.quantity,x.currency)+' <small>'+escapeHtml(x.currency)+'</small></strong></div></article>';
   }).join('');
   const currencies=[...new Set(c.map(x=>x.currency))];
   const total=currencies.length===1?money(c.reduce((a,x)=>a+x.price_minor*x.quantity,0),currencies[0]):'ارزهای متفاوت';
