@@ -681,3 +681,27 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
  .help-step-icon{width:34px;height:34px;flex-basis:34px}
  .help-faq{padding:16px}
 }
+
+/* Guided learning wizard: focused stage, persistent progress and motion-safe transitions */
+.help-wizard-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;margin:0 0 14px;border:1px solid #f0d9da;border-radius:18px;background:linear-gradient(115deg,#fff8f8,#fff);box-shadow:0 8px 24px rgba(120,20,25,.045)}
+.help-wizard-status{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.help-wizard-status b{font-size:12px;color:#252d38}
+.help-wizard-status small{font-size:10px;color:#7b8490}
+.help-wizard-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#d71920;box-shadow:0 0 0 5px #d7192012}
+.help-wizard-actions{display:flex;gap:8px;flex:0 0 auto}
+.help-wizard-actions button{min-height:40px;padding:0 15px;border:1px solid #e5e8ed;border-radius:12px;background:#fff;color:#303946;font:inherit;font-size:11px;font-weight:850;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.help-wizard-actions button:hover:not(:disabled){transform:translateY(-2px);border-color:#d71920;box-shadow:0 7px 16px #d7192015}
+.help-wizard-actions button:disabled{opacity:.42;cursor:not-allowed}
+.help-wizard-actions .help-next{border-color:#c91d26;background:#c91d26;color:#fff}
+.help-wizard-actions .help-next:hover{background:#a9151d}
+.help-wizard-actions .help-next.is-finish{background:#202733;border-color:#202733}
+.help-jump a.is-current{background:#fff0f0;border-color:#d71920;color:#b71922;box-shadow:inset 0 0 0 1px #d7192018}
+.help-step{display:none}
+.help-step.is-active{display:grid;animation:helpStepIn .38s cubic-bezier(.2,.8,.2,1) both}
+.help-step[hidden]{display:none!important}
+@keyframes helpStepIn{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+.help-step h2:focus{outline:2px solid #d7192050;outline-offset:5px;border-radius:4px}
+.help-done:has(input:checked){border-color:#b8dfc7;background:#f2fbf5;color:#25633b}
+.help-done input:focus-visible,.help-wizard-actions button:focus-visible,.help-jump a:focus-visible{outline:3px solid #d7192055;outline-offset:3px}
+@media(max-width:600px){.help-wizard-controls{align-items:stretch;flex-direction:column;padding:13px}.help-wizard-status{gap:7px}.help-wizard-actions{display:grid;grid-template-columns:1fr 1.3fr}.help-wizard-actions button{width:100%;padding:0 9px}.help-jump{scroll-snap-type:x proximity}.help-jump a{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.help-step.is-active{animation:none}.help-wizard-actions button,.help-progress-track span,.help-jump a{transition:none}}
