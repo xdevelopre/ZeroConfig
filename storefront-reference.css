@@ -716,3 +716,13 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .profile-name-editor .btn{min-height:43px;padding:0 18px}
 .profile-name-editor .product-desc{font-size:11px;min-height:18px;margin:8px 0 0}
 #signupDisplayName{direction:rtl}
+
+/* Customer display-name editor */
+.profile-name-editor{padding:18px;border:1px solid var(--line,#e8eaef);border-radius:18px;background:#fff}
+.profile-name-editor h2{font-size:16px;margin:0 0 5px}
+.profile-name-hint{font-size:12px;color:#747d89;line-height:1.9;margin:0 0 12px}
+.profile-name-editor .field{margin:10px 0}
+.profile-name-editor input{width:100%;min-height:46px;border:1px solid #e2e6eb;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px}
+.profile-name-editor input:focus{outline:3px solid #d7192020;border-color:#d71920}
+.profile-name-editor .btn{min-height:43px;padding:0 18px}
+.profile-name-editor .product-desc{font-size:11px;min-height:18px;margin:8px 0 0}
