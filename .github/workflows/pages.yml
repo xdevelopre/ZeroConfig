@@ -78,16 +78,17 @@ jobs:
             'access-control-allow-headers': req.headers()['access-control-request-headers'] ||
               'apikey,authorization,content-type,x-client-info,x-supabase-api-version'
           });
-          async function openPage(path, label, viewport = { width: 1365, height: 900 }) {
+          async function openPage(path, label, viewport = { width: 1365, height: 900 }, showWelcome = false) {
             const page = await browser.newPage({ viewport });
             page.on('pageerror', error => failures.push(label + ' JS: ' + error.message));
             page.on('console', message => { if (message.type() === 'error') failures.push(label + ' console: ' + message.text()); });
             page.on('requestfailed', request => failures.push(label + ' request failed: ' + request.url() + ' ' + (request.failure()?.errorText || '')));
+            if (!showWelcome) await page.addInitScript(() => localStorage.setItem('zc_welcome_accepted_v1', 'yes'));
             await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 90000 });
             return page;
           }
           try {
-            const home = await openPage('index.html', 'store-home');
+            const home = await openPage('index.html', 'store-home', { width: 1365, height: 900 }, true);
             await home.locator('#app h1').first().waitFor({ state: 'visible', timeout: 30000 });
             await home.locator('#zcWelcome').waitFor({ state: 'visible', timeout: 10000 });
             if (!(await home.locator('#zcWelcomeContinue').isDisabled())) failures.push('Welcome continue must require explicit consent');
@@ -178,7 +179,7 @@ jobs:
             });
             await signup.locator('[data-auth-mode="signup"]').click();
             if (!(await signup.locator('#signupDisplayName').isVisible())) failures.push('Signup display-name field is not visible');
-            if (!(await signup.locator('#signupDisplayName').isRequired())) failures.push('Signup display-name field must be required');
+            if (!(await signup.locator('#signupDisplayName').evaluate(el => el.required))) failures.push('Signup display-name field must be required');
             await signup.locator('#signupDisplayName').fill('کاربر آزمایشی');
             await signup.locator('#signupPhone').fill('09123456789');
             await signup.locator('#signupEmail').fill('signup@example.test');
