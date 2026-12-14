@@ -81,6 +81,8 @@ jobs:
           async function openPage(path, label, viewport = { width: 1365, height: 900 }) {
             const page = await browser.newPage({ viewport });
             page.on('pageerror', error => failures.push(label + ' JS: ' + error.message));
+  page.on('console', message => { if (message.type() === 'error') failures.push(label + ' console: ' + message.text()); });
+  page.on('requestfailed', request => failures.push(label + ' request failed: ' + request.url() + ' ' + (request.failure()?.errorText || '')));
             await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 90000 });
             return page;
           }
@@ -96,7 +98,7 @@ jobs:
             await home.setViewportSize({ width: 390, height: 844 });
             if (await home.locator('.mobile-nav svg').count() < 4) failures.push('Mobile navigation is incomplete');
             await home.locator('.quick-category').last().waitFor({ state: 'visible', timeout: 30000 });
-            if (await home.locator('.quick-category').count() !== 4) failures.push('Quick category row mismatch');
+            if (await home.locator('.quick-category').count() !== 5) failures.push('Quick category row mismatch');
             for (const asset of ['79544c7d-ff26-4edb-93bc-e3d1b2645f8d.webp','478ffb3d-b258-49c6-a8f8-b4a13419f80d.webp','5c2505e4-b1b4-42e5-b4ed-8dea5b5aa817.webp']) { const response = await home.request.get(new URL(asset, base).href); if (!response.ok()) failures.push('Reference image failed to load: ' + asset); }
             const mobileWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
             if (mobileWidth.scroll > mobileWidth.client + 2) failures.push('Storefront home overflows horizontally on mobile');
