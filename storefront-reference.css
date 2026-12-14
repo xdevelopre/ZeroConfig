@@ -553,3 +553,7 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .header-actions .notifications-link .nav-svg{width:20px;height:20px}
 .profile-menu .profile-logout{color:var(--zc-red);background:#fff;width:100%;border:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;text-align:right;font:inherit;font-size:10px}
 .profile-menu .profile-logout .profile-menu-label{color:var(--zc-red)}
+
+.brand-logo-word{grid-area:auto;color:var(--zc-red);font-size:25px;line-height:1;font-weight:1000;letter-spacing:-2px;display:inline-flex;align-items:center;justify-content:center;width:42px;flex:none}
+.profile-page-head{direction:ltr}
+.profile-page-head>div{direction:rtl;text-align:right}
