@@ -548,3 +548,8 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
  .cart-item-top{grid-template-columns:56px minmax(0,1fr)}
  .cart-item-top img,.cart-item-symbol{width:56px;height:56px}
 }
+
+.header-actions .notifications-link{display:grid!important;width:37px;height:37px;min-height:37px;border:0;background:transparent;color:#46505e;place-items:center;border-radius:9px}
+.header-actions .notifications-link .nav-svg{width:20px;height:20px}
+.profile-menu .profile-logout{color:var(--zc-red);background:#fff;width:100%;border:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;text-align:right;font:inherit;font-size:10px}
+.profile-menu .profile-logout .profile-menu-label{color:var(--zc-red)}
