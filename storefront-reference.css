@@ -57,7 +57,7 @@ button,input,select,textarea{font-family:inherit}
 .home-banner p{max-width:470px;margin:0 0 13px;color:#e2e8f4;font-size:11px;line-height:2}
 .home-banner .btn{min-height:34px;padding:7px 13px;background:#fff;color:var(--zc-red);border-radius:30px;font-size:10px}
 .home-banner-art{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:35%;height:90%;display:grid;place-items:center;pointer-events:none}
-.home-banner-art svg{width:min(100%,210px);height:auto;filter:drop-shadow(0 13px 15px rgba(0,0,0,.25))}
+.home-banner-art svg,.home-banner-art img{width:min(100%,210px);height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 13px 15px rgba(0,0,0,.25))}
 .home-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:5px 0 26px}
 .quick-category{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
 .quick-category-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--zc-red);background:#fff0f2;border:1px solid #ffe2e7}
@@ -312,3 +312,20 @@ button,input,select,textarea{font-family:inherit}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+/* final layout details */
+.profile-account{display:block}
+#account.profile-overview{display:flex;flex-wrap:wrap}
+#account.profile-overview .profile-avatar{flex:0 0 64px}
+#account.profile-overview .profile-user{flex:1 1 190px}
+#account.profile-overview .btn{flex-basis:100%}
+.order-product-icon{width:35px;height:35px;display:grid;place-items:center;flex:none;border-radius:10px;background:#fff0f2;color:var(--zc-red);font-size:12px;font-weight:900}
+.order-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.order-summary-grid>div{background:#f8f9fb;border-radius:9px;padding:8px}
+.order-summary-grid small{display:block;font-size:9px;color:var(--zc-muted)}
+.order-summary-grid b{font-size:10px}
+.order-muted{font-size:10px;color:var(--zc-muted);line-height:1.9}
+.order-note{font-size:10px;background:#fff8e9;padding:9px;border-radius:8px;color:#705824}
+.order-payment-link,.config-download,.config-copy{display:inline-flex;margin:8px 0;padding:8px 11px;background:#fff0f2;border:0;border-radius:8px;color:var(--zc-red);font-size:10px;font-weight:800}
+.config-copy{cursor:pointer}
+.config-delivery-head{display:flex;justify-content:space-between;font-size:10px}
+@media(max-width:720px){#account.profile-overview .profile-avatar{flex-basis:58px}.home-banner-art img{max-height:125px}}
