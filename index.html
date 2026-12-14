@@ -658,6 +658,31 @@ async function init_account(){
  if(nameForm)nameForm.onsubmit=async e=>{
   e.preventDefault();
   const input=document.querySelector('#displayNameInput'),button=document.querySelector('#saveDisplayName'),msg=document.querySelector('#displayNameMessage');
+  const displayName=input.value.trim().replace(/\s+/g,' ');
+  if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
+  button.disabled=true;msg.textContent='در حال ذخیره نام نمایشی…';
+  try{
+   const profileResult=await supabase.from('profiles').update({display_name:displayName}).eq('id',user.id).select('id').maybeSingle();
+   if(profileResult.error)throw profileResult.error;
+   if(!profileResult.data)throw new Error('پروفایل کاربری پیدا نشد. لطفاً یک‌بار خارج و دوباره وارد شوید.');
+   const metadataResult=await supabase.auth.updateUser({data:{display_name:displayName}});
+   if(metadataResult.error)throw metadataResult.error;
+   const heading=document.querySelector('#account .profile-user b');
+   if(heading)heading.textContent=displayName;
+   msg.textContent='نام نمایشی با موفقیت ذخیره شد.';
+  }catch(err){msg.textContent='ذخیره نام انجام نشد: '+(err?.message||'خطای ارتباطی')}
+  finally{button.disabled=false}
+ };
+ const nameSection=document.createElement('section');
+ nameSection.className='profile-section profile-name-editor';
+ nameSection.id='displayNameEditor';
+ nameSection.innerHTML='<h2>نام نمایشی</h2><p class="profile-name-hint">این نام در پروفایل و بخش‌های قابل مشاهده حساب شما نمایش داده می‌شود.</p><form id="displayNameForm"><div class="field"><label for="displayNameInput">نام نمایشی جدید</label><input id="displayNameInput" type="text" maxlength="40" minlength="2" autocomplete="nickname" required value="'+escapeHtml(user.user_metadata?.display_name||'')+'" placeholder="نامی که دیگران می‌بینند"></div><button class="btn btn-red" id="saveDisplayName" type="submit">ذخیره نام نمایشی</button><p id="displayNameMessage" class="product-desc" role="status" aria-live="polite"></p></form>';
+ const menu=document.querySelector('.profile-menu');
+ if(menu)menu.insertAdjacentElement('beforebegin',nameSection);
+ const nameForm=document.querySelector('#displayNameForm');
+ if(nameForm)nameForm.onsubmit=async e=>{
+  e.preventDefault();
+  const input=document.querySelector('#displayNameInput'),button=document.querySelector('#saveDisplayName'),msg=document.querySelector('#displayNameMessage');
   const displayName=input.value.trim().replace(/\\s+/g,' ');
   if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
   button.disabled=true;msg.textContent='در حال ذخیره نام نمایشی…';
