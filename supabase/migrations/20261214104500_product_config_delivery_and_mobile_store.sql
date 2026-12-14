@@ -50,12 +50,11 @@ alter table public.order_item_deliveries enable row level security;
 revoke all on public.order_item_deliveries from anon, public;
 grant select on public.order_item_deliveries to authenticated;
 drop policy if exists order_item_deliveries_admin_read on public.order_item_deliveries;
-create policy order_item_deliveries_admin_read on public.order_item_deliveries
-for select to authenticated using ((select private.is_admin()));
 drop policy if exists order_item_deliveries_customer_read on public.order_item_deliveries;
-create policy order_item_deliveries_customer_read on public.order_item_deliveries
+create policy order_item_deliveries_authorized_read on public.order_item_deliveries
 for select to authenticated using (
-  exists (
+  (select private.is_admin())
+  or exists (
     select 1 from public.store_order_items i
     join public.store_orders o on o.id=i.order_id
     where i.id=order_item_deliveries.order_item_id
@@ -138,7 +137,7 @@ grant execute on function public.admin_update_order_item_delivery(uuid,numeric,i
 -- configuration metadata indirectly at payment time; it still binds every order to auth.uid().
 create or replace function public.create_store_order(p_items jsonb,p_contact text,p_note text default '')
 returns table(order_id uuid,tracking_code text,total_minor bigint,currency text)
-language plpgsql security definer set search_path = ''
+language plpgsql security invoker set search_path = ''
 as $function$
 declare
  v_order public.store_orders%rowtype; v_item jsonb; v_product public.products%rowtype;
