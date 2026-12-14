@@ -408,11 +408,11 @@ const{data:orders,error}=await supabase.from('store_orders').select('id,tracking
 if(error){$('#orders').textContent='خطا در دریافت سفارش‌ها: '+error.message;return}
 if(!orders?.length){$('#orders').innerHTML='<div class="empty">هنوز سفارشی ثبت نکرده‌اید.</div>';return}
 const ids=orders.map(o=>o.id);
-const [{data:items,error:itemError},{data:deliveries,error:deliveryError}]=await Promise.all([
- supabase.from('store_order_items').select('id,order_id,title_snapshot,quantity,unit_price_minor,configuration').in('order_id',ids),
- supabase.from('order_item_deliveries').select('*').in('order_item_id',(await supabase.from('store_order_items').select('id').in('order_id',ids)).data?.map(x=>x.id)||[])
-]);
-if(itemError||deliveryError){$('#orders').textContent='دریافت جزئیات محصولات با خطا روبه‌رو شد.';return}
+const {data:items,error:itemError}=await supabase.from('store_order_items').select('id,order_id,title_snapshot,quantity,unit_price_minor,configuration').in('order_id',ids);
+if(itemError){$('#orders').textContent='دریافت اقلام سفارش با خطا روبه‌رو شد.';return}
+const itemIds=(items||[]).map(x=>x.id);
+const {data:deliveries,error:deliveryError}=itemIds.length?await supabase.from('order_item_deliveries').select('*').in('order_item_id',itemIds):{data:[],error:null};
+if(deliveryError){$('#orders').textContent='دریافت اطلاعات تحویل با خطا روبه‌رو شد.';return}
 const safePaymentUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}};
 $('#orders').className='orders-list';
 $('#orders').innerHTML=orders.map(o=>{
