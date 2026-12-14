@@ -93,6 +93,30 @@ jobs:
             reports.push({ storefrontPerformance: timing });
             await home.setViewportSize({ width: 390, height: 844 });
             if (await home.locator('.mobile-nav svg').count() < 4) failures.push('Mobile navigation is incomplete');
+            const mobileWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+            if (mobileWidth.scroll > mobileWidth.client + 2) failures.push('Storefront home overflows horizontally on mobile');
+
+            await home.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await home.locator('#categoryList').waitFor({ state: 'attached', timeout: 15000 });
+            await home.locator('.category-screen-heading').waitFor({ state: 'visible', timeout: 10000 });
+
+            await home.goto(new URL('index.html?page=cart', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await home.evaluate(() => localStorage.setItem('zc_cart', JSON.stringify([
+              { kind: 'product', product_id: 'browser-test-product', title: 'Browser test service', price_minor: 150000, currency: 'IRR', quantity: 1, image: '' }
+            ])));
+            await home.reload({ waitUntil: 'domcontentloaded' });
+            await home.locator('.cart-item-card').first().waitFor({ state: 'visible', timeout: 15000 });
+            const qtyBefore = await home.locator('.cart-quantity b').first().textContent();
+            await home.locator('[data-inc]').first().click();
+            const qtyAfter = await home.locator('.cart-quantity b').first().textContent();
+            if (qtyBefore === qtyAfter) failures.push('Cart quantity control did not update');
+            await home.locator('#cartClear').click();
+            if (await home.locator('.cart-item-card').count() !== 0) failures.push('Cart clear action did not clear cart items');
+
+            await home.goto(new URL('index.html?page=account', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await home.locator('#activeAccountServices').waitFor({ state: 'attached', timeout: 15000 });
+            await home.locator('#orders').waitFor({ state: 'attached', timeout: 10000 });
+
             await home.goto(new URL('index.html?page=catalog', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#items').waitFor({ state: 'attached', timeout: 30000 });
             await home.goto(new URL('index.html?page=builder', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -184,7 +208,7 @@ jobs:
             await admin.locator('[data-tab="categories"]').click();
             await admin.locator('#categoryForm').waitFor({ state: 'visible', timeout: 10000 });
             if (failures.length) throw new Error(failures.join('\n'));
-            console.log('PASS: storefront routes, responsive navigation, customer password signup/login, admin password login, protected user listing, audit view, category editor.');
+            console.log('PASS: storefront home/categories/catalog/cart/profile/builder screens, mobile layout and cart controls, customer password signup/login, admin password login, protected user listing, audit view, category editor.');
             console.log('PERFORMANCE:', JSON.stringify(reports));
           } finally {
             await browser.close();
