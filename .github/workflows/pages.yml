@@ -249,12 +249,20 @@ jobs:
             if (String(adminCalls.otp[0]?.body?.email || '').toLowerCase() !== 'xdeveloper.com@gmail.com') failures.push('Admin OTP was not sent only to approved email');
             if (adminCalls.otp[0]?.url?.includes('localhost')) failures.push('Admin redirect unexpectedly points to localhost');
             await admin.locator('#adminOtp').fill('123456');
+            await admin.locator('#loginForm').evaluate(form => form.addEventListener('submit', () => {
+              const input = form.querySelector('#adminOtp');
+              document.querySelector('#loginMsg').dataset.valueAtSubmit = String(input?.value?.length || 0);
+            }, { capture: true }));
             const adminOtpBefore = await admin.locator('#adminOtp').inputValue();
             console.log('ADMIN OTP INPUT BEFORE VERIFY', JSON.stringify({ value: adminOtpBefore, fieldVisible: await admin.locator('#adminOtpField').isVisible(), verifyVisible: await admin.locator('#verifyAdminOtp').isVisible() }));
             await admin.locator('#verifyAdminOtp').click();
             try { await admin.locator('#adminApp').waitFor({ state: 'visible', timeout: 12000 }); } catch {}
             const adminAfter = await admin.evaluate(() => ({
               message: document.querySelector('#loginMsg')?.textContent || '',
+              valueAtSubmit: document.querySelector('#loginMsg')?.dataset.valueAtSubmit || null,
+              inputLength: document.querySelector('#loginMsg')?.dataset.inputLength || null,
+              normalizedLength: document.querySelector('#loginMsg')?.dataset.normalizedLength || null,
+              validLength: document.querySelector('#loginMsg')?.dataset.validLength || null,
               loginHidden: !!document.querySelector('#loginBox')?.hidden,
               appHidden: !!document.querySelector('#adminApp')?.hidden
             }));
