@@ -617,3 +617,67 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 @keyframes zcHomeEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.home-quick-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.quick-category-icon{width:50px;height:50px}.quick-category b{font-size:9px}.quick-category small{font-size:8px}.cart-quantity{gap:4px}.cart-quantity button{flex-basis:30px;width:30px;height:30px;min-width:30px;min-height:30px}}
 @media(prefers-reduced-motion:reduce){.home-banner,.quick-category,.home-category-card,.offer-product{animation:none!important}.quick-category:hover,.home-category-card:hover .category-art{transform:none}}
+
+/* Complete, interactive customer guide */
+.help-header-link{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line,#e6e8ed);border-radius:13px;color:var(--ink,#17202a);text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s}
+.help-header-link:hover{background:#fff3f3;transform:translateY(-1px)}
+.help-header-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.help-page{padding-bottom:56px}
+.help-hero{display:flex;align-items:center;gap:18px;padding:28px 24px;margin:12px 0 18px;border-radius:24px;background:linear-gradient(125deg,#fff1f1,#fff 60%,#f4f6fa);border:1px solid #f1dada}
+.help-hero-icon{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:20px;background:#d71920;color:white;box-shadow:0 12px 24px #d719202b}
+.help-hero-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.help-kicker{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#c51d25}
+.help-hero h1{font-size:clamp(22px,4vw,31px);margin:6px 0;color:#171c25}
+.help-hero p{margin:0;color:#626a76;font-size:13px;line-height:1.9}
+.help-progress{padding:18px 20px;margin-bottom:16px;border:1px solid var(--line,#e7e9ee);border-radius:18px;background:#fff}
+.help-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.help-progress-head b{display:block;font-size:14px}.help-progress-head small{display:block;color:#777f8b;font-size:11px;margin-top:3px}
+.help-progress-head strong{font-size:20px;color:#cf2028;font-variant-numeric:tabular-nums}
+.help-progress-track{height:9px;border-radius:20px;background:#edf0f3;overflow:hidden;margin:13px 0 8px}
+.help-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#ef777b,#c91620);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.help-reset{border:0;background:transparent;color:#777f8b;font-size:11px;padding:3px 0;cursor:pointer}
+.help-jump{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;scrollbar-width:thin}
+.help-jump a{flex:0 0 auto;padding:9px 13px;border:1px solid #e8eaef;border-radius:12px;background:#fff;color:#343b46;text-decoration:none;font-size:11px;font-weight:800;transition:all .2s}
+.help-jump a:hover{border-color:#d71920;color:#c51d25;background:#fff8f8}
+.help-steps{display:grid;gap:14px}
+.help-step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:22px;border:1px solid #e9ebef;border-radius:20px;background:#fff;box-shadow:0 5px 20px #11150b05;scroll-margin-top:18px;transition:box-shadow .25s,border-color .25s}
+.help-step:target{border-color:#e3a2a5;box-shadow:0 12px 32px #c51d2010}
+.help-step-number{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#fff0f0;color:#c91d26;font-size:16px;font-weight:950;font-variant-numeric:tabular-nums}
+.help-step-content{min-width:0}
+.help-step-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.help-step-tag{font-size:10px;color:#c91d26;font-weight:900}
+.help-step h2{font-size:18px;margin:4px 0 8px;color:#19212b}
+.help-step-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#f5f6f8;font-size:19px}
+.help-step p,.help-step li{font-size:13px;line-height:2;color:#59616d}
+.help-step p{margin:4px 0 9px}
+.help-step ol{padding-right:21px;margin:8px 0 12px}
+.help-step li{padding-right:3px;margin:2px 0}
+.help-note,.help-warning{padding:11px 13px;border-radius:12px;background:#f5f7fa;color:#535d69!important}
+.help-warning{background:#fff5e9;color:#7a4c13!important}
+.help-action{display:inline-flex;margin:5px 0 8px;padding:10px 15px;font-size:12px}
+.help-done{display:flex;align-items:center;gap:9px;width:fit-content;margin-top:10px;padding:9px 12px;border:1px solid #e9ebef;border-radius:11px;color:#4f5965;font-size:12px;cursor:pointer}
+.help-done input{width:17px;height:17px;accent-color:#c91d26}
+.help-faq{margin-top:20px;padding:22px;border-radius:20px}
+.help-faq h2{font-size:19px;margin:5px 0 14px}
+.help-faq details{border-top:1px solid #eceef2;padding:13px 2px}
+.help-faq summary{font-size:13px;font-weight:850;cursor:pointer;color:#29313b;list-style:none}
+.help-faq summary:after{content:'＋';float:left;color:#c91d26;font-size:16px}
+.help-faq details[open] summary:after{content:'−'}
+.help-faq details p{font-size:12px;line-height:2;color:#68717c;margin:10px 0 0}
+.help-footer{margin-top:16px;padding:24px;border-radius:20px;background:#202733;color:#fff;text-align:center}
+.help-footer b{font-size:16px}.help-footer p{font-size:12px;color:#d0d5dc;line-height:1.9}
+.help-footer .btn{display:inline-flex;margin:7px}.help-home-link{display:inline-block;margin:7px 10px;color:#fff;font-size:12px}
+@media(max-width:600px){
+ .help-header-link{padding:8px 9px;font-size:11px}
+ .help-hero{padding:20px 16px;gap:13px;border-radius:18px}
+ .help-hero-icon{width:50px;height:50px;flex-basis:50px;border-radius:15px}
+ .help-hero-icon svg{width:28px;height:28px}
+ .help-hero p{font-size:12px}
+ .help-progress{padding:15px}
+ .help-step{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:15px;border-radius:16px}
+ .help-step-number{width:36px;height:36px;border-radius:11px;font-size:12px}
+ .help-step h2{font-size:16px}
+ .help-step p,.help-step li{font-size:12px}
+ .help-step-icon{width:34px;height:34px;flex-basis:34px}
+ .help-faq{padding:16px}
+}
