@@ -492,7 +492,7 @@ async function init_cart(){
   }
   $('#checkout').href='index.html?page=checkout';
   $('#items').innerHTML=c.map((x,i)=>{
-   const desc=x.kind==='custom'?(fa(x.configuration?.duration_days||0)+' ماهه · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'اشتراک '+(x.kind==='product'?'سرویس آماده':'');
+   const desc=x.kind==='custom'?(fa(x.configuration?.duration_days||0)+' روز اشتراک · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'اشتراک '+(x.kind==='product'?'سرویس آماده':'');
    const image=x.image?'<img src="'+escapeHtml(x.image)+'" alt="">':'<span class="cart-item-symbol cart-item-symbol-image">Z0</span>';
    const extra=x.kind==='custom'?'اشتراک سفارشی · تحویل پس از تأیید سفارش':'سرعت پایدار · تحویل پس از ثبت پرداخت';
    return '<article class="cart-item-card"><div class="cart-item-top">'+image+'<div><div class="cart-item-title">'+escapeHtml(x.title)+'</div><div class="cart-item-sub">'+escapeHtml(desc)+'</div></div></div><p class="cart-item-description">'+escapeHtml(extra)+'</p><div class="cart-item-bottom"><div class="cart-quantity"><button type="button" data-dec="'+i+'" aria-label="کاهش تعداد">−</button><b>'+fa(x.quantity)+'</b><button type="button" data-inc="'+i+'" aria-label="افزایش تعداد">＋</button><button type="button" class="cart-remove" data-del="'+i+'">♧ حذف</button></div><strong class="cart-item-price">'+money(x.price_minor*x.quantity,x.currency)+' <small>'+escapeHtml(x.currency)+'</small></strong></div></article>';
@@ -579,7 +579,7 @@ async function init_account(){
  const user=s.user,phone=user.user_metadata?.phone||'ثبت نشده';
  $('#account').innerHTML='<div class="profile-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></div><div class="profile-user"><b>'+escapeHtml(user.user_metadata?.display_name||'کاربر ZERO Config')+'</b><small>'+escapeHtml(user.email||'')+'</small><span class="profile-vip">حساب کاربری فعال</span></div>';
  const bal=document.createElement('div');bal.className='profile-balance';bal.innerHTML='<span>شماره تماس ثبت‌شده</span><strong>'+escapeHtml(phone)+'</strong>';$('#account').insertAdjacentElement('afterend',bal);
- const logout=document.createElement('button');logout.id='logout';logout.className='btn btn-light';logout.style.cssText='margin-top:10px;width:100%';logout.textContent='خروج از حساب';bal.insertAdjacentElement('afterend',logout);
+ const logout=document.createElement('button');logout.id='logout';logout.className='profile-logout';logout.innerHTML='<span class="profile-menu-label"><span class="profile-menu-icon">↪</span><span>خروج از حساب</span></span><b>‹</b>';document.querySelector('.profile-menu').append(logout);
  $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
  const {data:orders,error}=await supabase.from('store_orders').select('id,tracking_code,total_minor,currency,status,payment_url,admin_note,created_at').order('created_at',{ascending:false});
  if(error){$('#orders').innerHTML='<div class="empty">خطا در دریافت سفارش‌ها: '+escapeHtml(error.message)+'</div>';$('#activeAccountServices').innerHTML='<div class="empty">اطلاعات سرویس‌ها در دسترس نیست.</div>';return}
