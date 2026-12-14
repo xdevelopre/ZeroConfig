@@ -93,6 +93,7 @@ jobs:
             reports.push({ storefrontPerformance: timing });
             await home.setViewportSize({ width: 390, height: 844 });
             if (await home.locator('.mobile-nav svg').count() < 4) failures.push('Mobile navigation is incomplete');
+            if (await home.locator('.quick-category').count() !== 4) failures.push('Quick category row mismatch');
             const mobileWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
             if (mobileWidth.scroll > mobileWidth.client + 2) failures.push('Storefront home overflows horizontally on mobile');
 
