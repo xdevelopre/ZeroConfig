@@ -131,8 +131,6 @@ function zcAdminButtonName(button){
  const label=(button.textContent||'').trim();
  if(button.matches('#logout')||label.includes('خروج'))return 'logout';
  if(button.matches('#refreshAll')||label.includes('به‌روزرسانی'))return 'refresh';
- if(button.matches('#forgotPassword')||label.includes('بازیابی'))return 'key';
- if(button.matches('#resendConfirm'))return 'send';
  if(button.matches('#loginForm button')||label.includes('ورود امن'))return 'login';
  if(button.matches('#resetProduct,#categoryReset')||label.includes('فرم جدید'))return 'plus';
  if(button.matches('[data-edit],[data-category-edit]'))return 'edit';
@@ -141,7 +139,6 @@ function zcAdminButtonName(button){
  if(button.matches('[data-accept],[data-review-approve]'))return 'check';
  if(button.matches('[data-reject],[data-review-reject]'))return 'close';
  if(button.matches('[data-paid]'))return 'wallet';
- if(button.closest('#passwordForm'))return 'shield';
  if(button.closest('#bulkPriceForm'))return 'refresh';
  if(button.closest('#builderSettingsForm'))return 'wallet';
  if(button.closest('#productForm,#categoryForm'))return 'save';
