@@ -109,7 +109,7 @@ jobs:
               if (path.endsWith('/signup')) {
                 const body = req.postDataJSON() || {}; signupCalls.push(body);
                 return route.fulfill({ status: 200, headers: { ...cors(req), 'content-type': 'application/json' },
-                  body: JSON.stringify({ user: testUser(String(body.email || '').toLowerCase(), body.data || {}).user, session: testUser(String(body.email || '').toLowerCase(), body.data || {}) }) });
+                  body: JSON.stringify(testUser(String(body.email || '').toLowerCase(), body.data || {})) });
               }
               return route.continue();
             });
