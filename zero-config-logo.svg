@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 610" role="img" aria-labelledby="title desc">
+<title id="title">ZERO CONFIG</title><desc id="desc">ZERO CONFIG — اتصال بدون مرز</desc>
+<rect width="720" height="610" rx="34" fill="#fff"/>
+<g fill="none" stroke="#df1728" stroke-width="34" stroke-linejoin="miter">
+<path d="M185 78H354L286 174H207L111 322H300L390 91"/>
+<path d="M195 105H304L245 190H226L155 300H282"/>
+<path d="M433 82a125 125 0 1 1 0 250a125 125 0 1 1 0-250Z"/>
+</g>
+<path d="M433 119a88 88 0 1 1 0 176a88 88 0 1 1 0-176Z" fill="#fff"/>
+<path d="M365 267L433 208" fill="none" stroke="#df1728" stroke-width="15" stroke-linecap="round"/>
+<circle cx="433" cy="208" r="19" fill="#fff" stroke="#df1728" stroke-width="12"/>
+<text x="360" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="65" font-weight="900" letter-spacing="-2"><tspan fill="#df1728">ZERO</tspan><tspan dx="14" fill="#17202d">CONFIG</tspan></text>
+<text x="360" y="505" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="36" font-weight="700" fill="#17202d">اتصال بدون مرز.</text>
+</svg>
