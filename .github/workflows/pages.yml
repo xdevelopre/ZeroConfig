@@ -81,8 +81,8 @@ jobs:
           async function openPage(path, label, viewport = { width: 1365, height: 900 }) {
             const page = await browser.newPage({ viewport });
             page.on('pageerror', error => failures.push(label + ' JS: ' + error.message));
-  page.on('console', message => { if (message.type() === 'error') failures.push(label + ' console: ' + message.text()); });
-  page.on('requestfailed', request => failures.push(label + ' request failed: ' + request.url() + ' ' + (request.failure()?.errorText || '')));
+            page.on('console', message => { if (message.type() === 'error') failures.push(label + ' console: ' + message.text()); });
+            page.on('requestfailed', request => failures.push(label + ' request failed: ' + request.url() + ' ' + (request.failure()?.errorText || '')));
             await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 90000 });
             return page;
           }
