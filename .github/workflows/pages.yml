@@ -82,16 +82,25 @@ jobs:
               const req = route.request();
               const url = new URL(req.url());
               const body = (() => { try { return req.postDataJSON() || {}; } catch { return {}; } })();
+              const corsHeaders = {
+                'access-control-allow-origin': '*',
+                'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+                'access-control-allow-headers': req.headers()['access-control-request-headers'] || 'apikey,authorization,content-type,x-client-info,x-supabase-api-version'
+              };
+              if (req.method() === 'OPTIONS') {
+                await route.fulfill({ status: 204, headers: corsHeaders });
+                return;
+              }
               if (url.pathname.endsWith('/otp')) {
                 calls.otp.push({ body, url: req.url(), method: req.method() });
-                await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+                await route.fulfill({ status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' }, body: '{}' });
                 return;
               }
               if (url.pathname.endsWith('/verify')) {
                 calls.verify.push({ body, url: req.url(), method: req.method() });
                 const email = String(body.email || '').toLowerCase();
                 await route.fulfill({
-                  status: 200, contentType: 'application/json',
+                  status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' },
                   body: JSON.stringify(makeSession(email, metadata))
                 });
                 return;
@@ -100,7 +109,7 @@ jobs:
                 calls.updateUser.push({ body, url: req.url(), method: req.method() });
                 const email = String(body.email || 'customer@example.com').toLowerCase();
                 await route.fulfill({
-                  status: 200, contentType: 'application/json',
+                  status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' },
                   body: JSON.stringify({
                     id: '00000000-0000-4000-8000-000000000123', aud: 'authenticated',
                     role: 'authenticated', email, email_confirmed_at: new Date().toISOString(),
@@ -209,15 +218,25 @@ jobs:
             const adminCalls = { otp: [], verify: [], updateUser: [], rpc: [] };
             await installAuthMocks(admin, {}, adminCalls);
             await admin.route('**/rest/v1/**', async route => {
-              const path = new URL(route.request().url()).pathname;
+              const req = route.request();
+              const corsHeaders = {
+                'access-control-allow-origin': '*',
+                'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+                'access-control-allow-headers': req.headers()['access-control-request-headers'] || 'apikey,authorization,content-type,x-client-info,x-supabase-api-version'
+              };
+              if (req.method() === 'OPTIONS') {
+                await route.fulfill({ status: 204, headers: corsHeaders });
+                return;
+              }
+              const path = new URL(req.url()).pathname;
               if (path.endsWith('/rpc/is_zero_config_admin')) {
                 adminCalls.rpc.push('is_zero_config_admin');
-                await route.fulfill({ status: 200, contentType: 'application/json', body: 'true' });
+                await route.fulfill({ status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' }, body: 'true' });
               } else if (path.endsWith('/rpc/get_store_analytics_summary')) {
                 adminCalls.rpc.push('get_store_analytics_summary');
-                await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+                await route.fulfill({ status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' }, body: '{}' });
               } else {
-                await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+                await route.fulfill({ status: 200, headers: { ...corsHeaders, 'content-type': 'application/json' }, body: '[]' });
               }
             });
             await admin.locator('#sendAdminOtp').click();
