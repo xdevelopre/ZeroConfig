@@ -249,9 +249,16 @@ jobs:
             if (String(adminCalls.otp[0]?.body?.email || '').toLowerCase() !== 'xdeveloper.com@gmail.com') failures.push('Admin OTP was not sent only to approved email');
             if (adminCalls.otp[0]?.url?.includes('localhost')) failures.push('Admin redirect unexpectedly points to localhost');
             await admin.locator('#adminOtp').fill('123456');
-            await admin.locator('#loginForm').evaluate(form => form.requestSubmit());
-            await admin.locator('#adminApp').waitFor({ state: 'visible', timeout: 20000 });
-            if (adminCalls.verify.length !== 1 || adminCalls.verify[0]?.body?.type !== 'email') failures.push('Admin email OTP was not verified');
+            await admin.locator('#verifyAdminOtp').click();
+            try { await admin.locator('#adminApp').waitFor({ state: 'visible', timeout: 12000 }); } catch {}
+            const adminAfter = await admin.evaluate(() => ({
+              message: document.querySelector('#loginMsg')?.textContent || '',
+              loginHidden: !!document.querySelector('#loginBox')?.hidden,
+              appHidden: !!document.querySelector('#adminApp')?.hidden
+            }));
+            console.log('ADMIN OTP DIAGNOSTICS', JSON.stringify({ adminAfter, calls: adminCalls }));
+            if (adminAfter.appHidden) failures.push('Admin OTP did not open the dashboard: ' + JSON.stringify({ adminAfter, calls: adminCalls }));
+            if (adminCalls.verify.length !== 1 || adminCalls.verify[0]?.body?.type !== 'email') failures.push('Admin email OTP was not verified: ' + JSON.stringify(adminCalls.verify));
             if (!adminCalls.rpc.includes('is_zero_config_admin')) failures.push('Admin database-role check was not called');
           
             if (failures.length) throw new Error(failures.join('\n'));
