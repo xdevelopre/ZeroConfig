@@ -37,6 +37,7 @@ jobs:
             await page.waitForSelector('#app', { timeout: 20000 });
             await page.goto(base + 'index.html?page=auth', { waitUntil: 'domcontentloaded', timeout: 60000 });
             await page.waitForSelector('#authForm', { timeout: 20000 });
+            await page.waitForSelector('#authForm[data-auth-ready="true"]', { timeout: 30000 });
             const fields = await page.evaluate(() => ({
               phone: !!document.querySelector('#signupPhone'),
               email: !!document.querySelector('#signupEmail'),
@@ -56,6 +57,7 @@ jobs:
             const admin = await page.goto(base + 'admin.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
             if (!admin || admin.status() >= 400) failures.push('Admin page HTTP status: ' + (admin?.status() ?? 'no response'));
             await page.waitForSelector('#loginForm', { timeout: 20000 });
+            await page.waitForSelector('#loginForm[data-auth-ready="true"]', { timeout: 30000 });
             const adminAuth = await page.evaluate(() => ({
               email: document.querySelector('#email')?.value || '',
               emailLocked: !!document.querySelector('#email')?.readOnly,
