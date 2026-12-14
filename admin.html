@@ -185,7 +185,14 @@ $('#resendAdminOtp').onclick=sendAdminOtp;
 $('#loginForm').onsubmit=async e=>{
  e.preventDefault();
  if(!adminOtpSent){msg('#loginMsg','ابتدا کد ورود را درخواست کنید.');return}
- const token=asciiOtp($('#adminOtp').value).replace(/\D/g,'');
+ const rawOtp=String($('#adminOtp').value||'').trim();
+ const token=rawOtp
+  .replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+  .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  .replace(/[^0-9]/g,'');
+ $('#loginMsg').dataset.otpInputLength=String(rawOtp.length);
+ $('#loginMsg').dataset.otpNormalizedLength=String(token.length);
+ $('#loginMsg').dataset.otpValid=String(/^\d{6}$/.test(token));
  if(!/^\d{6}$/.test(token)){msg('#loginMsg','کد ورود باید دقیقاً ۶ رقم باشد.');return}
  $('#verifyAdminOtp').disabled=true;msg('#loginMsg','در حال بررسی کد و سطح دسترسی…');
  try{
