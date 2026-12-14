@@ -43,6 +43,8 @@ jobs:
               emailOtp: !!document.querySelector('#signupOtp'),
               password: !!document.querySelector('#newPassword'),
               confirmPassword: !!document.querySelector('#confirmPassword'),
+              customerOtpLogin: !!document.querySelector('#sendLoginOtp'),
+              loginOtpField: !!document.querySelector('#loginOtp'),
               smsOtpRemoved: !document.querySelector('#phoneOtp, #phoneForm')
             }));
             if (Object.entries(fields).some(([k, v]) => !v)) failures.push('Registration UI incomplete: ' + JSON.stringify(fields));
@@ -53,8 +55,20 @@ jobs:
             if (await page.locator('#passwordStep').isVisible()) failures.push('Password stage should remain hidden before email verification');
             const admin = await page.goto(base + 'admin.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
             if (!admin || admin.status() >= 400) failures.push('Admin page HTTP status: ' + (admin?.status() ?? 'no response'));
+            await page.waitForSelector('#loginForm', { timeout: 20000 });
+            const adminAuth = await page.evaluate(() => ({
+              email: document.querySelector('#email')?.value || '',
+              emailLocked: !!document.querySelector('#email')?.readOnly,
+              otp: !!document.querySelector('#adminOtp'),
+              send: !!document.querySelector('#sendAdminOtp'),
+              verify: !!document.querySelector('#verifyAdminOtp'),
+              password: !!document.querySelector('#loginBox input[type="password"]')
+            }));
+            if (adminAuth.email.toLowerCase() !== 'xdeveloper.com@gmail.com' || !adminAuth.emailLocked || !adminAuth.otp || !adminAuth.send || !adminAuth.verify || adminAuth.password) {
+              failures.push('Admin OTP-only access form is incorrect: ' + JSON.stringify(adminAuth));
+            }
             if (failures.length) throw new Error(failures.join('\n'));
-            console.log('PASS: published store, signup form, phone/email fields, OTP/password stages and admin page.');
+            console.log('PASS: published store, signup + customer login email OTP controls, phone unverified state, fixed-email admin OTP-only login.');
           } finally {
             await browser.close();
           }
