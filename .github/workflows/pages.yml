@@ -89,6 +89,19 @@ jobs:
           try {
             const home = await openPage('index.html', 'store-home');
             await home.locator('#app h1').first().waitFor({ state: 'visible', timeout: 30000 });
+            await home.locator('#zcWelcome').waitFor({ state: 'visible', timeout: 10000 });
+            if (!(await home.locator('#zcWelcomeContinue').isDisabled())) failures.push('Welcome continue must require explicit consent');
+            await home.locator('#zcWelcomeLang').click();
+            if (!(await home.locator('#zcWelcomeTitle').textContent()).includes('Smart')) failures.push('Welcome language switch did not update copy');
+            await home.locator('#zcWelcomeLang').click();
+            await home.locator('#zcWelcomeTheme').click();
+            if (await home.locator('html').getAttribute('data-zc-theme') !== 'dark') failures.push('Welcome theme switch did not enable dark mode');
+            await home.locator('#zcWelcomeTheme').click();
+            if (await home.locator('html').getAttribute('data-zc-theme') !== 'light') failures.push('Welcome theme switch did not restore light mode');
+            await home.locator('#zcWelcomeConsent').check();
+            await home.locator('#zcWelcomeContinue').click();
+            if (await home.locator('#zcWelcome').count()) failures.push('Welcome screen did not close after consent');
+            reports.push({ welcome: 'consent gate, Persian/English welcome copy, and light/dark theme checked' });
             const timing = await home.evaluate(() => {
               const n = performance.getEntriesByType('navigation')[0];
               return n ? { domContentLoadedMs: Math.round(n.domContentLoadedEventEnd),
