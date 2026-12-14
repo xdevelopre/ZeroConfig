@@ -557,3 +557,19 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .brand-logo-word{grid-area:auto;color:var(--zc-red);font-size:25px;line-height:1;font-weight:1000;letter-spacing:-2px;display:inline-flex;align-items:center;justify-content:center;width:42px;flex:none}
 .profile-page-head{direction:ltr}
 .profile-page-head>div{direction:rtl;text-align:right}
+
+.offer-products{grid-auto-flow:initial;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;gap:6px}
+.offer-product{grid-template-columns:48px minmax(0,1fr);gap:5px;padding:6px;align-items:start}
+.offer-product-image{width:48px;height:52px;border-radius:7px}
+.offer-product-info b{font-size:8px;line-height:1.5}
+.offer-product-info small{font-size:7px;line-height:1.4}
+.offer-product-info strong{font-size:8px}
+.offer-product-info>a{font-size:7px}
+.offer-product-tag{font-size:6px;padding:1px 4px}
+.cart-item-symbol-image{background-size:378px 672px;background-position:-250px -137px}
+@media(max-width:380px){
+ .offer-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .offer-product{grid-template-columns:40px minmax(0,1fr);gap:4px;padding:5px}
+ .offer-product-image{width:40px;height:44px}
+ .offer-product-info small{display:none}
+}
