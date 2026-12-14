@@ -693,33 +693,68 @@ async function init_account(){
 }
 
 function init_help(){
- const key='zc_help_completed_v1',checks=[...document.querySelectorAll('[data-help-done]')];
+ const doneKey='zc_help_completed_v1',stepKey='zc_help_current_step_v1';
+ const checks=[...document.querySelectorAll('[data-help-done]')];
+ const steps=[...document.querySelectorAll('.help-step')];
+ const jumps=[...document.querySelectorAll('.help-jump a')];
  const bar=document.querySelector('#helpProgressBar'),label=document.querySelector('#helpProgressText'),percent=document.querySelector('#helpProgressPercent');
- let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{done=[]}
+ const stepsRoot=document.querySelector('.help-steps');
+ if(!steps.length||!stepsRoot)return;
+ let done=[],current=0;
+ try{const saved=JSON.parse(localStorage.getItem(doneKey)||'[]');if(Array.isArray(saved))done=saved.map(Number).filter(Number.isFinite)}catch{}
+ try{const saved=Number(localStorage.getItem(stepKey));if(Number.isInteger(saved))current=Math.min(steps.length-1,Math.max(0,saved))}catch{}
+ const controls=document.createElement('section');
+ controls.className='help-wizard-controls';
+ controls.setAttribute('aria-label','کنترل مرحله‌های آموزش');
+ controls.innerHTML='<div class="help-wizard-status"><span class="help-wizard-dot"></span><b id="helpCurrentTitle">مرحله ۱ از ۷</b><small id="helpCurrentHint">با دکمه بعدی ادامه بده</small></div><div class="help-wizard-actions"><button type="button" class="help-prev" id="helpPrev">مرحله قبل</button><button type="button" class="help-next" id="helpNext">مرحله بعد</button></div>';
+ const jump=document.querySelector('.help-jump');
+ if(jump)jump.insertAdjacentElement('afterend',controls);else stepsRoot.insertAdjacentElement('beforebegin',controls);
+ const prev=controls.querySelector('#helpPrev'),next=controls.querySelector('#helpNext');
+ const persist=()=>{try{localStorage.setItem(doneKey,JSON.stringify([...new Set(done)]));localStorage.setItem(stepKey,String(current))}catch{}};
  const render=()=>{
   const completed=checks.filter(x=>done.includes(Number(x.dataset.helpDone))).length;
   const pct=Math.round(completed/checks.length*100);
   checks.forEach(x=>x.checked=done.includes(Number(x.dataset.helpDone)));
+  steps.forEach((step,i)=>{const active=i===current;step.classList.toggle('is-active',active);step.setAttribute('aria-hidden',String(!active));step.hidden=!active;});
+  jumps.forEach((a,i)=>{a.classList.toggle('is-current',i===current);a.setAttribute('aria-current',i===current?'step':'false')});
   if(bar)bar.style.width=pct+'%';
   if(label)label.textContent=fa(completed)+' از '+fa(checks.length)+' مرحله تکمیل شده';
   if(percent)percent.textContent=fa(pct)+'٪';
+  const title=steps[current]?.querySelector('h2')?.textContent||'آموزش';
+  controls.querySelector('#helpCurrentTitle').textContent='مرحله '+fa(current+1)+' از '+fa(steps.length)+' · '+title;
+  controls.querySelector('#helpCurrentHint').textContent=done.includes(current+1)?'این مرحله تکمیل شده':'پس از انجام کار، مرحله را علامت بزن';
+  prev.disabled=current===0;
+  next.textContent=current===steps.length-1?'پایان آموزش':'مرحله بعد';
+  next.classList.toggle('is-finish',current===steps.length-1);
+ };
+ const go=(index,scroll=true)=>{
+  current=Math.max(0,Math.min(steps.length-1,index));persist();render();
+  if(scroll){steps[current].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});steps[current].querySelector('h2')?.setAttribute('tabindex','-1');steps[current].querySelector('h2')?.focus({preventScroll:true});}
+  if(jumps[current])history.replaceState(null,'',jumps[current].getAttribute('href'));
  };
  checks.forEach(x=>x.addEventListener('change',()=>{
   const n=Number(x.dataset.helpDone);
   done=x.checked?[...new Set([...done,n])]:done.filter(v=>v!==n);
-  try{localStorage.setItem(key,JSON.stringify(done))}catch{}
-  render();
+  persist();render();
  }));
- document.querySelector('#helpReset')?.addEventListener('click',()=>{
-  done=[];try{localStorage.removeItem(key)}catch{}render();
-  document.querySelector('#help-step-1')?.scrollIntoView({behavior:'smooth',block:'start'});
+ jumps.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(i)}));
+ prev.addEventListener('click',()=>go(current-1));
+ next.addEventListener('click',()=>{
+  if(current<steps.length-1){const check=checks.find(x=>Number(x.dataset.helpDone)===current+1);if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}))}go(current+1)}
+  else{const check=checks.find(x=>Number(x.dataset.helpDone)===current+1);if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}))}toast('آموزش کامل شد؛ هر زمان خواستی می‌توانی دوباره مرور کنی.')}
  });
- document.querySelectorAll('.help-jump a').forEach(a=>a.addEventListener('click',e=>{
-  const target=document.querySelector(a.getAttribute('href'));
-  if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}
- }));
+ document.querySelector('#helpReset')?.addEventListener('click',()=>{
+  done=[];current=0;try{localStorage.removeItem(doneKey);localStorage.removeItem(stepKey)}catch{}render();go(0);
+ });
+ document.addEventListener('keydown',e=>{
+  if(!document.querySelector('.help-page'))return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+  if(e.altKey&&e.key==='ArrowRight'){e.preventDefault();go(current+1)}
+  if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();go(current-1)}
+ });
  render();
 }
+
 function renderPage(){
  const q=new URLSearchParams(location.search),requested=q.get('page')||'index';
  const allowed=["index","categories","catalog","product","builder","cart","auth","checkout","account","help"];
