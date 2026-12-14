@@ -312,8 +312,12 @@ async function init_cart(){
 const $=s=>document.querySelector(s);function render(){const c=cart();if(!c.length){$('#items').innerHTML='<div class="empty">سبد خرید خالی است.<br><a class="text-link" href="index.html?page=catalog">مشاهده فروشگاه</a></div>';$('#total').textContent='—';return}$('#items').innerHTML=c.map((x,i)=>'<div class="cart-item">'+(x.image?'<img src="'+escapeHtml(x.image)+'">':'<div class="category-icon" aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v8.5"/></svg></div>')+'<div><h3>'+escapeHtml(x.title)+'</h3><p>'+(x.kind==='custom'?escapeHtml(fa(x.configuration?.duration_days||0)+' روز · '+fa(x.configuration?.traffic_gb||0)+' گیگابایت'):'محصول فروشگاه')+'</p><div class="qty"><button data-dec="'+i+'">−</button><b>'+x.quantity+'</b><button data-inc="'+i+'">+</button><button data-del="'+i+'" style="width:auto;padding:0 8px;color:#d71935">حذف</button></div></div><strong>'+money(x.price_minor*x.quantity,x.currency)+'</strong></div>').join('');const curr=[...new Set(c.map(x=>x.currency))];$('#total').textContent=curr.length===1?money(c.reduce((a,x)=>a+x.price_minor*x.quantity,0),curr[0]):'ارزهای متفاوت'}document.addEventListener('click',e=>{const c=cart();for(const [a,f] of [['data-inc',i=>c[i].quantity=Math.min(20,c[i].quantity+1)],['data-dec',i=>c[i].quantity=Math.max(1,c[i].quantity-1)],['data-del',i=>c.splice(i,1)]]){const b=e.target.closest('['+a+']');if(b){f(+b.getAttribute(a));saveCart(c);render();return}}});render()
 }
 async function init_auth(){
-const supabase=await getSupabase();
 const $=s=>document.querySelector(s);
+const form=$('#authForm');
+form.querySelectorAll('button').forEach(button=>button.disabled=true);
+$('#authModeTabs').querySelectorAll('button').forEach(button=>button.disabled=true);
+$('#message').textContent='در حال آماده‌سازی سرویس ورود امن…';
+const supabase=await getSupabase();
 const next=new URLSearchParams(location.search).get('next')||'checkout';
 const signupStateKey='zc_signup_flow_v2';
 const adminEmail='xdeveloper.com@gmail.com';
@@ -392,6 +396,9 @@ finally{btn.disabled=false}
 const authError=new URLSearchParams(location.hash.replace(/^#/,''));
 if(!(await restoreSignupState()))setMode('login');
 if(authError.has('error')){history.replaceState(null,'',location.pathname+location.search);message('لینک ورود یا تأیید منقضی یا نامعتبر است. لطفاً از صفحه، کد شش‌رقمی تازه درخواست کنید.')}
+form.dataset.authReady='true';
+form.querySelectorAll('button').forEach(button=>button.disabled=false);
+$('#authModeTabs').querySelectorAll('button').forEach(button=>button.disabled=false);
 }
 async function init_checkout(){const supabase=await getSupabase();
 const $=s=>document.querySelector(s);const user=await requireLogin('checkout.html');if(!user)throw new Error('login required');const c=cart();if(!c.length){location.href='index.html?page=cart';return}trackStoreEvent('checkout_started','/checkout');const currencies=[...new Set(c.map(x=>x.currency))];const sum=c.reduce((a,x)=>a+x.price_minor*x.quantity,0);$('#summary').innerHTML=c.map(x=>'<div class="summary-row"><span>'+escapeHtml(x.title)+' × '+x.quantity+'</span><b>'+money(x.price_minor*x.quantity,x.currency)+'</b></div>').join('')+'<div class="summary-total">'+(currencies.length===1?money(sum,currencies[0]):'چندارزی')+'</div>';if(currencies.length>1){$('#submit').disabled=true;$('#msg').textContent='سبد خرید نمی‌تواند شامل ارزهای متفاوت باشد.'}$('#form').onsubmit=async e=>{e.preventDefault();$('#submit').disabled=true;$('#msg').textContent='در حال ثبت امن سفارش…';const items=c.map(x=>x.kind==='custom'?{kind:'custom',configuration:x.configuration,quantity:x.quantity}:{kind:'product',product_id:x.product_id,quantity:x.quantity});const{data,error}=await supabase.rpc('create_store_order',{p_items:items,p_contact:$('#contact').value.trim(),p_note:$('#note').value.trim()});if(error){$('#msg').textContent='خطا: '+error.message;$('#submit').disabled=false;return}saveCart([]);const o=data?.[0];$('#form').innerHTML='<div class="notice">سفارش ثبت شد.<br>کد رهگیری: <b>'+escapeHtml(o.tracking_code)+'</b><br>وضعیت: در انتظار بررسی مدیر</div><a class="btn btn-red" href="index.html?page=account">پیگیری سفارش</a>'}
