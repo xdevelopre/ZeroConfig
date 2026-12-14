@@ -120,6 +120,24 @@ jobs:
             await home.locator('#cartClear').click();
             if (await home.locator('.cart-item-card').count() !== 0) failures.push('Cart clear action did not clear cart items');
 
+            await home.goto(new URL('index.html?page=help', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await home.locator('.help-page').waitFor({ state: 'visible', timeout: 15000 });
+            if (await home.locator('.help-step').count() !== 7) failures.push('Help guide must contain seven stages');
+            if (await home.locator('.help-step.is-active').count() !== 1) failures.push('Help guide must show exactly one active stage');
+            if ((await home.locator('#helpCurrentTitle').textContent()).includes('مرحله ۱') === false) failures.push('Help guide did not start at stage one');
+            await home.locator('#helpNext').click();
+            if (await home.locator('.help-step.is-active').getAttribute('id') !== 'help-step-2') failures.push('Help next-stage navigation failed');
+            if (!(await home.locator('[data-help-done="1"]').isChecked())) failures.push('Advancing did not mark the completed stage');
+            await home.locator('#helpPrev').click();
+            if (await home.locator('.help-step.is-active').getAttribute('id') !== 'help-step-1') failures.push('Help previous-stage navigation failed');
+            await home.reload({ waitUntil: 'domcontentloaded' });
+            if (await home.locator('.help-step.is-active').getAttribute('id') !== 'help-step-1') failures.push('Help guide did not restore saved current stage');
+            if (!(await home.locator('[data-help-done="1"]').isChecked())) failures.push('Help guide did not restore completed-stage progress');
+            await home.setViewportSize({ width: 390, height: 844 });
+            const helpWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+            if (helpWidth.scroll > helpWidth.client + 2) failures.push('Help guide overflows horizontally on mobile');
+            reports.push({ helpGuide: '7 stages, next/previous, progress persistence, and mobile layout checked' });
+
             await home.goto(new URL('index.html?page=account', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#activeAccountServices').waitFor({ state: 'attached', timeout: 15000 });
             await home.locator('#orders').waitFor({ state: 'attached', timeout: 10000 });
