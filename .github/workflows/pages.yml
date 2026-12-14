@@ -152,6 +152,7 @@ jobs:
           
             const signup = await openPage('index.html?page=auth&next=account', 'customer-signup', { width: 390, height: 844 });
             await signup.locator('#authForm').waitFor({ state: 'attached', timeout: 30000 });
+            await signup.locator('#authForm[data-auth-ready="true"]').waitFor({ state: 'attached', timeout: 30000 });
             const authControls = await signup.evaluate(() => ({
               loginEmail: !!document.querySelector('#loginEmail'),
               loginPassword: !!document.querySelector('#loginPassword'),
@@ -189,6 +190,7 @@ jobs:
             if (signupCalls.updateUser[0]?.body?.data?.phone_verified !== false) failures.push('Phone must not be marked verified');
           
             const customerLogin = await openPage('index.html?page=auth&next=account', 'customer-otp-login', { width: 390, height: 844 });
+          await customerLogin.locator('#authForm[data-auth-ready="true"]').waitFor({ state: 'attached', timeout: 30000 });
             const loginCalls = { otp: [], verify: [], updateUser: [] };
             await installAuthMocks(customerLogin, { account_setup_complete: true }, loginCalls);
             await customerLogin.locator('#loginEmail').fill('existing@example.test');
@@ -202,6 +204,7 @@ jobs:
           
             const admin = await openPage('admin.html', 'admin', { width: 1365, height: 900 });
             await admin.locator('#loginBox').waitFor({ state: 'visible', timeout: 30000 });
+          await admin.locator('#loginForm[data-auth-ready="true"]').waitFor({ state: 'attached', timeout: 30000 });
             const adminShell = await admin.evaluate(() => ({
               email: document.querySelector('#email')?.value || '',
               emailReadOnly: !!document.querySelector('#email')?.readOnly,
