@@ -590,3 +590,30 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .order-product-icon{width:38px;height:34px;object-fit:contain;flex:none}
 .offer-product-art img{width:100%;height:100%;object-fit:contain}
 @media(max-width:720px){.zc-brand-logo{width:48px;height:41px}.category-heading-brand .zc-brand-logo,.cart-title-brand .zc-brand-logo,.profile-page-head .zc-brand-logo{width:52px;height:45px}}
+
+/* Refined icons, compact cart controls and motion system */
+.home-quick-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.quick-category{transition:transform .22s ease}
+.quick-category:hover{transform:translateY(-3px)}
+.quick-category-icon{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease}
+.quick-category:hover .quick-category-icon{transform:translateY(-3px) scale(1.035);box-shadow:0 9px 20px rgba(31,40,58,.09)}
+.category-art{transition:transform .22s ease,box-shadow .22s ease}
+.home-category-card:hover .category-art{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 18px rgba(31,40,58,.09)}
+.quick-category-icon svg,.category-art svg{display:block;width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.cart-quantity{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.cart-quantity button{display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:1px solid #e1e5eb;border-radius:9px;background:#fff;color:#2d3542;font-size:17px;font-weight:600;line-height:1;box-shadow:none;transform:none}
+.cart-quantity button:hover{background:#fff3f5;border-color:#f1b8c2;color:var(--zc-red);box-shadow:0 3px 9px rgba(229,29,57,.08)}
+.cart-quantity b{min-width:20px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cart-quantity .cart-remove{flex:0 0 auto;width:auto;min-width:0;height:28px;min-height:28px;margin-inline-start:3px;padding:0 7px;border:0;background:#fff2f3;color:var(--zc-red);font-size:10px;font-weight:800}
+.cart-quantity .cart-remove:hover{background:#ffe5e9}
+.product-card,.category-card,.home-category-card,.offer-product,.cart-item-card,.order-card,.profile-menu{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease}
+.product-card:hover,.offer-product:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,25,35,.09)}
+.home-banner{animation:zcHomeEnter .55s cubic-bezier(.2,.8,.2,1) both}
+.quick-category,.home-category-card,.offer-product{animation:zcHomeEnter .45s ease both}
+.quick-category:nth-child(2),.home-category-card:nth-child(2){animation-delay:.04s}
+.quick-category:nth-child(3),.home-category-card:nth-child(3){animation-delay:.08s}
+.quick-category:nth-child(4),.home-category-card:nth-child(4){animation-delay:.12s}
+.quick-category:nth-child(5){animation-delay:.16s}
+@keyframes zcHomeEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.home-quick-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.quick-category-icon{width:50px;height:50px}.quick-category b{font-size:9px}.quick-category small{font-size:8px}.cart-quantity{gap:4px}.cart-quantity button{flex-basis:30px;width:30px;height:30px;min-width:30px;min-height:30px}}
+@media(prefers-reduced-motion:reduce){.home-banner,.quick-category,.home-category-card,.offer-product{animation:none!important}.quick-category:hover,.home-category-card:hover .category-art{transform:none}}
