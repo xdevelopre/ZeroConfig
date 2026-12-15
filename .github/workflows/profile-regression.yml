@@ -144,6 +144,7 @@ jobs:
             });
             await account.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
             if (await account.locator('#zcWelcome').count()) { await account.locator('#zcWelcomeConsent').check(); await account.locator('#zcWelcomeContinue').click(); }
+            await account.locator('#logout').waitFor({ state: 'attached', timeout: 20000 });
             await account.locator('#accountProfileForm').waitFor({ state: 'attached', timeout: 20000 });
             await account.locator('.profile-menu-toggle[data-panel="accountProfilePanel"]').click();
             await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 10000 });
