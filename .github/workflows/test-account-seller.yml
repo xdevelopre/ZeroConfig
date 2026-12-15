@@ -348,9 +348,10 @@ jobs:
             const paymentCall=state.calls.find(x=>x.name==='submit_customer_payment');
             if(paymentCall?.body?.p_bank_tracking_code!=='BANK-TRACE-987654')failures.push('bank reference code was not submitted via secure RPC');
             if(state.order.status!=='awaiting_payment')failures.push('customer submission must not directly mark order paid');
+            await customer.screenshot({path:'customer-bank-transfer.png',fullPage:true});
             await customer.goto('http://127.0.0.1:4173/index.html?page=account-notifications',{waitUntil:'networkidle'});
             if(!(await customer.locator('.account-subpage-content').textContent()).includes('BANK-TRACE-987654'))failures.push('payment report tracking code missing from notifications');
-            await customer.screenshot({path:'customer-payment.png',fullPage:true});
+            await customer.screenshot({path:'customer-notifications.png',fullPage:true});
             await customer.close();
 
             // Admin payment review, card settings and card-to-bank verification.
@@ -440,7 +441,8 @@ jobs:
           name: zero-config-account-payment-ad-screenshots
           path: |
             account-*.png
-            customer-payment.png
+            customer-bank-transfer.png
+            customer-notifications.png
             admin-payment.png
             admin-ads.png
           if-no-files-found: ignore
