@@ -1081,16 +1081,24 @@ function renderPage(){
 }
 function installRouteTransitions(){
  document.addEventListener('click',event=>{
-  const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download'))return;
-  let url;try{url=new URL(link.href,location.href)}catch{return}
-  if(url.origin!==location.origin||url.pathname!==location.pathname||url.href===location.href)return;
+  const target=event.target instanceof Element?event.target:null;
+  const link=target?.closest('a[href]');
+  if(!link||link.target==='_blank'||link.hasAttribute('download')||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(event.button!=null&&event.button!==0)return;
+  let url;try{url=new URL(link.getAttribute('href'),location.href)}catch{return}
+  if(url.origin!==location.origin||url.pathname!==location.pathname)return;
   if(url.hash&&url.search===location.search)return;
+  if(url.href===location.href)return;
   event.preventDefault();
-  const go=()=>{history.pushState({},'',url.pathname+url.search+url.hash);renderPage();window.scrollTo({top:0,left:0,behavior:'instant'})};
-  if(document.startViewTransition)document.startViewTransition(go);
-  else{const root=document.querySelector('#app');root?.classList.add('route-leaving');setTimeout(()=>{go();root?.classList.remove('route-leaving')},110)}
+  try{history.pushState({},'',url.pathname+url.search+url.hash)}
+  catch{location.assign(url.href);return}
+  renderPage();
+  window.scrollTo(0,0);
+ },true);
+ window.addEventListener('popstate',()=>{
+  renderPage();
+  window.scrollTo(0,0);
  });
- window.addEventListener('popstate',()=>{renderPage();window.scrollTo({top:0,left:0,behavior:'instant'})});
 }
 zcInstallInteractions();
 installRouteTransitions();
