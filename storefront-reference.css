@@ -1357,3 +1357,199 @@ html[data-zc-locale="en"] .profile-menu-label{flex-direction:row}
  #app>.page,::view-transition-old(root),::view-transition-new(root){animation:none!important}
  #app.route-leaving{transition:none!important}
 }
+
+
+/* Uploaded DigiKala-style account illustrations */
+.profile-avatar-illustration{
+ display:block;object-fit:contain;object-position:center;
+ background:#fff4d9!important;border-radius:50%;
+ border:1px solid #f2e3bf!important;padding:2px;
+}
+.profile-shortcut-icon img{
+ display:block;width:31px;height:31px;object-fit:contain;
+}
+.profile-state-icon img{
+ display:block;width:100%;height:100%;max-width:48px;max-height:48px;
+ object-fit:contain;
+}
+.empty-with-art{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:8px;min-height:190px;padding:20px;text-align:center;
+}
+.empty-with-art img{
+ display:block;width:min(132px,48%);height:112px;object-fit:contain;
+ margin:0 auto 2px;
+}
+.empty-with-art b{font-size:13px;font-weight:800;color:inherit}
+.empty-with-art a{font-size:11px;font-weight:800;color:var(--red,#ef4056)}
+.account-empty-art-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.account-empty-art-panel img{
+ width:min(150px,55%);height:118px;object-fit:contain;display:block;margin:4px auto;
+}
+.bank-transfer-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bank-transfer-heading img{width:42px;height:42px;object-fit:contain;flex:none}
+.bank-transfer-heading h3{margin:0!important}
+
+/* Consistent full dark palette for every storefront surface */
+html[data-zc-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0e131b;
+ --line:#303b4b;
+ --muted:#aab5c5;
+ --ink:#e8eef6;
+ --red:#ff667a;
+}
+html[data-zc-theme="dark"] body{
+ background:#0e131b!important;color:#e8eef6!important;
+}
+html[data-zc-theme="dark"] .site-header{
+ background:#151c27!important;color:#e8eef6!important;
+ border-color:#303b4b!important;
+ box-shadow:0 6px 24px rgba(0,0,0,.28)!important;
+}
+html[data-zc-theme="dark"] .top-strip,
+html[data-zc-theme="dark"] .main-nav{
+ background:#151c27!important;border-color:#303b4b!important;
+}
+html[data-zc-theme="dark"] .nav-inner{color:#c3ccda!important}
+html[data-zc-theme="dark"] :is(
+ .panel,.profile-identity,.profile-shortcuts>a,.profile-verification,
+ .profile-section,.profile-menu,.profile-name-editor,.settings-hero,
+ .settings-card,.account-subpage-head,.account-form-panel,
+ .account-empty-panel,.account-order-card,.seller-welcome,
+ .seller-apply-panel,.seller-products-panel,.seller-product-row,
+ .bank-transfer-panel,.account-notification-card,.cart-item-card,
+ .cart-bill,.coupon-card,.order-card,.order-product-card,
+ .active-service-card,.profile-balance,.home-guest-card,.paid-order,
+ .review-card,.help-progress,.help-step,.detail-info,.gallery,
+ .offer-product,.home-category-card,.category-card,.category-screen-card,
+ .product-card,.category-card-large,.zc-subscription-modal
+){
+ background-color:#151c27!important;color:#e8eef6!important;
+ border-color:#303b4b!important;
+ box-shadow:0 6px 22px rgba(0,0,0,.16)!important;
+}
+html[data-zc-theme="dark"] .settings-hero{
+ background:linear-gradient(130deg,#151c27,#1a2533)!important;
+}
+html[data-zc-theme="dark"] :is(
+ .profile-toolbar a,.profile-dk .profile-menu a,
+ .profile-menu a,.settings-link-row,.account-order-items,
+ .account-order-card>footer,.account-form-panel hr,
+ .bank-transfer-number,.bank-transfer-holder
+){
+ background-color:transparent!important;border-color:#303b4b!important;
+ color:#e8eef6!important;
+}
+html[data-zc-theme="dark"] :is(
+ h1,h2,h3,h4,b,strong,.profile-user b,.profile-dk .profile-menu-label>span:last-child,
+ .settings-card-title h2,.settings-link-row b,.account-order-card>header b,
+ .account-order-items b,.seller-product-row b,.bank-transfer-number b,
+ .bank-transfer-holder b,.product-info h3,.offer-product-info b
+){color:#f1f5fa!important}
+html[data-zc-theme="dark"] :is(
+ p,small,label,.product-desc,.profile-user small,.settings-hero p,
+ .settings-card-title p,.settings-link-row small,.settings-footnote,
+ .account-subpage-head p,.account-order-card>small,.account-order-card>footer,
+ .seller-product-row small,.bank-transfer-number span,.bank-transfer-holder span,
+ .bank-transfer-panel>p,.customer-payment-form>small,
+ .account-notification-copy small,.account-notification-copy time,
+ .help-step p,.overview-hint
+){color:#aab5c5!important}
+html[data-zc-theme="dark"] :is(
+ input,select,textarea,.searchbar,.config-delivery,.active-config,
+ .service-metrics>div,.settings-choice,.settings-choice.active,
+ .quantity-stepper,.cart-item-description,.paid-order-body,
+ .admin-table-wrap,.home-status
+){
+ background:#202a38!important;color:#edf2f8!important;
+ border-color:#39475a!important;
+}
+html[data-zc-theme="dark"] input::placeholder,
+html[data-zc-theme="dark"] textarea::placeholder{color:#8794a7!important}
+html[data-zc-theme="dark"] :is(.settings-choice,.btn-light,.btn-outline){
+ color:#e8eef6!important;
+}
+html[data-zc-theme="dark"] .settings-choice.active{
+ background:#292d40!important;border-color:#ff667a!important;
+}
+html[data-zc-theme="dark"] .profile-dk .profile-menu a{
+ border-top-color:#303b4b!important;
+}
+html[data-zc-theme="dark"] .profile-dk .profile-menu a:last-child{
+ border-bottom-color:#303b4b!important;
+}
+html[data-zc-theme="dark"] .profile-menu-icon{color:#e8eef6!important}
+html[data-zc-theme="dark"] .profile-menu-icon svg{
+ stroke:currentColor!important;fill:none!important;
+}
+html[data-zc-theme="dark"] .profile-avatar-illustration{
+ background:#fff4d9!important;border-color:#8f7650!important;
+}
+html[data-zc-theme="dark"] .profile-shortcut-icon{
+ background:#252f3d!important;color:#ff8797!important;
+}
+html[data-zc-theme="dark"] .profile-state-icon{background:transparent!important}
+html[data-zc-theme="dark"] .profile-verification{
+ background:#202a38!important;
+}
+html[data-zc-theme="dark"] .profile-verification small{color:#b4bfce!important}
+html[data-zc-theme="dark"] .mobile-nav{
+ background:rgba(21,28,39,.96)!important;border-color:#354154!important;
+ box-shadow:0 -8px 26px rgba(0,0,0,.35)!important;
+}
+html[data-zc-theme="dark"] .mobile-nav a{color:#aeb9c9!important}
+html[data-zc-theme="dark"] .mobile-nav a.active{background:#30202a!important;color:#ff7184!important}
+html[data-zc-theme="dark"] .mobile-nav a.active .nav-icon{background:#512a37!important;color:#ff8797!important}
+html[data-zc-theme="dark"] .home-banner.home-banner-ad{
+ background:#151c27!important;border-color:#303b4b!important;
+}
+html[data-zc-theme="dark"] .home-ad-image{background:#0e131b!important}
+html[data-zc-theme="dark"] .home-ad-caption{background:#151c27!important;color:#f0f3f8!important}
+html[data-zc-theme="dark"] .home-ad-caption b{color:#f0f3f8!important}
+html[data-zc-theme="dark"] .category-screen-card::after,
+html[data-zc-theme="dark"] .home-category-card::after{opacity:.94}
+html[data-zc-theme="dark"] .product-image{background:#202a38!important}
+html[data-zc-theme="dark"] .product-info{background:#151c27!important}
+html[data-zc-theme="dark"] .order-empty img,
+html[data-zc-theme="dark"] .empty-with-art img,
+html[data-zc-theme="dark"] .account-empty-art-panel img{filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+html[data-zc-theme="dark"] .payment-report-state{
+ background:#202a38!important;border-color:#39475a!important;color:#edf2f8!important;
+}
+html[data-zc-theme="dark"] .payment-report-state.pending{
+ background:#332a1b!important;border-color:#604a28!important;color:#f5d69c!important;
+}
+html[data-zc-theme="dark"] .payment-report-state.rejected{
+ background:#372329!important;border-color:#633541!important;color:#ffc2cb!important;
+}
+html[data-zc-theme="dark"] .payment-report-state.confirmed{
+ background:#1b332a!important;border-color:#315b45!important;color:#bce9cd!important;
+}
+html[data-zc-theme="dark"] .bank-transfer-number button{
+ background:#293546!important;color:#ecf2fa!important;
+}
+html[data-zc-theme="dark"] .status{filter:brightness(.92) saturate(.9)}
+html[data-zc-theme="dark"] .zc-toast{background:#202a38!important;color:#f0f3f8!important}
+html[data-zc-theme="dark"] .zc-modal-backdrop{background:rgba(0,0,0,.74)!important}
+html[data-zc-theme="dark"] .zc-subscription-modal{background:#151c27!important;color:#ecf1f8!important;border-color:#344154!important}
+
+/* Safer page transitions: native View Transitions when available, CSS fade otherwise. */
+#app>.page{animation:zcPageEnter .26s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zcPageEnter{
+ from{opacity:0;transform:translateY(8px) scale(.995)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+::view-transition-old(root){animation:zcViewOut .12s ease both}
+::view-transition-new(root){animation:zcViewIn .24s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zcViewOut{to{opacity:0;transform:scale(.995)}}
+@keyframes zcViewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #app>.page,::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+@media(max-width:720px){
+ .profile-avatar-illustration{width:58px;height:58px;padding:1px}
+ .profile-shortcut-icon img{width:30px;height:30px}
+ .empty-with-art{min-height:180px;padding:15px}
+ .bank-transfer-heading img{width:36px;height:36px}
+}
