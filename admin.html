@@ -586,7 +586,7 @@ $('#categoryForm').onsubmit=async e=>{e.preventDefault();const id=$('#categoryId
 $('#resetProduct').onclick=resetProduct;
 $('#openProductEditor')?.addEventListener('click',()=>{$('#productEditorDetails').open=true;$('#productEditorDetails').scrollIntoView({behavior:'smooth',block:'start'});$('#title')?.focus({preventScroll:true})});
 $('#refreshAll').onclick=()=>loadAll();
-$('#configInputMode').onchange=()=>{const fileMode=$('#configInputMode').value==='file';$('#configTextWrap').hidden=fileMode;$('#configFileWrap').hidden=!fileMode;if(fileMode)$('#configText').value='';else $('#configFile').value=''};$('#configFile').onchange=async()=>{const file=$('#configFile').files[0];if(!file)return;if(file.size>131072){$('#configFile').value='';msg('#productMsg','فایل کانفیگ حداکثر باید ۱۲۸ کیلوبایت باشد.');return}try{$('#configText').value=await file.text();$('#configFileName').textContent=file.name}catch(error){msg('#productMsg','خواندن فایل ناموفق بود: '+error.message)}};
+// Legacy single-config controls were replaced by per-subscription rows in the product editor.
 $('#productForm').onsubmit=async e=>{
  e.preventDefault();msg('#productMsg','در حال ذخیره…');
  const oldId=$('#productId').value;let urls=[...(products.find(x=>x.id===oldId)?.image_urls||[])];
