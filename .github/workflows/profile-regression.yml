@@ -76,6 +76,7 @@ jobs:
               ['index.html?page=account', 'profile']
             ]) {
               await page.goto(base + route, { waitUntil: 'domcontentloaded' });
+              if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
               const dock = page.locator('.mobile-nav');
               await dock.waitFor({ state: 'visible', timeout: 10000 });
               if (await dock.locator('a').count() !== 4) failures.push(route + ': dock must have exactly four destinations');
@@ -89,6 +90,15 @@ jobs:
               if (metrics.scrollWidth > metrics.width + 2) failures.push(route + ': horizontal overflow ' + JSON.stringify(metrics));
               if (metrics.dockPosition !== 'fixed') failures.push(route + ': dock is not fixed');
             }
+            await page.goto(base + 'index.html', { waitUntil: 'domcontentloaded' });
+            if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
+            await page.locator('.mobile-nav [data-nav="categories"]').click();
+            await page.waitForURL(/page=categories/);
+            await page.locator('.mobile-nav [data-nav="cart"]').click();
+            await page.waitForURL(/page=cart/);
+            await page.locator('.mobile-nav [data-nav="profile"]').click();
+            await page.waitForURL(/page=account/);
+            reports.push('bottom navigation click-through');
             await page.setViewportSize({ width: 1365, height: 900 });
             const desktopDock = await page.locator('.mobile-nav').evaluate(el => ({
               visible: !!(el.getBoundingClientRect().width && el.getBoundingClientRect().height),
@@ -133,6 +143,7 @@ jobs:
               return route.fulfill({ status: 200, headers, body: '[]' });
             });
             await account.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            if (await account.locator('#zcWelcome').count()) { await account.locator('#zcWelcomeConsent').check(); await account.locator('#zcWelcomeContinue').click(); }
             await account.locator('#accountProfileForm').waitFor({ state: 'attached', timeout: 20000 });
             await account.locator('[data-panel="accountProfilePanel"]').click();
             await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 10000 });
