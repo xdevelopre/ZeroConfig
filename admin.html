@@ -228,16 +228,109 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  .admin-editor-details>summary:after{position:absolute;left:28px}
 }
 @media(prefers-reduced-motion:no-preference){.admin-content > section.active{animation:adminEnter .2s ease-out both}}
+</style><style id="admin-mobile-pages-v2">
+/* ZERO Config admin: page-per-route, mobile-first layout */
+.admin-layout{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0}
+.admin-content{display:contents!important;min-width:0}
+.admin-page-head{order:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%;margin:0!important;padding:4px 2px 14px!important;border-bottom:1px solid #e8ecf2}
+.admin-page-title-wrap{min-width:0}
+.admin-page-head h1{font-size:clamp(18px,4vw,24px)!important;line-height:1.55!important;margin:3px 0!important;overflow-wrap:anywhere}
+.admin-page-head p{font-size:11px!important;line-height:1.8!important;margin:0!important;color:#7a8494}
+.admin-page-tag{display:none!important}
+.admin-back-link{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #e6eaf0;border-radius:12px;background:#fff;color:#5d6879;font-size:11px;font-weight:750;white-space:nowrap}
+body[data-admin-page="overview"] .admin-back-link{display:none!important}
+.admin-menu{order:1!important;display:none!important;position:static!important;top:auto!important;width:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body[data-admin-page="overview"] .admin-menu{display:block!important}
+.admin-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important}
+.admin-nav-group{display:contents!important}
+.admin-nav-group>span{grid-column:1/-1;padding:10px 3px 0!important;margin:0!important;color:#8791a0!important;font-size:10px!important}
+.admin-menu a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;min-height:62px!important;padding:12px!important;border:1px solid #e8ecf2!important;border-radius:14px!important;background:#fff!important;color:#344054!important;font-size:11px!important;font-weight:800!important;white-space:normal!important;line-height:1.7!important;box-shadow:0 3px 12px rgba(18,30,50,.035)}
+.admin-menu a svg{width:20px!important;height:20px!important;flex:0 0 20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important}
+.admin-menu a.active{background:#fff!important;border-color:#e8ecf2!important;color:#344054!important}
+.admin-menu a.active:after{display:none!important}
+.admin-logout{width:100%!important;min-height:46px!important;margin:12px 0 0!important}
+.admin-content > section{order:2!important;display:none!important;width:100%;min-width:0!important;margin:0!important}
+.admin-content > section.active{display:block!important;animation:zcAdminSection .18s ease both}
+.admin-overview-toolbar,.product-list-heading,.section-title,.builder-admin-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.admin-overview-toolbar h2,.product-list-heading h2{margin:0;font-size:15px}
+.admin-overview-toolbar p,.product-list-heading p{margin:3px 0 0;font-size:10px;color:#818b9b}
+.admin-overview-toolbar .btn,.product-list-heading .btn{width:auto;min-height:42px}
+.admin-editor-details{margin-bottom:12px;border:1px solid #e6eaf0;border-radius:14px;background:#fff;overflow:hidden}
+.admin-editor-details>summary{display:flex;align-items:center;gap:8px;min-height:54px;padding:12px 14px;cursor:pointer;list-style:none;font-size:12px;font-weight:850}
+.admin-editor-details>summary::-webkit-details-marker{display:none}
+.admin-editor-details>summary:after{content:'＋';margin-right:auto;color:#d71935;font-size:19px}
+.admin-editor-details[open]>summary:after{content:'−'}
+.admin-editor-details>summary small{font-size:10px;color:#8992a0;font-weight:500}
+.admin-editor-details>.panel{margin:0;border:0;border-top:1px solid #edf0f4;border-radius:0;box-shadow:none}
+.admin-content .panel{min-width:0}
+.admin-content .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-content input:not([type=checkbox]):not([type=radio]),.admin-content select,.admin-content textarea{width:100%;max-width:100%;min-height:44px}
+.admin-content textarea{min-height:110px}
+.admin-content .actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-content .actions .btn{min-height:40px}
+.admin-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.admin-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0}
+.admin-table th,.admin-table td{vertical-align:top;overflow-wrap:anywhere}
+#tab-orders .admin-table{min-width:760px}
+#tab-users .admin-table{min-width:650px}
+#tab-reviews .admin-table{min-width:680px}
+#tab-products .admin-table{min-width:600px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.stat{min-width:0!important;padding:12px!important}
+.stat small{font-size:10px!important}
+.stat b{font-size:20px!important;overflow-wrap:anywhere}
+.overview-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+.overview-panel{padding:14px!important}
+.day-row{grid-template-columns:60px minmax(30px,1fr)!important;gap:7px!important}
+.day-count{grid-column:2;text-align:right!important;white-space:normal!important;font-size:9px!important}
+#tab-products .admin-table-wrap,#tab-orders .admin-table-wrap,#tab-users .admin-table-wrap{border:1px solid #e8ecf2;border-radius:12px}
+#tab-products .product-list-heading{margin-bottom:10px}
+#tab-products .admin-editor-details[open]{box-shadow:0 6px 20px rgba(18,30,50,.05)}
+@media(min-width:760px){
+ main.container.page{max-width:1040px!important;padding-top:24px!important}
+ .admin-layout{gap:18px!important}
+ .admin-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ .admin-menu a{min-height:72px!important;font-size:12px!important;padding:14px!important}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ .container{width:calc(100% - 24px)!important}
+ .page{padding-top:14px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+ .admin-top{padding:10px 0!important}
+ .admin-top .container{width:calc(100% - 20px)!important;gap:8px!important}
+ .admin-brand{gap:7px!important;font-size:12px!important}
+ .admin-brand img{width:40px!important;height:29px!important}
+ .admin-top .btn{font-size:10px!important;padding:7px 9px!important;min-height:38px}
+ .admin-page-head{align-items:flex-start!important}
+ .admin-page-head h1{font-size:18px!important}
+ .admin-page-head p{font-size:10px!important}
+ .admin-back-link{min-height:38px;padding:7px 9px;font-size:10px}
+ .admin-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .admin-menu a{min-height:64px!important;padding:10px!important;font-size:10px!important;border-radius:12px!important}
+ .admin-menu a svg{width:18px!important;height:18px!important;flex-basis:18px!important}
+ .panel{padding:13px!important;border-radius:13px!important}
+ .admin-content .grid-2{grid-template-columns:minmax(0,1fr)!important}
+ .field{min-width:0}
+ .field input,.field select,.field textarea{font-size:16px!important}
+ .admin-content .actions .btn{flex:1 1 auto}
+ .stats{gap:7px!important}
+ .stat{padding:10px!important}
+ .stat b{font-size:18px!important}
+ .admin-editor-details>summary{align-items:flex-start;flex-direction:column;position:relative;padding-left:44px}
+ .admin-editor-details>summary:after{position:absolute;left:15px;top:10px}
+ .admin-editor-details>summary small{margin:0!important}
+}
 </style></head><body><div class="admin-top"><div class="container">
 <a class="admin-brand" href="index.html"><img alt="" width="53" height="36" src="data:image/webp;base64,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"><span>ZERO CONFIG<small>پنل مدیریت و تحلیل فروشگاه</small></span></a>
 <a class="btn btn-light" href="index.html">مشاهده فروشگاه</a></div></div><main class="container page"><section id="loginBox" class="auth-box"><h1 style="font-size:19px">ورود مدیر</h1><p class="product-desc">رمز عبور حساب مدیریت را وارد کنید.</p><form id="loginForm" novalidate><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور مدیریت" required></div><button id="adminLogin" class="btn btn-red" type="submit" style="width:100%">ورود به پنل</button><p class="msg" id="loginMsg" role="status" aria-live="polite"></p></form><p class="auth-recovery-note">ورود فقط برای حساب مدیر مجاز است و نقش مدیریت در پایگاه داده بررسی می‌شود.</p></section><div id="adminApp" hidden><div class="admin-layout"><aside class="panel admin-menu" aria-label="ناوبری پنل مدیریت">
 <nav class="admin-nav">
-<div class="admin-nav-group"><span>داشبورد</span><a href="#overview" class="active" data-tab="overview" data-tab-title="نمای کلی و آمار" data-tab-description="شاخص‌های اصلی، روند بازدید و خلاصه فروش."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نمای کلی و آمار</a></div>
-<div class="admin-nav-group"><span>مدیریت فروشگاه</span><a href="#products" data-tab="products" data-tab-title="محصولات و پلن‌ها" data-tab-description="ثبت، ویرایش و مدیریت کالاها و کانفیگ‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="17" cy="12" r="1"/><circle cx="9" cy="19" r="1"/></svg>مدیریت کالاها و پلن‌ها</a><a href="#categories" data-tab="categories" data-tab-title="دسته‌بندی‌ها" data-tab-description="ساختار دسته‌ها و ترتیب نمایش محصولات."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>دسته‌بندی‌ها</a><a href="#reviews" data-tab="reviews" data-tab-title="نظرات مشتریان" data-tab-description="بررسی، پاسخ و مدیریت نظرهای ثبت‌شده."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>نظرات مشتریان</a></div>
-<div class="admin-nav-group"><span>فروش و تعرفه</span><a href="#orders" data-tab="orders" data-tab-title="سفارش‌ها و پرداخت" data-tab-description="پیگیری سفارش‌ها، تأیید پرداخت و تحویل."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>سفارش‌ها و پرداخت</a><a href="#pricing" data-tab="pricing" data-tab-title="تعرفه و قیمت‌گذاری" data-tab-description="تنظیم قیمت کانفیگ سفارشی و تغییر گروهی قیمت‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>تعرفه سازنده کانفیگ</a></div>
-<div class="admin-nav-group"><span>حساب‌ها و امنیت</span><a href="#users" data-tab="users" data-tab-title="مدیریت کاربران" data-tab-description="جست‌وجو و مدیریت دسترسی حساب‌های مشتریان."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14c2 .7 3 2.7 3 5"/></svg>مدیریت کاربران</a><a href="#security" data-tab="security" data-tab-title="امنیت و گزارش فعالیت" data-tab-description="تنظیمات دسترسی مدیر و سوابق عملیات."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>امنیت و گزارش فعالیت</a></div>
+<div class="admin-nav-group"><span>داشبورد</span><a href="admin.html?page=overview" class="active" data-tab="overview" data-tab-title="نمای کلی و آمار" data-tab-description="شاخص‌های اصلی، روند بازدید و خلاصه فروش."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نمای کلی و آمار</a></div>
+<div class="admin-nav-group"><span>مدیریت فروشگاه</span><a href="admin.html?page=products" data-tab="products" data-tab-title="محصولات و پلن‌ها" data-tab-description="ثبت، ویرایش و مدیریت کالاها و کانفیگ‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="17" cy="12" r="1"/><circle cx="9" cy="19" r="1"/></svg>مدیریت کالاها و پلن‌ها</a><a href="admin.html?page=categories" data-tab="categories" data-tab-title="دسته‌بندی‌ها" data-tab-description="ساختار دسته‌ها و ترتیب نمایش محصولات."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>دسته‌بندی‌ها</a><a href="admin.html?page=reviews" data-tab="reviews" data-tab-title="نظرات مشتریان" data-tab-description="بررسی، پاسخ و مدیریت نظرهای ثبت‌شده."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>نظرات مشتریان</a></div>
+<div class="admin-nav-group"><span>فروش و تعرفه</span><a href="admin.html?page=orders" data-tab="orders" data-tab-title="سفارش‌ها و پرداخت" data-tab-description="پیگیری سفارش‌ها، تأیید پرداخت و تحویل."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>سفارش‌ها و پرداخت</a><a href="admin.html?page=pricing" data-tab="pricing" data-tab-title="تعرفه و قیمت‌گذاری" data-tab-description="تنظیم قیمت کانفیگ سفارشی و تغییر گروهی قیمت‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>تعرفه سازنده کانفیگ</a></div>
+<div class="admin-nav-group"><span>حساب‌ها و امنیت</span><a href="admin.html?page=users" data-tab="users" data-tab-title="مدیریت کاربران" data-tab-description="جست‌وجو و مدیریت دسترسی حساب‌های مشتریان."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14c2 .7 3 2.7 3 5"/></svg>مدیریت کاربران</a><a href="admin.html?page=security" data-tab="security" data-tab-title="امنیت و گزارش فعالیت" data-tab-description="تنظیمات دسترسی مدیر و سوابق عملیات."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>امنیت و گزارش فعالیت</a></div>
 </nav><button id="logout" class="btn btn-light admin-logout" type="button">خروج از پنل</button>
-</aside><div class="admin-content"><div class="admin-page-head"><div><span class="admin-page-eyebrow">ZERO CONFIG · CONTROL CENTER</span><h1 id="adminPageTitle">نمای کلی و آمار</h1><p id="adminPageDescription">شاخص‌های اصلی، روند بازدید و خلاصه فروش.</p></div><span class="admin-page-tag">پنل مدیریت</span></div>
+</aside><div class="admin-content"><div class="admin-page-head"><div class="admin-page-title-wrap"><span class="admin-page-eyebrow">ZERO CONFIG · CONTROL CENTER</span><h1 id="adminPageTitle">نمای کلی و آمار</h1><p id="adminPageDescription">شاخص‌های اصلی، روند بازدید و خلاصه فروش.</p></div><a id="adminBack" class="admin-back-link" href="admin.html?page=overview">← بازگشت به مدیریت</a></div>
 
 <section id="tab-overview" class="active"><div class="admin-overview-toolbar"><div><h2>نمای کلی فروشگاه</h2><p>شاخص‌ها مستقیماً از پایگاه داده ZERO Config دریافت می‌شوند.</p></div><button class="btn btn-light" id="refreshAll" type="button">↻ به‌روزرسانی آمار</button></div><div class="stats" style="margin-bottom:15px">
 <div class="stat"><small>بازدید امروز</small><b id="pageViewsToday">۰</b></div>
@@ -340,27 +433,28 @@ function zcInstallAdminInteractions(){
 function msg(id,t,ok=false){$(id).textContent=t;$(id).className='msg'+(ok?' ok':'')}
 async function writeAudit(action,entity,entityId,details={}){const r=await supabase.from('admin_audit_logs').insert({actor_id:user?.id,action,entity,entity_id:entityId==null?null:String(entityId),details});if(r.error)console.warn('Audit log failed:',r.error.message)}
 function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-const adminTabMeta={overview:{title:"نمای کلی و آمار",description:"شاخص‌های اصلی، روند بازدید و خلاصه فروش."},products:{title:"محصولات و پلن‌ها",description:"ثبت، ویرایش و مدیریت کالاها و کانفیگ‌ها."},categories:{title:"دسته‌بندی‌ها",description:"ساختار دسته‌ها و ترتیب نمایش محصولات."},reviews:{title:"نظرات مشتریان",description:"بررسی، پاسخ و مدیریت نظرهای ثبت‌شده."},orders:{title:"سفارش‌ها و پرداخت",description:"پیگیری سفارش‌ها، تأیید پرداخت و تحویل."},pricing:{title:"تعرفه و قیمت‌گذاری",description:"تنظیم قیمت کانفیگ سفارشی و تغییر گروهی قیمت‌ها."},users:{title:"مدیریت کاربران",description:"جست‌وجو و مدیریت دسترسی حساب‌های مشتریان."},security:{title:"امنیت و گزارش فعالیت",description:"تنظیمات دسترسی مدیر و سوابق عملیات."}};
-function activateAdminTab(tab,{push=false,scroll=true}={}){
+const adminTabMeta={"overview":{"title":"نمای کلی و آمار","description":"شاخص‌های اصلی، روند بازدید و خلاصه فروش."},"products":{"title":"محصولات و پلن‌ها","description":"ثبت، ویرایش و مدیریت کالاها و کانفیگ‌ها."},"categories":{"title":"دسته‌بندی‌ها","description":"ساختار دسته‌ها و ترتیب نمایش محصولات."},"reviews":{"title":"نظرات مشتریان","description":"بررسی، پاسخ و مدیریت نظرهای ثبت‌شده."},"orders":{"title":"سفارش‌ها و پرداخت","description":"پیگیری سفارش‌ها، تأیید پرداخت و تحویل."},"pricing":{"title":"تعرفه و قیمت‌گذاری","description":"تنظیم قیمت کانفیگ سفارشی و تغییر گروهی قیمت‌ها."},"users":{"title":"مدیریت کاربران","description":"جست‌وجو و مدیریت دسترسی حساب‌های مشتریان."},"security":{"title":"امنیت و گزارش فعالیت","description":"تنظیمات دسترسی مدیر و سوابق عملیات."}};
+function currentAdminTab(){
+ const requested=new URLSearchParams(location.search).get('page')||'overview';
+ return Object.prototype.hasOwnProperty.call(adminTabMeta,requested)?requested:'overview';
+}
+function activateAdminTab(tab){
  if(!Object.prototype.hasOwnProperty.call(adminTabMeta,tab))tab='overview';
+ document.body.dataset.adminPage=tab;
  document.querySelectorAll('[data-tab]').forEach(link=>{
   const active=link.dataset.tab===tab;
   link.classList.toggle('active',active);
   if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  });
  document.querySelectorAll('.admin-content > section').forEach(page=>page.classList.toggle('active',page.id==='tab-'+tab));
- const meta=adminTabMeta[tab],title=document.getElementById('adminPageTitle'),description=document.getElementById('adminPageDescription');
+ const meta=adminTabMeta[tab];
+ const title=document.getElementById('adminPageTitle'),description=document.getElementById('adminPageDescription');
  if(title)title.textContent=meta.title;
  if(description)description.textContent=meta.description;
- if(push&&location.hash!=='#'+tab)history.pushState({adminTab:tab},'', '#'+tab);
+ document.title=meta.title+' | ZERO Config';
  if(tab==='users')loadUsers();
  if(tab==='security')loadAuditLogs();
- if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
-function currentAdminTab(){const tab=location.hash.replace(/^#/,'');return Object.prototype.hasOwnProperty.call(adminTabMeta,tab)?tab:'overview'}
-document.querySelectorAll('[data-tab]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activateAdminTab(link.dataset.tab,{push:true})}));
-window.addEventListener('popstate',()=>activateAdminTab(currentAdminTab(),{scroll:false}));
-window.addEventListener('hashchange',()=>activateAdminTab(currentAdminTab(),{scroll:false}));
 $('#title').oninput=()=>{if(!$('#productId').value)$('#slug').value=slug($('#title').value)};
 async function loginAdmin(password){
  if(!password){msg('#loginMsg','رمز عبور را وارد کنید.');return}
@@ -518,8 +612,8 @@ $('#productForm').onsubmit=async e=>{
  await writeAudit(oldId?'product.update':'product.create','product',productId,{title:payload.title,price_minor:payload.price_minor,currency:payload.currency,is_active:payload.is_active,subscription_count:configs.length});
  msg('#productMsg','محصول و '+fa(configs.length)+' اشتراک/کانفیگ ذخیره شد.',true);resetProduct();$('#productEditorDetails').open=false;await loadAll();
 };
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.edit;if(id){const p=products.find(x=>x.id===id);$('#productId').value=p.id;$('#title').value=p.title;$('#slug').value=p.slug;$('#shortDesc').value=p.short_description;$('#description').value=p.description;$('#protocol').value=p.protocol;$('#categoryType').value=p.category_type;$('#categoryId').value=p.category_id||'';$('#subscription').value=p.subscription_type;$('#speed').value=p.speed_tier;$('#usecase').value=p.use_case;$('#duration').value=p.duration_days||'';$('#traffic').value=p.traffic_gb||'';$('#price').value=p.price_minor;$('#currency').value=p.currency;$('#stock').value=p.stock??'';$('#sort').value=p.sort_order;$('#active').checked=p.is_active;$('#featured').checked=p.featured;renderProductConfigRows(productConfigs.filter(x=>x.product_id===p.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)));$('#productFormTitle').textContent='ویرایش کالا';$('#imagePreview').textContent=(p.image_urls||[]).join(' · ');document.querySelector('[data-tab="products"]').click();$('#productEditorDetails').open=true;$('#productEditorDetails').scrollIntoView({behavior:'smooth',block:'start'})}
-if(b.dataset.categoryEdit){const c=categories.find(x=>x.id===b.dataset.categoryEdit);$('#categoryIdEdit').value=c.id;$('#categoryName').value=c.name;$('#categorySlug').value=c.slug;$('#categoryDescription').value=c.description;$('#categorySort').value=c.sort_order;$('#categoryActive').checked=c.is_active;document.querySelector('[data-tab="categories"]').click()}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.edit;if(id){const p=products.find(x=>x.id===id);$('#productId').value=p.id;$('#title').value=p.title;$('#slug').value=p.slug;$('#shortDesc').value=p.short_description;$('#description').value=p.description;$('#protocol').value=p.protocol;$('#categoryType').value=p.category_type;$('#categoryId').value=p.category_id||'';$('#subscription').value=p.subscription_type;$('#speed').value=p.speed_tier;$('#usecase').value=p.use_case;$('#duration').value=p.duration_days||'';$('#traffic').value=p.traffic_gb||'';$('#price').value=p.price_minor;$('#currency').value=p.currency;$('#stock').value=p.stock??'';$('#sort').value=p.sort_order;$('#active').checked=p.is_active;$('#featured').checked=p.featured;renderProductConfigRows(productConfigs.filter(x=>x.product_id===p.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)));$('#productFormTitle').textContent='ویرایش کالا';$('#imagePreview').textContent=(p.image_urls||[]).join(' · ');$('#productEditorDetails').open=true;$('#productEditorDetails').scrollIntoView({behavior:'smooth',block:'start'})}
+if(b.dataset.categoryEdit){const c=categories.find(x=>x.id===b.dataset.categoryEdit);$('#categoryIdEdit').value=c.id;$('#categoryName').value=c.name;$('#categorySlug').value=c.slug;$('#categoryDescription').value=c.description;$('#categorySort').value=c.sort_order;$('#categoryActive').checked=c.is_active;}
 if(b.dataset.categoryDelete){if(!confirm('این دسته‌بندی غیرفعال شود؟ اطلاعات و ارتباط محصولات حفظ می‌شود.'))return;const r=await supabase.from('product_categories').update({is_active:false,updated_at:new Date().toISOString()}).eq('id',b.dataset.categoryDelete);if(r.error)alert(r.error.message);else await writeAudit('category.deactivate','product_category',b.dataset.categoryDelete,{});await loadAll()}
 if(b.dataset.reviewApprove||b.dataset.reviewReject){const id=b.dataset.reviewApprove||b.dataset.reviewReject;const status=b.dataset.reviewApprove?'approved':'rejected';const r=await supabase.from('product_reviews').update({status,admin_reply:$('#reply-'+id)?.value||'',updated_at:new Date().toISOString()}).eq('id',id);if(r.error)alert(r.error.message);else await writeAudit('review.moderate','product_review',id,{status});await loadAll()}
 if(b.dataset.delete){if(!confirm('این کالا از فروشگاه غیرفعال شود؟ اطلاعات سفارش‌های قبلی حفظ می‌شوند.'))return;const r=await supabase.from('products').update({is_active:false,updated_at:new Date().toISOString()}).eq('id',b.dataset.delete);if(r.error)alert(r.error.message);else await writeAudit('product.deactivate','product',b.dataset.delete,{});await loadAll()}
