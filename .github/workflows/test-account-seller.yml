@@ -102,7 +102,7 @@ jobs:
               if(url.pathname==='/rest/v1/rpc/admin_review_seller_upgrade'){const body=req.postDataJSON()||{};if(sellerRequest)sellerRequest.status=body.p_decision;return json({});}
               if(url.pathname==='/rest/v1/rpc/admin_review_seller_product')return json({});
               if(url.pathname==='/rest/v1/rpc/seller_request_upgrade'&&method==='POST'){
-                sellerRequest={id:'00000000-0000-4000-8000-000000000321',user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'pending',created_at:new Date().toISOString()};
+                console.log('MOCK seller request RPC reached');sellerRequest={id:'00000000-0000-4000-8000-000000000321',user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'pending',created_at:new Date().toISOString()};
                 return json(sellerRequest.id);
               }
               if(url.pathname==='/rest/v1/rpc/seller_dashboard_stats')return json([]);
@@ -144,7 +144,7 @@ jobs:
               await page.locator('#sellerStoreDescription').fill('تست مسیر ثبت درخواست فروشندگی');
               await page.locator('#sellerApplySubmit').click();
               await page.locator('.seller-apply-panel .status').waitFor({state:'visible'});
-              if(!(await page.locator('.seller-apply-panel').textContent()).includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing');
+              const sellerPanelText=await page.locator('.seller-apply-panel').textContent();\n              if(!sellerPanelText.includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing; panel='+sellerPanelText+'; message='+(await page.locator('#sellerApplyMsg').textContent()));
               await page.screenshot({path:'seller-'+label+'.png',fullPage:true});
               sellerApproved=true;
               await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
