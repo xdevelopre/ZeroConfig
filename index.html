@@ -224,36 +224,38 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <template id="page-auth"><main class="container page"><section class="auth-box"><a class="brand" href="index.html"><img class="brand-logo-full" src="./zero-config-logo.webp" alt="ZERO Config"><span><strong>ZERO Config</strong><small>SECURE ACCOUNT</small></span></a><h1 style="font-size:19px">ورود یا ساخت حساب کاربری</h1><p class="product-desc">برای ساخت حساب، شماره تلفن همراه را وارد کنید تا در صورت نیاز بتوانیم درباره سفارش‌ها با شما تماس بگیریم و پیگیری سفارش آسان‌تر باشد. شماره تلفن فقط به‌عنوان راه ارتباطی ذخیره می‌شود و در این مرحله پیامک تأیید ارسال نمی‌شود.</p><div class="tabs" id="authModeTabs"><button type="button" class="active" data-auth-mode="login">ورود</button><button type="button" data-auth-mode="signup">ثبت‌نام</button></div><form id="authForm" novalidate><div id="loginFields"><div class="field"><label for="loginEmail">ایمیل</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" required></div><div class="field"><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required></div></div><div id="signupDetails" hidden><div class="field"><label for="signupDisplayName">نام نمایشی</label><input id="signupDisplayName" type="text" autocomplete="name" maxlength="40" minlength="2" required placeholder="مثلاً علی رضایی"></div><div class="field"><label for="signupPhone">شماره تلفن همراه</label><input id="signupPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912xxxxxxx یا +98912xxxxxxx" required></div><div class="field"><label for="signupEmail">آدرس ایمیل</label><input id="signupEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div><div class="field"><label for="newPassword">رمز عبور</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ نویسه" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کنید" required></div><p class="product-desc">شماره همراه شما برای اطلاع‌رسانی و پیگیری سفارش‌ها استفاده می‌شود. در حال حاضر تأیید شماره از طریق پیامک انجام نمی‌شود.</p></div><button class="btn btn-red" type="submit" style="width:100%;margin-top:8px" id="authSubmit">ورود</button></form><p id="message" class="product-desc" role="status" aria-live="polite"></p></section></main></template><template id="page-checkout"><main class="container page"><p class="crumb"><a href="index.html?page=cart">سبد خرید</a> / تکمیل سفارش</p><h1 style="font-size:21px">تکمیل سفارش</h1><div class="detail-layout"><section class="panel"><h2>اطلاعات تماس</h2><form id="form"><div class="field"><label>ایمیل یا شماره تماس</label><input id="contact" required></div><div class="field"><label>توضیحات (اختیاری)</label><textarea id="note"></textarea></div><button class="btn btn-red" id="submit">ثبت سفارش برای بررسی مدیر</button><p class="product-desc" id="msg"></p></form></section><aside class="panel"><h2>خلاصه سفارش</h2><div id="summary"></div><div class="notice">پس از ثبت، کد رهگیری صادر می‌شود. مدیر سفارش را قبول یا رد می‌کند؛ در صورت قبول، لینک پرداخت در حساب کاربری نمایش داده می‌شود.</div></aside></div></main></template>
 <template id="page-account"><main class="container page page-profile profile-dk">
 <header class="profile-toolbar" aria-label="ابزارهای حساب">
-<a href="#orders" aria-label="سفارش‌های من"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
-<a href="#displayNameEditor" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
+<a href="#accountOrdersPanel" data-panel="accountOrdersPanel" aria-label="سفارش‌های من"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
+<a href="#accountProfilePanel" data-panel="accountProfilePanel" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
 </header>
 <section class="profile-identity" id="account"><div class="empty">در حال بررسی حساب کاربری…</div></section>
 <div class="profile-shortcuts" aria-label="خلاصه حساب">
-<a href="#orders"><span class="profile-shortcut-icon shortcut-orders"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M14 20h12M20 14v12"/></svg></span><b id="profileTotalOrders">—</b><span>سفارش ثبت‌شده</span></a>
-<a href="#activeAccountServices"><span class="profile-shortcut-icon shortcut-wallet"><svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="20" rx="4"/><path d="M7 16h26M25 22h8"/><circle cx="26" cy="22" r="1"/></svg></span><b id="profileActiveServices">—</b><span>سرویس فعال</span></a>
-<a href="#orders"><span class="profile-shortcut-icon shortcut-builder"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg></span><b id="profilePendingOrders">—</b><span>در انتظار بررسی</span></a>
+<a href="#accountOrdersPanel" data-panel="accountOrdersPanel"><span class="profile-shortcut-icon shortcut-orders"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M14 20h12M20 14v12"/></svg></span><b id="profileTotalOrders">—</b><span>سفارش ثبت‌شده</span></a>
+<a href="#accountSubscriptionsPanel" data-panel="accountSubscriptionsPanel"><span class="profile-shortcut-icon shortcut-wallet"><svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="20" rx="4"/><path d="M7 16h26M25 22h8"/><circle cx="26" cy="22" r="1"/></svg></span><b id="profileActiveServices">—</b><span>سرویس فعال</span></a>
+<a href="#accountOrdersPanel" data-panel="accountOrdersPanel"><span class="profile-shortcut-icon shortcut-builder"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg></span><b id="profilePendingOrders">—</b><span>در انتظار بررسی</span></a>
 </div>
-<a class="profile-verification" href="#displayNameEditor"><span class="profile-verification-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>اطلاعات حساب کاربری</b><small>با تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.</small></span><strong>ویرایش اطلاعات <i>‹</i></strong></a>
+<a class="profile-verification" href="#accountProfilePanel" data-panel="accountProfilePanel"><span class="profile-verification-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>اطلاعات حساب کاربری</b><small>با تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.</small></span><strong>ویرایش اطلاعات <i>‹</i></strong></a>
 <section class="profile-section profile-order-summary"><div class="profile-section-head"><h2>سفارش‌های من</h2><a href="#orders">مشاهده همه</a></div>
 <div class="profile-order-states">
-<a href="#orders" class="profile-order-state"><span class="profile-state-icon state-running"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M18 25h12M18 31h8"/></svg></span><b id="profileOrderCurrent">—</b><small>جاری</small></a>
+<a href="#accountOrdersPanel" data-panel="accountOrdersPanel" class="profile-order-state"><span class="profile-state-icon state-running"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M18 25h12M18 31h8"/></svg></span><b id="profileOrderCurrent">—</b><small>جاری</small></a>
 <a href="#orders" class="profile-order-state"><span class="profile-state-icon state-done"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M18 27l4 4 9-10"/></svg></span><b id="profileOrderDone">—</b><small>تحویل‌شده</small></a>
 <a href="#orders" class="profile-order-state"><span class="profile-state-icon state-rejected"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M19 24l10 10M29 24 19 34"/></svg></span><b id="profileOrderRejected">—</b><small>ردشده</small></a>
 </div></section>
-<section class="profile-section profile-menu-section"><nav class="profile-menu" aria-label="منوی حساب">
-<a href="#activeAccountServices"><span class="profile-menu-label"><span class="profile-menu-icon menu-plus"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/><path d="M19 2v5M16.5 4.5h5"/></svg></span><span>پلاس</span></span><b>‹</b></a>
-<a href="#orders"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>سفارش‌ها</span></span><b>‹</b></a>
+<section class="profile-section profile-menu-section" aria-label="فهرست حساب">
+<nav class="profile-menu" aria-label="منوی حساب">
+<a href="#accountSubscriptionsPanel" class="profile-menu-toggle" data-panel="accountSubscriptionsPanel" aria-expanded="false"><span class="profile-menu-label"><span class="profile-menu-icon menu-plus"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/><path d="M19 2v5M16.5 4.5h5"/></svg></span><span>اشتراک‌های فعال من</span></span><b>‹</b></a>
+<div class="profile-menu-panel" id="accountSubscriptionsPanel" hidden><div id="activeAccountServices" class="profile-services"><div class="empty">در حال بررسی اشتراک‌ها…</div></div></div>
+<a href="#accountOrdersPanel" class="profile-menu-toggle" data-panel="accountOrdersPanel" aria-expanded="false"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>سفارش‌ها و تاریخچه</span></span><b>‹</b></a>
+<div class="profile-menu-panel" id="accountOrdersPanel" hidden><div id="orders" class="orders-list"><div class="empty">در حال بارگذاری…</div></div></div>
 <a href="#" data-coming-soon="لیست‌های من"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span><span>لیست‌های من</span></span><b>‹</b></a>
 <a href="#" data-coming-soon="دیدگاه‌ها و پرسش‌ها"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.5-4.2A8.2 8.2 0 1 1 21 11.5Z"/></svg></span><span>دیدگاه‌ها و پرسش‌ها</span></span><b>‹</b></a>
 <a href="#" data-coming-soon="آدرس‌ها"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 6h11M17 6h4M3 18h4m4 0h10M14 3l3 3-3 3M10 15l-3 3 3 3"/></svg></span><span>آدرس‌ها</span></span><b>‹</b></a>
 <a href="#" data-coming-soon="کارت‌های هدیه"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5V8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5V8Z"/></svg></span><span>کارت‌های هدیه</span></span><b>‹</b></a>
 <a href="index.html?page=help"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span>پیام‌ها</span></span><b>‹</b></a>
 <a href="#" data-coming-soon="بازدیدهای اخیر"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>بازدیدهای اخیر</span></span><b>‹</b></a>
-<a href="#displayNameEditor"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>اطلاعات حساب کاربری</span></span><b>‹</b></a>
+<a href="#accountProfilePanel" class="profile-menu-toggle" data-panel="accountProfilePanel" aria-expanded="false"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>اطلاعات حساب کاربری</span></span><b>‹</b></a>
+<div class="profile-menu-panel" id="accountProfilePanel" hidden><div id="displayNameEditor" class="profile-name-editor"><h2>اطلاعات حساب</h2><p class="profile-name-hint">نام، ایمیل و شماره تماس حساب را مدیریت کنید.</p><form id="accountProfileForm"><div class="field"><label for="accountDisplayName">نام نمایشی</label><input id="accountDisplayName" type="text" maxlength="40" minlength="2" autocomplete="nickname" required></div><div class="field"><label for="accountEmail">ایمیل</label><input id="accountEmail" type="email" autocomplete="email" required></div><div class="field"><label for="accountPhone">شماره تماس (بدون تأیید پیامکی)</label><input id="accountPhone" type="tel" autocomplete="tel" inputmode="tel"></div><div class="field"><label for="accountPassword">رمز عبور جدید (اختیاری)</label><input id="accountPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ نویسه"></div><button class="btn btn-red" id="saveAccountProfile" type="submit">ذخیره تغییرات</button><p id="accountProfileMessage" class="product-desc" role="status" aria-live="polite"></p></form></div></div>
 <a href="index.html?page=help#seller-guide"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM2 10l10-7 10 7M8 20v-6h8v6"/></svg></span><span>در ZERO Config فروشنده شوید</span></span><b>‹</b></a>
 </nav>
-<section class="profile-subsection" id="activeAccountServicesSection"><div class="profile-section-head"><h2>اشتراک‌های فعال من</h2><a href="index.html?page=categories">خرید سرویس</a></div><div id="activeAccountServices" class="profile-services"><div class="empty">در حال بررسی اشتراک‌ها…</div></div></section>
-<section class="profile-subsection" id="ordersSection"><div class="profile-section-head"><h2>تاریخچه سفارش‌ها</h2><a href="index.html?page=categories">خرید سرویس</a></div><div id="orders" class="orders-list"><div class="empty">در حال بارگذاری…</div></div></section>
 </section>
 </main></template>
 
@@ -669,43 +671,66 @@ function subscriptionOrderMarkup(item,d,o){
  return '<article class="order-product-card"><div class="order-product-head"><img class="order-product-icon" src="./zero-config-logo.webp" alt="ZERO Config"><div><b>'+escapeHtml(item.title_snapshot)+'</b><small>اشتراک '+fa(d.sequence_no||1)+'</small></div><span class="status '+(active?'green':d.status==='queued'?'':'red')+'">'+stateText+'</span></div><div class="service-metrics"><div><small>حجم باقی‌مانده</small><b>'+(remaining===null?'ثبت نشده':fa(remaining)+' GB')+'</b>'+(total!==null?'<div class="metric-track"><i style="width:'+percent+'%"></i></div><small>از '+fa(total)+' GB</small>':'')+'</div><div><small>روز باقی‌مانده</small><b>'+(days===null?'ثبت نشده':fa(days)+' روز')+'</b></div><div><small>پینگ مرجع</small><b>'+(d.ping_ms?fa(d.ping_ms)+' ms':'ثبت نشده')+'</b></div></div>'+view+'<p class="order-muted">'+(active?'اتصال فعلی':'این اشتراک پس از پایان اشتراک قبلی فعال خواهد شد.')+'</p></article>';
 }
 async function init_account(){
- const supabase=await getSupabase(),$=s=>document.querySelector(s),s=await session();
+ const $=s=>document.querySelector(s);
+ document.addEventListener('click',e=>{
+  const toggle=e.target.closest('[data-panel]');
+  if(!toggle)return;
+  e.preventDefault();
+  const panel=document.getElementById(toggle.dataset.panel),open=panel&&!panel.hidden;
+  document.querySelectorAll('[data-panel]').forEach(other=>{
+   const target=document.getElementById(other.dataset.panel);
+   if(target)target.hidden=true;
+   other.setAttribute('aria-expanded','false');
+  });
+  if(panel&&!open){panel.hidden=false;toggle.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+ const supabase=await getSupabase(),s=await session();
  const statusLabel={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
+
  if(!s){
   $('#account').innerHTML='<div class="profile-avatar">◯</div><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
-  $('#activeAccountServices').innerHTML='<div class="home-guest-card"><span><b>هنوز وارد حساب نشده‌اید</b><small>پس از ورود، سرویس‌های فعال در این بخش نمایش داده می‌شوند.</small></span><a class="btn btn-red" href="index.html?page=auth&next=account">ورود</a></div>';
+  $('#activeAccountServices').innerHTML='<div class="home-guest-card"><span><b>هنوز وارد حساب نشده‌اید</b><small>پس از ورود، سرویس‌های فعال در این بخش نمایش داده می‌شوند.</small></span><a class="btn btn-red" href="index.html?page=auth&next=account">ورود</a></div>';$('#accountProfilePanel').innerHTML='<div class="profile-menu-panel-guest"><b>برای ویرایش اطلاعات وارد حساب شوید.</b><a class="btn btn-red" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
   $('#orders').innerHTML='<div class="empty">برای مشاهده سفارش‌ها ابتدا وارد حساب کاربری شوید.</div>';return;
  }
  const user=s.user,phone=user.user_metadata?.phone||'ثبت نشده';
- $('#account').innerHTML='<div class="profile-edit-wrap"><a class="profile-edit-link" href="#displayNameEditor" aria-label="ویرایش پروفایل"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg></a></div><div class="profile-user"><b>'+escapeHtml(user.user_metadata?.display_name||'کاربر ZERO Config')+'</b><small class="profile-phone">'+escapeHtml(phone)+'</small></div>';
+ $('#account').innerHTML='<div class="profile-edit-wrap"><a class="profile-edit-link" href="#accountProfilePanel" data-panel="accountProfilePanel" aria-label="ویرایش پروفایل"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg></a></div><div class="profile-user"><b>'+escapeHtml(user.user_metadata?.display_name||'کاربر ZERO Config')+'</b><small class="profile-phone">'+escapeHtml(phone)+'</small></div>';
  const logout=document.createElement('button');logout.id='logout';logout.className='profile-logout';logout.innerHTML='<span class="profile-menu-label"><span class="profile-menu-icon">↪</span><span>خروج از حساب</span></span><b>‹</b>';document.querySelector('.profile-menu').append(logout);
  $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
  document.querySelectorAll('.profile-dk [data-coming-soon]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();toast('بخش «'+link.dataset.comingSoon+'» هنوز در ZERO Config فعال نشده است.')}));
- const nameSection=document.createElement('section');
- nameSection.className='profile-section profile-name-editor';
- nameSection.id='displayNameEditor';
- nameSection.innerHTML='<h2>نام نمایشی</h2><p class="profile-name-hint">این نام در پروفایل و بخش‌های قابل مشاهده حساب شما نمایش داده می‌شود.</p><form id="displayNameForm"><div class="field"><label for="displayNameInput">نام نمایشی جدید</label><input id="displayNameInput" type="text" maxlength="40" minlength="2" autocomplete="nickname" required value="'+escapeHtml(user.user_metadata?.display_name||'')+'" placeholder="نامی که دیگران می‌بینند"></div><button class="btn btn-red" id="saveDisplayName" type="submit">ذخیره نام نمایشی</button><p id="displayNameMessage" class="product-desc" role="status" aria-live="polite"></p></form>';
- const menu=document.querySelector('.profile-menu');
- if(menu)document.querySelector('#ordersSection')?.insertAdjacentElement('afterend',nameSection);
- const nameForm=document.querySelector('#displayNameForm');
- if(nameForm)nameForm.onsubmit=async e=>{
-  e.preventDefault();
-  const input=document.querySelector('#displayNameInput'),button=document.querySelector('#saveDisplayName'),msg=document.querySelector('#displayNameMessage');
-  const displayName=input.value.trim().replace(/\s+/g,' ');
-  if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
-  button.disabled=true;msg.textContent='در حال ذخیره نام نمایشی…';
-  try{
-   const profileResult=await supabase.from('profiles').update({display_name:displayName}).eq('id',user.id).select('id').maybeSingle();
-   if(profileResult.error)throw profileResult.error;
-   if(!profileResult.data)throw new Error('پروفایل کاربری پیدا نشد. لطفاً یک‌بار خارج و دوباره وارد شوید.');
-   const metadataResult=await supabase.auth.updateUser({data:{display_name:displayName}});
-   if(metadataResult.error)throw metadataResult.error;
-   const heading=document.querySelector('#account .profile-user b');
-   if(heading)heading.textContent=displayName;
-   msg.textContent='نام نمایشی با موفقیت ذخیره شد.';
-  }catch(err){msg.textContent='ذخیره نام انجام نشد: '+(err?.message||'خطای ارتباطی')}
-  finally{button.disabled=false}
- };
+ const accountForm=document.querySelector('#accountProfileForm');
+ if(accountForm){
+  $('#accountDisplayName').value=user.user_metadata?.display_name||'';
+  $('#accountEmail').value=user.email||'';
+  $('#accountPhone').value=user.user_metadata?.phone||'';
+  accountForm.onsubmit=async e=>{
+   e.preventDefault();
+   const button=$('#saveAccountProfile'),msg=$('#accountProfileMessage');
+   const displayName=$('#accountDisplayName').value.trim().replace(/\s+/g,' ');
+   const email=$('#accountEmail').value.trim();
+   const phone=$('#accountPhone').value.trim();
+   const password=$('#accountPassword').value;
+   if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
+   if(!email||!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='ایمیل معتبر وارد کنید.';return}
+   if(password&&password.length<8){msg.textContent='رمز عبور جدید باید حداقل ۸ نویسه باشد.';return}
+   button.disabled=true;msg.textContent='در حال ذخیره تغییرات…';
+   try{
+    const authChanges={data:{...(user.user_metadata||{}),display_name:displayName,phone}};
+    if(email!==user.email)authChanges.email=email;
+    if(password)authChanges.password=password;
+    const authResult=await supabase.auth.updateUser(authChanges);
+    if(authResult.error)throw authResult.error;
+    const profileResult=await supabase.from('profiles').update({display_name:displayName}).eq('id',user.id).select('id').maybeSingle();
+    if(profileResult.error)throw profileResult.error;
+    if(!profileResult.data)throw new Error('پروفایل کاربری پیدا نشد. یک‌بار خارج و دوباره وارد شوید.');
+    const heading=document.querySelector('#account .profile-user b');
+    if(heading)heading.textContent=displayName;
+    $('#account .profile-phone').textContent=phone||'ثبت نشده';
+    $('#accountPassword').value='';
+    msg.textContent=email!==user.email?'تغییرات ذخیره شد. برای نهایی‌شدن تغییر ایمیل، پیوند تأیید ارسال‌شده به ایمیل جدید را باز کنید.':(password?'اطلاعات حساب و رمز عبور با موفقیت به‌روزرسانی شد.':'اطلاعات حساب با موفقیت به‌روزرسانی شد.');
+   }catch(err){msg.textContent='ذخیره تغییرات انجام نشد: '+(err?.message||'خطای ارتباطی')}
+   finally{button.disabled=false}
+  };
+ }
  const {data:orders,error}=await supabase.from('store_orders').select('id,tracking_code,total_minor,currency,status,payment_url,admin_note,created_at').order('created_at',{ascending:false});
  if(error){$('#orders').innerHTML='<div class="empty">خطا در دریافت سفارش‌ها: '+escapeHtml(error.message)+'</div>';$('#activeAccountServices').innerHTML='<div class="empty">اطلاعات سرویس‌ها در دسترس نیست.</div>';return}
  const currentCount=(orders||[]).filter(o=>['pending_review','accepted','awaiting_payment'].includes(o.status)).length;
