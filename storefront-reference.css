@@ -953,3 +953,12 @@ html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions 
  .profile-section{margin-top:18px}
  .profile-dk .profile-menu a{min-height:57px;padding:9px 11px}
 }
+
+
+/* Refine the three compact account summary tiles to match the reference proportions */
+.profile-dk .profile-shortcuts>a{min-height:83px;gap:5px;padding:12px 5px;background:#fff;border:1px solid #eceef1;border-radius:12px;justify-content:center}
+.profile-dk .profile-shortcuts>a b{font-size:17px;line-height:1.2;font-weight:900;color:#242a33}
+.profile-dk .profile-shortcuts>a span{font-size:9px;color:#777f89;font-weight:700}
+.profile-dk .profile-shortcuts>a:nth-child(2) b{color:#249767}
+.profile-dk .profile-shortcuts>a:nth-child(3) b{color:#d18b2d}
+@media(max-width:720px){.profile-dk .profile-shortcuts>a{min-height:76px;padding:10px 3px}.profile-dk .profile-shortcuts>a b{font-size:16px}.profile-dk .profile-shortcuts>a span{font-size:8px}}
