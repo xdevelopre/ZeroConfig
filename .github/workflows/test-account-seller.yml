@@ -1,4 +1,5 @@
 name: Test account and seller flows
+# Browser regression coverage for the account and seller flows
 
 on:
   push:
