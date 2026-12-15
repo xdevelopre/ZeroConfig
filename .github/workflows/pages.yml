@@ -258,14 +258,14 @@ jobs:
             await admin.locator('#adminApp').waitFor({ state: 'visible', timeout: 20000 });
             if (adminAuthCalls.length !== 1 || adminAuthCalls[0]?.password !== 'Test-password-123!') failures.push('Admin password login did not call Supabase Auth');
 
-            // Mobile drawer: the same control must open and close; backdrop and Escape must also close it.
+            // Mobile drawer: use its in-drawer close control, backdrop, Escape and navigation.
             const menuToggle = admin.locator('#menuToggle');
             if (!(await menuToggle.isVisible())) failures.push('Mobile admin menu toggle is not visible at 390px');
             await menuToggle.click();
             await admin.locator('#adminMenu.open').waitFor({ state: 'attached', timeout: 3000 });
             if (await menuToggle.getAttribute('aria-expanded') !== 'true') failures.push('Menu button did not expose expanded state when opened');
-            await menuToggle.click();
-            if (await admin.locator('#adminMenu.open').count()) failures.push('Tapping menu toggle again did not close the drawer');
+            await admin.locator('#menuClose').click();
+            if (await admin.locator('#adminMenu.open').count()) failures.push('In-drawer close button did not close the drawer');
             if (await menuToggle.getAttribute('aria-expanded') !== 'false') failures.push('Menu button aria-expanded was not reset after closing');
             await menuToggle.click();
             await admin.locator('#drawerBackdrop.open').waitFor({ state: 'attached', timeout: 3000 });
