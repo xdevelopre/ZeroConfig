@@ -537,11 +537,8 @@ async function loadPaymentAdmin(){
  }).join(''):'<tr><td colspan="6">گزارش پرداختی ثبت نشده است.</td></tr>';
  msg('#paymentReportsMsg',fa(adminPaymentReports.filter(x=>x.status==='pending_review').length)+' گزارش پرداخت در انتظار بررسی.',true);
  const paymentRows=$('#paymentReportRows');
- if(paymentRows&&!paymentRows.dataset.paymentDecisionHandler){
-  paymentRows.dataset.paymentDecisionHandler='1';
-  paymentRows.addEventListener('click',async event=>{
-   const button=event.target.closest('button[data-payment-confirm],button[data-payment-reject]');
-   if(!button)return;
+ paymentRows?.querySelectorAll('button[data-payment-confirm],button[data-payment-reject]').forEach(button=>{
+  button.onclick=async event=>{
    event.preventDefault();event.stopPropagation();
    const id=button.dataset.paymentConfirm||button.dataset.paymentReject;
    const decision=button.dataset.paymentConfirm?'confirmed':'rejected';
@@ -558,8 +555,8 @@ async function loadPaymentAdmin(){
     msg('#paymentReportsMsg','ثبت تصمیم پرداخت ناموفق بود: '+(error.message||'خطا'));
     button.disabled=false;
    }
-  });
- }
+  };
+ });
  renderPaidOrderPayments();
 }
 function renderPaidOrderPayments(){
