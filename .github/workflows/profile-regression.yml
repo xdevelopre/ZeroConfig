@@ -122,7 +122,7 @@ jobs:
               if (await link.count() !== 1) { failures.push(route + ': dedicated menu link missing'); continue; }
               await link.click();
               await page.waitForURL(new RegExp('page=' + route));
-              await page.locator('#accountSubpageTitle').waitFor({ state: 'visible' });
+              await page.waitForFunction(expected => document.querySelector('#accountSubpageTitle')?.textContent.includes(expected), expectedTitle, { timeout: 15000 });
               const actualTitle = await page.locator('#accountSubpageTitle').textContent();
               if (!actualTitle.includes(expectedTitle)) failures.push(route + ': incorrect dedicated page title: ' + actualTitle);
               await page.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
