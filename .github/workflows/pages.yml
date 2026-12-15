@@ -1,4 +1,5 @@
 name: Deploy ZERO Config to GitHub Pages
+# Profile route checks are updated for the dedicated account pages.
 on:
   push:
     branches: [main]
