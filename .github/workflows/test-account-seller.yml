@@ -145,7 +145,8 @@ jobs:
               await page.locator('#sellerStoreDescription').fill('تست مسیر ثبت درخواست فروشندگی');
               await page.locator('#sellerApplySubmit').click();
               await page.locator('.seller-apply-panel .status').waitFor({state:'visible'});
-              const sellerPanelText=await page.locator('.seller-apply-panel').textContent();\n              if(!sellerPanelText.includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing; panel='+sellerPanelText+'; message='+(await page.locator('#sellerApplyMsg').textContent()));
+              const sellerPanelText=await page.locator('.seller-apply-panel').textContent();
+              if(!sellerPanelText.includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing; panel='+sellerPanelText+'; message='+(await page.locator('#sellerApplyMsg').textContent()));
               await page.screenshot({path:'seller-'+label+'.png',fullPage:true});
               sellerApproved=true;
               await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
