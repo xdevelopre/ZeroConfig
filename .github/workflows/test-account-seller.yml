@@ -265,6 +265,7 @@ jobs:
               const adImg=page.locator('.home-ad-image');
               if(!(await adImg.isVisible()))failures.push(label+' homepage ad image not visible');
               if(await adImg.getAttribute('alt')!=='تبلیغ آزمایشی')failures.push(label+' homepage ad alt text mismatch');
+              if(await adImg.evaluate(img=>getComputedStyle(img).objectFit)!=='contain')failures.push(label+' homepage ad image must not be cropped');
               await page.locator('.settings-link').click();
               await page.waitForURL(/page=settings/,{timeout:15000});
               await page.locator('#settingsLocale').waitFor({state:'visible',timeout:15000});
@@ -392,7 +393,7 @@ jobs:
             await adAdmin.locator('#storeAdForm').waitFor({state:'visible'});
             await adAdmin.locator('#storeAdTitle').fill('تبلیغ بارگذاری‌شده');
             await adAdmin.locator('#storeAdTarget').fill('index.html?page=catalog');
-            await adAdmin.locator('#storeAdImage').setInputFiles({name:'campaign.webp',mimeType:'image/webp',buffer:Buffer.from('fake webp image')});
+            await adAdmin.locator('#storeAdImage').setInputFiles({name:'campaign.webp',mimeType:'image/webp',buffer:fs.readFileSync('assets/account/wallet-illustration.webp')});
             await adAdmin.locator('#storeAdSave').click();
             await adAdmin.locator('.store-ad-admin-row').filter({hasText:'تبلیغ بارگذاری‌شده'}).waitFor({state:'visible',timeout:30000});
             if(!state.adUploaded||!state.adSaved)failures.push('admin advertisement image upload/save failed');
