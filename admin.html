@@ -3,340 +3,247 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>پنل مدیریت | ZERO Config</title><style>:root{--red:#ef4056;--ink:#3f4064;--muted:#81858b;--line:#e6e8eb;--bg:#f1f2f4;--green:#00a049;--shadow:0 3px 14px #0000000a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#3f4064;font-family:Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1240px,calc(100% - 32px));margin:auto}.top-strip{background:#ef4056;color:#fff;text-align:center;padding:8px;font-size:11px}.site-header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:var(--shadow)}.header-main{display:grid;grid-template-columns:190px minmax(200px,1fr) auto;gap:22px;align-items:center;padding:15px 0}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff6476,#cf1834);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 5px 12px #ef405633}.brand strong{font-size:19px;display:block;letter-spacing:-.6px}.brand small{font-size:9px;color:#92969d;letter-spacing:1.6px}.searchbar{height:46px;background:#f1f2f4;border-radius:9px;display:flex;align-items:center;padding:0 14px;gap:10px}.searchbar input{border:0;outline:0;background:transparent;width:100%;font-size:12px}.header-actions{display:flex;align-items:center;gap:8px}.icon-btn,.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s,background .2s}.icon-btn{background:#f5f5f5;color:#424750}.btn-red{background:var(--red);color:white}.btn-dark{background:#3f4064;color:#fff}.btn-light{background:#f1f2f4;color:#424750}.btn-outline{background:#fff;border:1px solid var(--line);color:#424750}.btn:hover,.icon-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px #00000012}.cart-link{position:relative}.cart-count{background:var(--red);color:white;border-radius:20px;min-width:17px;height:17px;padding:0 4px;font-size:9px;display:inline-grid;place-items:center}.main-nav{border-top:1px solid #f1f1f1}.nav-inner{display:flex;gap:26px;align-items:center;overflow:auto;white-space:nowrap;padding:11px 0;font-size:11px;color:#555b65}.nav-inner a:hover{color:var(--red)}.nav-inner .nav-highlight{color:var(--red);font-weight:800}.page{min-height:60vh;padding:22px 0 55px}.crumb{font-size:11px;color:#8b9098;margin:0 0 16px}.crumb a:hover{color:var(--red)}.hero{display:grid;grid-template-columns:1.65fr .85fr;gap:12px;margin:12px 0 26px}.hero-main{min-height:270px;border-radius:13px;padding:35px;color:#fff;background:radial-gradient(circle at 15% 15%,#ffffff18,transparent 28%),linear-gradient(115deg,#242a35,#4c5360);position:relative;overflow:hidden}.hero-main:after{content:'Z';position:absolute;left:28px;top:-50px;font-size:320px;font-weight:900;color:#ffffff0b}.eyebrow{font-size:11px;color:#ffb5be}.hero h1{font-size:30px;line-height:1.7;margin:12px 0}.hero p{font-size:12px;line-height:2.2;color:#d4d7dc;max-width:520px}.hero-side{background:#fff;border:1px solid var(--line);border-radius:13px;padding:25px;display:flex;flex-direction:column;justify-content:center}.hero-side .tag{font-size:11px;color:var(--red);font-weight:800}.hero-side h2{font-size:20px;margin:9px 0}.hero-side p{font-size:11px;color:var(--muted);line-height:2}.section{margin:28px 0}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-title h2{font-size:18px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:5px 0 0}.text-link{color:var(--red);font-size:11px;font-weight:800}.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:12px;transition:.2s}.category-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#f5c2c9}.category-icon{width:42px;height:42px;border-radius:12px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:20px}.category-card b{font-size:12px}.category-card small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.product-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .22s,box-shadow .22s}.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #252a3512}.product-image{height:175px;background:linear-gradient(135deg,#e9ebef,#f7f8f9);display:grid;place-items:center;overflow:hidden;position:relative}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.product-card:hover .product-image img{transform:scale(1.045)}.image-fallback{font-size:30px;font-weight:900;color:#ef4056;letter-spacing:2px}.product-badge{position:absolute;top:10px;right:10px;background:#ef4056;color:#fff;border-radius:5px;padding:4px 7px;font-size:9px}.product-info{padding:13px}.product-info h3{font-size:12px;line-height:1.9;margin:0 0 7px;min-height:46px}.product-desc{font-size:10px;line-height:1.9;color:var(--muted);min-height:39px;margin:0 0 10px}.specs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}.spec{font-size:9px;color:#626875;background:#f3f4f6;padding:4px 7px;border-radius:5px}.product-bottom{border-top:1px solid #f0f1f3;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:900;font-size:12px}.currency{font-size:9px;color:var(--muted);font-weight:500}.empty{background:#fff;border:1px dashed #dfe2e7;border-radius:12px;padding:36px;text-align:center;color:var(--muted);font-size:12px;line-height:2;grid-column:1/-1}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}.panel h2{font-size:15px;margin:0 0 14px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #e1e3e7;border-radius:9px;padding:11px 12px;background:#fff;outline:0;font-size:12px;color:#3f4064}.field input:focus,.field select:focus,.field textarea:focus{border-color:#ef4056;box-shadow:0 0 0 3px #ef405612}.field textarea{min-height:80px;resize:vertical}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.listing-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:15px}.filters{align-self:start;position:sticky;top:140px}.filter-group{border-top:1px solid #f0f1f3;padding:12px 0}.filter-group label{display:block;font-size:11px;margin:8px 0;color:#626875}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}.gallery{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.gallery-main{height:370px;background:#f3f4f6;border-radius:9px;overflow:hidden;display:grid;place-items:center}.gallery-main img{width:100%;height:100%;object-fit:contain}.thumbs{display:flex;gap:8px;margin-top:10px;overflow:auto}.thumbs img{width:65px;height:65px;object-fit:cover;border:1px solid var(--line);border-radius:7px;cursor:pointer}.detail-info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.detail-info h1{font-size:20px;margin:0 0 10px}.detail-info p{font-size:12px;color:var(--muted);line-height:2}.detail-price{font-size:21px;font-weight:900;margin:20px 0}.detail-actions{display:flex;gap:9px;margin:20px 0}.spec-table{width:100%;border-collapse:collapse;font-size:11px}.spec-table td{padding:10px;border-bottom:1px solid #f0f1f3}.spec-table td:first-child{color:var(--muted);width:38%}.cart-layout{display:grid;grid-template-columns:1fr 330px;gap:15px}.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:13px;padding:14px 0;border-bottom:1px solid #f0f1f3}.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:8px;background:#f1f2f4}.cart-item h3{font-size:12px;margin:0 0 5px}.cart-item p{font-size:10px;color:var(--muted);margin:0}.qty{display:flex;align-items:center;gap:8px;margin-top:10px}.qty button{border:1px solid var(--line);background:#fff;border-radius:6px;width:25px;height:25px}.summary-row{display:flex;justify-content:space-between;font-size:11px;margin:12px 0}.summary-total{font-weight:900;font-size:15px;border-top:1px solid var(--line);padding-top:14px}.status{display:inline-block;border-radius:20px;background:#f1f2f4;padding:5px 9px;font-size:10px}.status.green{background:#e8f7ef;color:#008d42}.status.red{background:#fff0f1;color:#d92d45}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f1dfbd;border-radius:9px;color:#76551e;font-size:11px;line-height:2}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#292d36;color:#fff;padding:11px 17px;border-radius:9px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}.site-footer{background:#fff;border-top:1px solid var(--line);padding:30px 0 90px;margin-top:35px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.site-footer h3{font-size:17px}.site-footer h4{font-size:12px}.site-footer p,.site-footer a{font-size:11px;color:#7a8089;line-height:2.2}.mobile-nav{display:none}.auth-box{width:min(480px,100%);margin:30px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px}.tabs{display:flex;gap:8px;background:#f3f4f6;padding:4px;border-radius:9px}.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:7px;font-size:11px}.tabs button.active{background:#fff;color:var(--red);box-shadow:0 2px 6px #0000000c}.fade-in{animation:fadeIn .45s ease both}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:980px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-main{grid-template-columns:170px 1fr auto}.category-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.header-main{grid-template-columns:1fr auto;gap:10px;padding:10px 0}.searchbar{grid-column:1/-1;grid-row:2}.brand strong{font-size:17px}.header-actions .hide-mobile{display:none}.nav-inner{gap:18px}.hero{grid-template-columns:1fr}.hero-main{min-height:220px;padding:24px}.hero h1{font-size:23px}.hero-side{padding:18px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-image{height:125px}.product-info{padding:10px}.product-info h3{font-size:10px;min-height:39px}.product-desc{font-size:9px;min-height:45px}.product-bottom{align-items:flex-start;flex-direction:column}.product-bottom .btn{width:100%}.listing-layout,.detail-layout,.cart-layout{grid-template-columns:1fr}.filters{position:static}.gallery-main{height:260px}.detail-info h1{font-size:17px}.cart-item{grid-template-columns:62px 1fr}.cart-item img{width:62px;height:62px}.cart-item>div:last-child{grid-column:2}.grid-2{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000000a}.mobile-nav a{text-align:center;font-size:9px;color:#747b85}.mobile-nav span{display:block;color:var(--red);font-size:17px;margin-bottom:2px}.page{padding-top:14px}.section{margin:21px 0}.section-title h2{font-size:15px}}</style><style>.admin-menu a{min-height:44px;padding:10px 12px;border-radius:10px;transition:background .18s,color .18s,transform .18s}.admin-menu a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.admin-menu a:hover{transform:translateX(-2px)}.bulk-price-panel{margin-top:16px}.admin-content section{animation:adminEnter .18s ease-out both}.auth-recovery-actions{gap:10px}.auth-recovery-actions .btn{border:1px solid var(--line)}</style><style>.auth-recovery-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.auth-recovery-actions .btn{flex:1;font-size:10px}.auth-recovery-note{font-size:10px;color:var(--muted);line-height:1.9}.builder-admin-heading p{font-size:12px;color:var(--muted);line-height:2}.builder-active{display:flex;gap:8px;align-items:center;margin:15px 0;font-size:12px}.admin-menu a{display:flex;align-items:center;gap:10px}.admin-menu a.active{font-weight:800}.admin-menu svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}</style><style>.builder-admin-heading p{font-size:12px;color:var(--muted);line-height:2}.builder-active{display:flex;gap:8px;align-items:center;margin:15px 0;font-size:12px}.admin-menu a{display:flex;align-items:center;gap:10px}.admin-menu a.active{font-weight:800}.admin-menu svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}</style><style>.admin-top{background:#292d36;color:#fff;padding:14px 0}.admin-top .container{display:flex;justify-content:space-between;align-items:center}.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:15px}.admin-menu a{display:block;padding:11px;border-radius:8px;font-size:12px}.admin-menu a.active,.admin-menu a:hover{background:#fff0f2;color:#ef4056}.admin-content > section{display:none}.admin-content > section.active{display:block}.admin-table{width:100%;border-collapse:collapse;font-size:11px}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #eee;text-align:right;vertical-align:middle}.admin-table th{background:#f8f8f9}.admin-table-wrap{overflow:auto}.admin-thumb{width:48px;height:48px;object-fit:cover;border-radius:7px}.msg{font-size:11px;margin:9px 0;color:#d71935}.msg.ok{color:#008d42}.actions{display:flex;gap:6px;flex-wrap:wrap}.btn-sm{padding:7px 10px;font-size:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:20px}@media(max-width:720px){.admin-layout{grid-template-columns:1fr}.admin-menu{display:flex;overflow:auto;gap:5px}.admin-menu a{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.admin-top .container{gap:10px}.admin-top .btn{font-size:10px}}</style><style>
-:root{--red:#e21836;--ink:#172033;--muted:#727b8b;--line:#e7eaf0;--bg:#f6f7fa;--green:#079b62;--shadow:0 6px 24px rgba(22,32,51,.07);font-family:"Vazirmatn","Inter",Tahoma,system-ui,sans-serif}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>پنل مدیریت | ZERO Config</title>
+<style>
+:root{--red:#e21836;--red-dim:#ffe0e5;--ink:#172033;--muted:#727b8b;--line:#e7eaf0;--bg:#f3f5f8;--green:#079b62;--shadow:0 4px 18px rgba(18,30,50,.05)}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Vazirmatn","Inter",Tahoma,system-ui,sans-serif;font-size:13px;line-height:1.85;color:var(--ink);background:var(--bg);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none}
-h1,h2,h3,h4,b,strong,button,input,select,textarea{font-family:"Vazirmatn","Inter",Tahoma,system-ui,sans-serif}
-.admin-top{background:#182235;padding:13px 0;box-shadow:0 6px 20px rgba(14,22,38,.12)}
-.admin-brand{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;font-weight:850}
-.admin-brand img{width:53px;height:36px;object-fit:contain}
-.admin-brand small{display:block;color:#bbc4d2;font-size:10px;font-weight:500;line-height:1.5}
-.admin-top .btn{border-radius:11px}
-.container{width:min(1360px,calc(100% - 36px))}
-.page{padding-top:25px;padding-bottom:60px}
-.panel{border-radius:16px;border-color:#e8ecf2;box-shadow:0 4px 18px rgba(18,30,50,.035);padding:20px}
-.panel h2{font-size:15px;font-weight:850}
-.field label{font-size:12px}
-.field input,.field select,.field textarea{font-size:13px;border-radius:10px}
-.btn{border-radius:10px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-.btn-red{background:linear-gradient(135deg,#e21836,#f13a55);box-shadow:0 5px 16px rgba(226,24,54,.16)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn","Inter",Tahoma,system-ui,sans-serif;font-size:13px;line-height:1.85;-webkit-font-smoothing:antialiased;font-synthesis:none}
+h1,h2,h3,h4,b,strong,button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+code{direction:ltr;display:inline-block;background:#f1f2f5;padding:2px 7px;border-radius:6px;font-size:11px}
+.container{width:min(1360px,calc(100% - 32px));margin:auto}
+
+/* buttons / fields / panels - shared primitives */
+.btn,.icon-btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s;min-height:40px}
+.icon-btn{background:#f1f2f4;color:#424750}
+.btn-red{background:linear-gradient(135deg,#e21836,#f13a55);color:#fff;box-shadow:0 5px 16px rgba(226,24,54,.18)}
 .btn-dark{background:#202b40;color:#fff}
-.admin-layout{grid-template-columns:230px minmax(0,1fr);gap:18px}
-.admin-menu{align-self:start;position:sticky;top:15px}
-.admin-menu a{padding:12px 13px;border-radius:10px;font-size:12px;font-weight:700;transition:background .18s,color .18s}
-.admin-menu a.active,.admin-menu a:hover{background:#fff0f2;color:#d71935}
-.admin-content section{animation:adminEnter .24s ease both}
-.admin-table{font-size:12px}
-.admin-table th,.admin-table td{padding:11px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:12px 0 18px!important}
-.stat{border-radius:14px;padding:15px 16px;border-color:#e8ecf2;box-shadow:0 3px 12px rgba(18,30,50,.025);min-width:0}
-.stat small{font-size:11px;line-height:1.7}
-.stat b{font-size:23px;font-weight:900;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
-.admin-overview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.admin-overview-head h1{font-size:22px;margin:0;font-weight:900}
-.admin-overview-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.btn-light{background:#f1f2f4;color:#424750}
+.btn-outline{background:#fff;border:1px solid var(--line);color:#424750}
+.btn-sm{padding:7px 10px;font-size:10px;min-height:34px}
+.btn:hover,.icon-btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px rgba(0,0,0,.08)}
+.btn:active,.icon-btn:active{transform:translateY(1px) scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(226,24,54,.28);outline-offset:3px}
+.zc-with-icon{gap:8px}
+.button-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.field{display:grid;gap:6px;margin:12px 0;min-width:0}
+.field label{font-size:11px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e1e3e7;border-radius:10px;padding:11px 12px;background:#fff;outline:0;font-size:14px;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,24,54,.12)}
+.field textarea{min-height:90px;resize:vertical}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1 1 auto}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h2{font-size:15px;margin:0 0 14px;font-weight:850}
+.muted{color:var(--muted)}
+.msg{font-size:11px;margin:9px 0;color:#d71935}
+.msg.ok{color:#008d42}
+.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f1dfbd;border-radius:10px;color:#76551e;font-size:11px;line-height:2}
+.status{display:inline-block;border-radius:20px;background:#f1f2f4;padding:5px 9px;font-size:10px}
+.status.green{background:#e8f7ef;color:#008d42}
+.status.red{background:#fff0f1;color:#d92d45}
+
+/* top bar */
+.admin-top{background:#182235;padding:13px 0;box-shadow:0 6px 20px rgba(14,22,38,.12);position:sticky;top:0;z-index:30}
+.admin-top .container{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.admin-brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;font-weight:850;min-width:0}
+.admin-brand img{width:46px;height:32px;object-fit:contain;flex:none}
+.admin-brand small{display:block;color:#bbc4d2;font-size:10px;font-weight:500}
+.admin-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.menu-toggle{display:none}
+
+/* login */
+.auth-box{width:min(480px,100%);margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.auth-recovery-note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:10px}
+
+/* app shell */
+.page{padding:22px 0 48px}
+.admin-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.admin-drawer-backdrop{display:none}
+
+.admin-menu{position:sticky;top:78px;align-self:start;padding:12px;display:flex;flex-direction:column;gap:14px}
+.admin-nav{display:flex;flex-direction:column;gap:16px}
+.admin-nav-group{display:flex;flex-direction:column;gap:4px}
+.admin-nav-group>span{padding:0 12px 5px;color:#929aaa;font-size:10px;font-weight:800;letter-spacing:.3px}
+.admin-menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:11px;color:#536075;font-size:12px;font-weight:650}
+.admin-menu a svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.admin-menu a:hover{background:#f7f8fb;color:var(--red)}
+.admin-menu a.active{background:var(--red-dim);border-color:#ffd3da;color:var(--red);font-weight:850}
+.admin-logout{width:100%;justify-content:center;margin-top:2px}
+
+.admin-content{min-width:0}
+.admin-page-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 18px;padding:4px 2px 15px;border-bottom:1px solid var(--line)}
+.admin-page-eyebrow{display:block;color:var(--red);font-size:9px;font-weight:900;letter-spacing:1.2px;direction:ltr;text-align:right}
+.admin-page-head h1{font-size:22px;font-weight:900;margin:4px 0 2px;line-height:1.5}
+.admin-page-head p{margin:0;color:var(--muted);font-size:11px}
+.admin-page-actions{display:flex;align-items:center;gap:8px;flex:none}
+.admin-back-link{display:none;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#5d6879;font-size:11px;font-weight:750;white-space:nowrap}
+
+.admin-content>section{display:none}
+.admin-content>section.active{display:block;animation:zcEnter .22s ease both}
+@keyframes zcEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* overview */
+.admin-overview-toolbar,.product-list-heading,.section-title,.builder-admin-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 13px}
+.admin-overview-toolbar h2,.product-list-heading h2,.section-title h2{margin:0;font-size:15px;font-weight:900}
+.admin-overview-toolbar p,.product-list-heading p,.section-title p{margin:3px 0 0;color:var(--muted);font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 3px 12px rgba(18,30,50,.025);min-width:0;transition:transform .18s,box-shadow .18s}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{font-size:22px;font-weight:900;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.stat.stat-accent b{color:var(--red)}
 .overview-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-.overview-panel{min-width:0}
 .overview-panel h2{margin-bottom:5px}
 .overview-hint{font-size:10px;color:var(--muted);margin:0 0 15px}
-.popular-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eef0f4}
+.popular-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eef0f4}
 .popular-item:last-child{border-bottom:0}
-.popular-rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#fff0f2;color:#d71935;font-size:11px;font-weight:900}
+.popular-rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--red-dim);color:var(--red);font-size:11px;font-weight:900}
 .popular-item b{font-size:12px;display:block;overflow-wrap:anywhere}
 .popular-item small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
-.popular-score{font-size:11px;font-weight:900;color:#d71935;font-variant-numeric:tabular-nums}
-.day-row{display:grid;grid-template-columns:78px minmax(80px,1fr) 115px;gap:10px;align-items:center;margin:12px 0}
+.popular-score{font-size:11px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+.day-row{display:grid;grid-template-columns:70px minmax(80px,1fr) 125px;gap:10px;align-items:center;margin:12px 0}
 .day-date b{font-size:11px;display:block}
 .day-date small{font-size:9px;color:var(--muted)}
 .day-bar{height:9px;background:#f0f2f6;border-radius:20px;overflow:hidden}
-.day-bar span{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#f36b7f,#d71935);transform-origin:right center}
+.day-bar span{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#f36b7f,var(--red))}
 .day-count{text-align:left;font-size:10px;color:var(--muted);white-space:nowrap}
 .revenue-chip{display:inline-flex;align-items:center;gap:9px;padding:10px 13px;margin:5px 5px 0 0;background:#f7f8fa;border:1px solid #eceff4;border-radius:11px;font-size:12px}
-.revenue-chip b{color:#079b62;font-size:13px}
-#analyticsMsg{font-size:11px;color:var(--muted);margin-top:8px}
-@keyframes adminEnter{from{opacity:0;transform:translate3d(0,7px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@media(hover:hover) and (pointer:fine){.stat:hover{transform:translate3d(0,-2px,0);box-shadow:0 9px 22px rgba(18,30,50,.07)}.btn:hover{transform:translate3d(0,-1px,0)}}
-@media(max-width:980px){.admin-layout{grid-template-columns:1fr}.admin-menu{position:static}.admin-menu{display:flex;overflow:auto;gap:5px}.admin-menu a{white-space:nowrap}.overview-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.container{width:calc(100% - 24px)}.page{padding-top:15px;padding-bottom:calc(45px + env(safe-area-inset-bottom))}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat b{font-size:20px}.overview-grid{grid-template-columns:1fr}.day-row{grid-template-columns:68px minmax(50px,1fr) 105px;gap:7px}.admin-top .container{gap:9px}.admin-brand{font-size:13px}.admin-brand img{width:46px;height:32px}.admin-top .btn{font-size:10px;padding:8px 10px}.panel{padding:15px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style><style id="zc-interaction-polish">
-:where(button,.btn,.icon-btn,a){-webkit-tap-highlight-color:transparent}
-.zc-with-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.button-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-button:focus-visible,a:focus-visible{outline:3px solid rgba(226,24,54,.28);outline-offset:3px}
-button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)}
-.admin-content section.active{animation:zcAdminSection .28s cubic-bezier(.2,.7,.2,1) both}
-.stat,.panel,.admin-menu a{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease}
-.zc-tap{animation:zcTap .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes zcTap{0%{transform:scale(1)}45%{transform:scale(.975)}100%{transform:scale(1)}}
-@keyframes zcAdminSection{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.admin-content section.active,.zc-tap{animation:none!important}}
-</style><style>
-.config-editor{margin:18px 0;padding:16px;border:1px solid #e6eaf0;border-radius:14px;background:linear-gradient(145deg,#fbfcfe,#f5f7fa)}
-.config-editor h3{margin:0 0 4px;font-size:14px}
-.config-editor p{margin:0;color:#778294;font-size:11px;line-height:1.9}
-.config-editor textarea{direction:ltr;text-align:left;font-family:ui-monospace,monospace;min-height:125px}
-.delivery-dialog{width:min(720px,calc(100% - 24px));max-height:85dvh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 70px #17203335}
-.delivery-dialog::backdrop{background:#11182788;backdrop-filter:blur(3px)}
-.delivery-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid #e8ecf2}
-.delivery-dialog-body{padding:14px;display:grid;gap:12px;overflow:auto;max-height:calc(85dvh - 60px)}
-.delivery-admin-item{padding:14px;border:1px solid #e8ecf2;border-radius:13px;background:#fff}
-.delivery-admin-item h3{margin:0 0 6px;font-size:13px}
-.delivery-admin-item p{font-size:10px;color:#778294}
-.delivery-admin-item details summary{cursor:pointer;font-size:11px;font-weight:700;padding:8px 0}
-@media(max-width:720px){
- .container{width:calc(100% - 22px)}
- .page{padding:14px 0 90px}
- .panel{padding:14px;border-radius:13px}
- .admin-top{padding:10px 0}
- .admin-top .container{width:calc(100% - 22px);align-items:center}
- .admin-brand{font-size:13px;gap:8px}
- .admin-brand img{width:42px;height:30px}
- .admin-top .btn{min-height:40px;padding:8px 10px;font-size:10px}
- .admin-layout{display:block}
- .admin-menu{position:sticky;top:0;z-index:18;margin:0 -1px 12px;padding:8px;display:flex;overflow-x:auto;overscroll-behavior-x:contain;gap:6px;white-space:nowrap;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
- .admin-menu a{flex:0 0 auto;min-height:42px;padding:9px 11px;font-size:10px}
- .admin-content{min-width:0}
- .admin-overview-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
- .admin-overview-head h1{font-size:19px}
- .admin-overview-head .btn{width:100%}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .stat{padding:11px;border-radius:12px;min-width:0}
- .stat b{font-size:17px}
- .grid-2{grid-template-columns:1fr;gap:6px}
- .field{margin:10px 0}
- .field input,.field select,.field textarea{min-height:44px;font-size:14px;padding:10px 11px}
- .field textarea{min-height:100px}
- .btn{min-height:42px;font-size:11px}
- .actions{gap:7px}
- .actions .btn{flex:1 1 auto}
- .admin-table-wrap:not(.order-table-wrap){overflow-x:auto;max-width:100%;border-radius:10px}
- .admin-table-wrap:not(.order-table-wrap) .admin-table{min-width:580px}
- .order-table-wrap{overflow:visible}
- .order-table-wrap .admin-table,.order-table-wrap .admin-table tbody,.order-table-wrap .admin-table tr,.order-table-wrap .admin-table td{display:block;width:100%}
- .order-table-wrap .admin-table{min-width:0}
- .order-table-wrap .admin-table thead{display:none}
- .order-table-wrap .admin-table tbody{display:grid;gap:12px}
- .order-table-wrap .admin-table tr{padding:12px;border:1px solid #e6eaf0;border-radius:14px;background:#fff;box-shadow:0 4px 14px #17203308}
- .order-table-wrap .admin-table td{display:grid;grid-template-columns:90px minmax(0,1fr);gap:9px;padding:9px 2px;border-bottom:1px solid #f0f2f5;font-size:11px;overflow-wrap:anywhere}
- .order-table-wrap .admin-table td:last-child{border-bottom:0}
- .order-table-wrap .admin-table td:before{content:attr(data-label);font-size:10px;color:#778294;font-weight:800}
- .order-table-wrap .admin-table td[data-label="پرداخت و تصمیم"]{display:block;padding-top:12px}
- .order-table-wrap .admin-table td[data-label="پرداخت و تصمیم"]:before{display:block;margin-bottom:7px}
- .order-table-wrap .field{margin:7px 0}
- .order-table-wrap .actions{display:grid;grid-template-columns:1fr}
- .order-table-wrap .actions .btn{width:100%}
- .config-editor{padding:12px;margin:12px 0}
- .delivery-dialog{width:calc(100% - 16px);max-height:90dvh;border-radius:15px}
- .delivery-dialog-body{padding:10px;max-height:calc(90dvh - 58px)}
- .delivery-admin-item{padding:11px}
-}
-</style>
-<style id="zero-admin-mobile-delivery">
-.delivery-item-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.delivery-editor{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e8edf2}
-.delivery-editor textarea,.requested-config pre{direction:ltr;text-align:left;font-family:ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.requested-config{margin:10px 0;padding:10px;border:1px solid #e8edf2;border-radius:10px;background:#fbfcfe}
-.requested-config summary{cursor:pointer;font-size:11px;font-weight:800}
-.requested-config pre{max-height:180px;overflow:auto;font-size:10px}
-.delivery-editor .field{min-width:0}
-.delivery-editor .btn{width:100%;margin:8px 0}
-.delivery-editor .btn:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:720px){
- .delivery-dialog{width:calc(100% - 12px);max-width:none;max-height:94dvh;margin:auto;border-radius:14px}
- .delivery-dialog-head{padding:12px;gap:8px}
- .delivery-dialog-body{max-height:calc(94dvh - 54px);padding:8px;gap:9px}
- .delivery-admin-item{padding:10px}
- .delivery-editor{padding:9px}
- .delivery-editor .grid-2{grid-template-columns:1fr}
- .delivery-editor .field input,.delivery-editor .field select,.delivery-editor .field textarea{font-size:14px;min-height:44px}
- .delivery-editor .btn{min-height:46px}
- .delivery-item-title{align-items:flex-start;flex-wrap:wrap}
-}
-</style><style>
-/* Product configuration editor and delivery subscription chain */
+.revenue-chip b{color:var(--green);font-size:13px}
+
+/* tables */
+.admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+.admin-table th,.admin-table td{padding:11px;border-bottom:1px solid #eee;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+.admin-table th{background:#f8f9fb}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;background:#f1f2f4}
+.empty{background:#fff;border:1px dashed #dfe2e7;border-radius:12px;padding:30px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.badge-featured{display:inline-block;background:#fff4da;color:#9a6b00;border-radius:7px;padding:3px 7px;font-size:9px;font-weight:800;margin-right:5px}
+.list-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:11px}
+.list-toolbar label{display:flex;align-items:center;gap:6px;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+
+/* image preview */
+.image-preview-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.image-preview-item{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.image-preview-item img{width:100%;height:100%;object-fit:cover;display:block}
+.image-preview-item button{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:rgba(20,22,30,.72);color:#fff;border:0;display:grid;place-items:center;padding:0;min-height:0}
+.image-preview-item button svg{width:11px;height:11px}
+
+/* product config / subscriptions / delivery dialog */
+.config-editor{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#fbfcfe,#f5f7fa)}
 .config-manager-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .config-manager-head h3{margin:0 0 4px;font-size:13px}
 .config-manager-head p{margin:0;color:#7a8494;font-size:10px;line-height:1.9}
-.product-config-row,.subscription-chain-row{padding:14px;margin:10px 0;border:1px solid #e8ecf2;border-radius:13px;background:#fff;animation:zcRowEnter .28s ease both}
+.product-config-row,.subscription-chain-row{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:13px;background:#fff}
 .config-row-head,.subscription-chain-row>div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .subscription-chain{display:grid;gap:8px;margin:12px 0}
 .subscription-chain-row{margin:0}
 .subscription-chain-row small{display:block;color:#778294;font-size:10px}
 .subscription-chain-row details summary{cursor:pointer;padding:7px 0;font-size:11px;font-weight:700}
-.subscription-chain-row pre{max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#f6f7fa;padding:10px;border-radius:8px}
+.subscription-chain-row pre{max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#f6f7fa;padding:10px;border-radius:8px;font-size:10px}
 .subscription-specs{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#667085;margin:8px 0 12px}
 .subscription-specs span{padding:7px 10px;background:#f4f6f9;border-radius:8px}
 .delivery-editor{margin-top:14px;padding-top:12px;border-top:1px solid #edf0f4}
 .delivery-editor h4{font-size:12px;margin:0 0 8px}
-@keyframes zcRowEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.product-config-row,.subscription-chain-row{animation:none}}
-</style><style id="admin-paged-layout">
-.admin-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
-.admin-menu{position:sticky;top:18px;align-self:start;padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.admin-nav{display:flex;flex-direction:column;gap:15px;min-width:0}
-.admin-nav-group{display:flex;flex-direction:column;gap:4px;min-width:0}
-.admin-nav-group>span{padding:0 12px 5px;color:#929aaa;font-size:10px;font-weight:800;letter-spacing:.2px}
-.admin-menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:11px;color:#536075;font-size:12px;font-weight:650;white-space:nowrap}
-.admin-menu a:hover{background:#f7f8fb;color:#d71935;transform:none}
-.admin-menu a.active{background:#fff0f2;border-color:#ffe0e5;color:#d71935;font-weight:850}
-.admin-menu a.active:after{content:'';width:4px;height:20px;margin-right:auto;border-radius:8px;background:#e21836}
-.admin-logout{width:100%;margin-top:4px!important;justify-content:center}
-.admin-content{min-width:0}
-.admin-page-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 18px;padding:4px 2px 15px;border-bottom:1px solid #e8ecf2}
-.admin-page-eyebrow{display:block;color:#e21836;font-size:9px;font-weight:900;letter-spacing:1px;direction:ltr;text-align:right}
-.admin-page-head h1{font-size:23px;font-weight:900;margin:4px 0 2px;line-height:1.55}
-.admin-page-head p{margin:0;color:#7a8494;font-size:11px}
-.admin-page-tag{flex:none;padding:7px 11px;border:1px solid #e8ecf2;border-radius:30px;background:#fff;color:#657084;font-size:10px;font-weight:750}
-.admin-content > section{display:none;min-width:0}
-.admin-content > section.active{display:block}
-.admin-overview-toolbar,.product-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 13px}
-.admin-overview-toolbar h2,.product-list-heading h2{margin:0;font-size:15px;font-weight:900}
-.admin-overview-toolbar p,.product-list-heading p{margin:3px 0 0;color:#818b9b;font-size:10px}
-.admin-overview-toolbar .btn{flex:none}
-.admin-editor-details{margin-bottom:14px;border:1px solid #e5e9f0;border-radius:15px;background:#fff;overflow:hidden}
-.admin-editor-details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:13px 17px;cursor:pointer;list-style:none;font-size:13px;font-weight:850;color:#263248;background:linear-gradient(110deg,#fff,#fafbfc)}
+.delivery-editor .btn{width:100%;margin:8px 0}
+.delivery-dialog{width:min(720px,calc(100% - 24px));max-height:85dvh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 70px rgba(23,32,51,.21)}
+.delivery-dialog::backdrop{background:rgba(17,24,39,.53);backdrop-filter:blur(3px)}
+.delivery-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.delivery-dialog-body{padding:14px;display:grid;gap:12px;overflow:auto;max-height:calc(85dvh - 60px)}
+.delivery-admin-item{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.delivery-admin-item h3{margin:0 0 6px;font-size:13px}
+.delivery-admin-item p{font-size:10px;color:#778294}
+.delivery-item-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.requested-config{margin:10px 0;padding:10px;border:1px solid #e8edf2;border-radius:10px;background:#fbfcfe}
+
+/* accordion editor */
+.admin-editor-details{margin-bottom:14px;border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden}
+.admin-editor-details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:13px 17px;cursor:pointer;list-style:none;font-size:13px;font-weight:850;color:#263248;background:linear-gradient(110deg,#fff,#fafbfc)}
 .admin-editor-details>summary::-webkit-details-marker{display:none}
-.admin-editor-details>summary:after{content:'＋';color:#d71935;font-size:18px}
+.admin-editor-details>summary:after{content:'＋';color:var(--red);font-size:18px}
 .admin-editor-details[open]>summary:after{content:'−'}
 .admin-editor-details>summary small{margin-right:auto;color:#8b94a2;font-size:10px;font-weight:500}
 .admin-editor-details>.panel{border:0;border-top:1px solid #edf0f4;border-radius:0;box-shadow:none;margin:0}
-#tab-products .product-list-heading{margin-bottom:12px}
-#tab-products .admin-editor-details .panel h2{margin-bottom:14px}
-#tab-products .admin-editor-details[open]{box-shadow:0 8px 26px rgba(18,30,50,.05)}
+
+/* tap feedback */
+.zc-tap{animation:zcTap .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes zcTap{0%{transform:scale(1)}45%{transform:scale(.975)}100%{transform:scale(1)}}
+
+/* ===== responsive ===== */
 @media(max-width:980px){
- .admin-layout{grid-template-columns:1fr;gap:13px}
- .admin-menu{position:sticky;top:0;z-index:18;margin:0 0 12px;padding:8px;display:block;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
- .admin-nav{display:flex;flex-direction:row;align-items:center;gap:5px;width:max-content}
- .admin-nav-group{display:contents}
- .admin-nav-group>span{display:none}
- .admin-menu a{flex:0 0 auto;min-height:42px;padding:8px 11px;font-size:10px}
- .admin-menu a.active:after{width:3px;height:16px}
- .admin-logout{display:inline-flex;width:auto!important;min-height:42px;margin:0 4px 0 0!important;white-space:nowrap}
- .admin-page-head{margin-bottom:13px;padding-bottom:12px}
+ .admin-layout{display:block}
+ .admin-drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(15,20,32,.45);z-index:38}
+ .admin-drawer-backdrop.open{display:block}
+ .admin-menu{position:fixed;top:0;bottom:0;right:0;z-index:39;width:min(300px,84vw);background:#fff;border-radius:0;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .25s ease;overflow:auto;padding-top:18px}
+ [dir="rtl"] .admin-menu{right:0;transform:translateX(100%)}
+ .admin-menu.open{transform:translateX(0)}
+ .admin-content{width:100%}
+ .admin-back-link{display:inline-flex}
+ .menu-toggle{display:inline-flex}
+ .admin-page-head h1{font-size:19px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-grid{grid-template-columns:1fr}
+}
+@media(min-width:981px){
+ .admin-back-link,.menu-toggle{display:none!important}
 }
 @media(max-width:720px){
+ .container{width:calc(100% - 22px)}
+ .page{padding:14px 0 calc(28px + env(safe-area-inset-bottom))}
+ .admin-top{padding:10px 0}
+ .admin-brand{font-size:13px;gap:7px}
+ .admin-brand img{width:40px;height:28px}
+ .admin-top .btn,.icon-btn{font-size:10px;padding:8px 10px;min-height:38px}
+ .panel{padding:14px;border-radius:13px}
+ .grid-2{grid-template-columns:1fr}
+ .field input,.field select,.field textarea{min-height:44px;font-size:16px}
  .admin-page-head{align-items:flex-start}
- .admin-page-head h1{font-size:19px}
- .admin-page-tag{font-size:9px;padding:6px 9px}
- .admin-overview-toolbar{align-items:flex-start}
- .admin-overview-toolbar .btn{width:auto}
- .product-list-heading{align-items:flex-start}
- .product-list-heading .btn{flex:none}
- .admin-editor-details>summary{align-items:flex-start;flex-direction:column;gap:3px;padding:12px;position:relative;padding-left:52px}
- .admin-editor-details>summary:after{position:absolute;left:28px}
+ .admin-page-eyebrow{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:12px}
+ .stat b{font-size:18px}
+ .day-row{grid-template-columns:60px minmax(50px,1fr);gap:7px}
+ .day-count{grid-column:2;text-align:right;white-space:normal;font-size:9px}
+ .order-table-wrap{overflow:visible;border:0}
+ .order-table-wrap .admin-table,.order-table-wrap .admin-table tbody,.order-table-wrap .admin-table tr,.order-table-wrap .admin-table td{display:block;width:100%;min-width:0}
+ .order-table-wrap .admin-table thead{display:none}
+ .order-table-wrap .admin-table tbody{display:grid;gap:12px}
+ .order-table-wrap .admin-table tr{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(23,32,51,.03)}
+ .order-table-wrap .admin-table td{display:grid;grid-template-columns:90px minmax(0,1fr);gap:9px;padding:9px 2px;border-bottom:1px solid #f0f2f5;font-size:11px}
+ .order-table-wrap .admin-table td:last-child{border-bottom:0}
+ .order-table-wrap .admin-table td:before{content:attr(data-label);font-size:10px;color:#778294;font-weight:800}
+ .order-table-wrap .admin-table td[data-label="پرداخت و تصمیم"]{display:block;padding-top:12px}
+ .order-table-wrap .admin-table td[data-label="پرداخت و تصمیم"]:before{display:block;margin-bottom:7px}
+ .order-table-wrap .actions{display:grid;grid-template-columns:1fr}
+ .delivery-dialog{width:calc(100% - 16px);max-height:92dvh;border-radius:15px}
+ .delivery-dialog-body{padding:10px;max-height:calc(92dvh - 58px)}
+ .admin-editor-details>summary{padding:12px;position:relative;padding-left:44px}
+ .admin-editor-details>summary:after{position:absolute;left:15px;top:14px}
 }
-@media(prefers-reduced-motion:no-preference){.admin-content > section.active{animation:adminEnter .2s ease-out both}}
-</style><style id="admin-mobile-pages-v2">
-/* ZERO Config admin: page-per-route, mobile-first layout */
-.admin-layout{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0}
-.admin-content{display:contents!important;min-width:0}
-.admin-page-head{order:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%;margin:0!important;padding:4px 2px 14px!important;border-bottom:1px solid #e8ecf2}
-.admin-page-title-wrap{min-width:0}
-.admin-page-head h1{font-size:clamp(18px,4vw,24px)!important;line-height:1.55!important;margin:3px 0!important;overflow-wrap:anywhere}
-.admin-page-head p{font-size:11px!important;line-height:1.8!important;margin:0!important;color:#7a8494}
-.admin-page-tag{display:none!important}
-.admin-back-link{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #e6eaf0;border-radius:12px;background:#fff;color:#5d6879;font-size:11px;font-weight:750;white-space:nowrap}
-body[data-admin-page="overview"] .admin-back-link{display:none!important}
-.admin-menu{order:1!important;display:none!important;position:static!important;top:auto!important;width:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
-body[data-admin-page="overview"] .admin-menu{display:block!important}
-.admin-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important}
-.admin-nav-group{display:contents!important}
-.admin-nav-group>span{grid-column:1/-1;padding:10px 3px 0!important;margin:0!important;color:#8791a0!important;font-size:10px!important}
-.admin-menu a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;min-height:62px!important;padding:12px!important;border:1px solid #e8ecf2!important;border-radius:14px!important;background:#fff!important;color:#344054!important;font-size:11px!important;font-weight:800!important;white-space:normal!important;line-height:1.7!important;box-shadow:0 3px 12px rgba(18,30,50,.035)}
-.admin-menu a svg{width:20px!important;height:20px!important;flex:0 0 20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important}
-.admin-menu a.active{background:#fff!important;border-color:#e8ecf2!important;color:#344054!important}
-.admin-menu a.active:after{display:none!important}
-.admin-logout{width:100%!important;min-height:46px!important;margin:12px 0 0!important}
-.admin-content > section{order:2!important;display:none!important;width:100%;min-width:0!important;margin:0!important}
-.admin-content > section.active{display:block!important;animation:zcAdminSection .18s ease both}
-.admin-overview-toolbar,.product-list-heading,.section-title,.builder-admin-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.admin-overview-toolbar h2,.product-list-heading h2{margin:0;font-size:15px}
-.admin-overview-toolbar p,.product-list-heading p{margin:3px 0 0;font-size:10px;color:#818b9b}
-.admin-overview-toolbar .btn,.product-list-heading .btn{width:auto;min-height:42px}
-.admin-editor-details{margin-bottom:12px;border:1px solid #e6eaf0;border-radius:14px;background:#fff;overflow:hidden}
-.admin-editor-details>summary{display:flex;align-items:center;gap:8px;min-height:54px;padding:12px 14px;cursor:pointer;list-style:none;font-size:12px;font-weight:850}
-.admin-editor-details>summary::-webkit-details-marker{display:none}
-.admin-editor-details>summary:after{content:'＋';margin-right:auto;color:#d71935;font-size:19px}
-.admin-editor-details[open]>summary:after{content:'−'}
-.admin-editor-details>summary small{font-size:10px;color:#8992a0;font-weight:500}
-.admin-editor-details>.panel{margin:0;border:0;border-top:1px solid #edf0f4;border-radius:0;box-shadow:none}
-.admin-content .panel{min-width:0}
-.admin-content .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.admin-content input:not([type=checkbox]):not([type=radio]),.admin-content select,.admin-content textarea{width:100%;max-width:100%;min-height:44px}
-.admin-content textarea{min-height:110px}
-.admin-content .actions{display:flex;gap:8px;flex-wrap:wrap}
-.admin-content .actions .btn{min-height:40px}
-.admin-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.admin-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0}
-.admin-table th,.admin-table td{vertical-align:top;overflow-wrap:anywhere}
-#tab-orders .admin-table{min-width:760px}
-#tab-users .admin-table{min-width:650px}
-#tab-reviews .admin-table{min-width:680px}
-#tab-products .admin-table{min-width:600px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-.stat{min-width:0!important;padding:12px!important}
-.stat small{font-size:10px!important}
-.stat b{font-size:20px!important;overflow-wrap:anywhere}
-.overview-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-.overview-panel{padding:14px!important}
-.day-row{grid-template-columns:60px minmax(30px,1fr)!important;gap:7px!important}
-.day-count{grid-column:2;text-align:right!important;white-space:normal!important;font-size:9px!important}
-#tab-products .admin-table-wrap,#tab-orders .admin-table-wrap,#tab-users .admin-table-wrap{border:1px solid #e8ecf2;border-radius:12px}
-#tab-products .product-list-heading{margin-bottom:10px}
-#tab-products .admin-editor-details[open]{box-shadow:0 6px 20px rgba(18,30,50,.05)}
-@media(min-width:760px){
- main.container.page{max-width:1040px!important;padding-top:24px!important}
- .admin-layout{gap:18px!important}
- .admin-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
- .admin-menu a{min-height:72px!important;font-size:12px!important;padding:14px!important}
- .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:520px){
- .container{width:calc(100% - 24px)!important}
- .page{padding-top:14px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
- .admin-top{padding:10px 0!important}
- .admin-top .container{width:calc(100% - 20px)!important;gap:8px!important}
- .admin-brand{gap:7px!important;font-size:12px!important}
- .admin-brand img{width:40px!important;height:29px!important}
- .admin-top .btn{font-size:10px!important;padding:7px 9px!important;min-height:38px}
- .admin-page-head{align-items:flex-start!important}
- .admin-page-head h1{font-size:18px!important}
- .admin-page-head p{font-size:10px!important}
- .admin-back-link{min-height:38px;padding:7px 9px;font-size:10px}
- .admin-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- .admin-menu a{min-height:64px!important;padding:10px!important;font-size:10px!important;border-radius:12px!important}
- .admin-menu a svg{width:18px!important;height:18px!important;flex-basis:18px!important}
- .panel{padding:13px!important;border-radius:13px!important}
- .admin-content .grid-2{grid-template-columns:minmax(0,1fr)!important}
- .field{min-width:0}
- .field input,.field select,.field textarea{font-size:16px!important}
- .admin-content .actions .btn{flex:1 1 auto}
- .stats{gap:7px!important}
- .stat{padding:10px!important}
- .stat b{font-size:18px!important}
- .admin-editor-details>summary{align-items:flex-start;flex-direction:column;position:relative;padding-left:44px}
- .admin-editor-details>summary:after{position:absolute;left:15px;top:10px}
- .admin-editor-details>summary small{margin:0!important}
-}
-</style><style id="admin-header-actions-v1">
-.admin-page-actions{display:flex;align-items:center;gap:8px;flex:none}
-.admin-page-actions .admin-logout{width:auto!important;min-height:40px!important;margin:0!important;padding:8px 12px!important;white-space:nowrap}
-@media(max-width:520px){.admin-page-actions{gap:6px}.admin-page-actions .admin-logout{min-height:38px!important;padding:7px 9px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head><body><div class="admin-top"><div class="container">
-<a class="admin-brand" href="index.html"><img alt="" width="53" height="36" src="data:image/webp;base64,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"><span>ZERO CONFIG<small>پنل مدیریت و تحلیل فروشگاه</small></span></a>
-<a class="btn btn-light" href="index.html">مشاهده فروشگاه</a></div></div><main class="container page"><section id="loginBox" class="auth-box"><h1 style="font-size:19px">ورود مدیر</h1><p class="product-desc">رمز عبور حساب مدیریت را وارد کنید.</p><form id="loginForm" novalidate><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور مدیریت" required></div><button id="adminLogin" class="btn btn-red" type="submit" style="width:100%">ورود به پنل</button><p class="msg" id="loginMsg" role="status" aria-live="polite"></p></form><p class="auth-recovery-note">ورود فقط برای حساب مدیر مجاز است و نقش مدیریت در پایگاه داده بررسی می‌شود.</p></section><div id="adminApp" hidden><div class="admin-layout"><aside class="panel admin-menu" aria-label="ناوبری پنل مدیریت">
+<a class="admin-brand" href="index.html" target="_blank" rel="noopener"><img alt="" width="53" height="36" src="data:image/webp;base64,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"><span>ZERO CONFIG<small>پنل مدیریت و تحلیل فروشگاه</small></span></a>
+<div class="admin-top-actions"><a class="btn btn-light" href="index.html" target="_blank" rel="noopener">مشاهده فروشگاه</a><button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+</div></div><main class="container page"><section id="loginBox" class="auth-box"><h1 style="font-size:19px">ورود مدیر</h1><p class="muted">رمز عبور حساب مدیریت را وارد کنید.</p><form id="loginForm" novalidate><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور مدیریت" required></div><button id="adminLogin" class="btn btn-red" type="submit" style="width:100%">ورود به پنل</button><p class="msg" id="loginMsg" role="status" aria-live="polite"></p></form><p class="auth-recovery-note">ورود فقط برای حساب مدیر مجاز است و نقش مدیریت در پایگاه داده بررسی می‌شود.</p></section><div id="adminApp" hidden><div class="admin-drawer-backdrop" id="drawerBackdrop"></div><div class="admin-layout"><aside class="panel admin-menu" id="adminMenu" aria-label="ناوبری پنل مدیریت">
 <nav class="admin-nav">
 <div class="admin-nav-group"><span>داشبورد</span><a href="admin.html?page=overview" class="active" data-tab="overview" data-tab-title="نمای کلی و آمار" data-tab-description="شاخص‌های اصلی، روند بازدید و خلاصه فروش."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نمای کلی و آمار</a></div>
 <div class="admin-nav-group"><span>مدیریت فروشگاه</span><a href="admin.html?page=products" data-tab="products" data-tab-title="محصولات و پلن‌ها" data-tab-description="ثبت، ویرایش و مدیریت کالاها و کانفیگ‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="17" cy="12" r="1"/><circle cx="9" cy="19" r="1"/></svg>مدیریت کالاها و پلن‌ها</a><a href="admin.html?page=categories" data-tab="categories" data-tab-title="دسته‌بندی‌ها" data-tab-description="ساختار دسته‌ها و ترتیب نمایش محصولات."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>دسته‌بندی‌ها</a><a href="admin.html?page=reviews" data-tab="reviews" data-tab-title="نظرات مشتریان" data-tab-description="بررسی، پاسخ و مدیریت نظرهای ثبت‌شده."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>نظرات مشتریان</a></div>
 <div class="admin-nav-group"><span>فروش و تعرفه</span><a href="admin.html?page=orders" data-tab="orders" data-tab-title="سفارش‌ها و پرداخت" data-tab-description="پیگیری سفارش‌ها، تأیید پرداخت و تحویل."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>سفارش‌ها و پرداخت</a><a href="admin.html?page=pricing" data-tab="pricing" data-tab-title="تعرفه و قیمت‌گذاری" data-tab-description="تنظیم قیمت کانفیگ سفارشی و تغییر گروهی قیمت‌ها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>تعرفه سازنده کانفیگ</a></div>
 <div class="admin-nav-group"><span>حساب‌ها و امنیت</span><a href="admin.html?page=users" data-tab="users" data-tab-title="مدیریت کاربران" data-tab-description="جست‌وجو و مدیریت دسترسی حساب‌های مشتریان."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14c2 .7 3 2.7 3 5"/></svg>مدیریت کاربران</a><a href="admin.html?page=security" data-tab="security" data-tab-title="امنیت و گزارش فعالیت" data-tab-description="تنظیمات دسترسی مدیر و سوابق عملیات."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>امنیت و گزارش فعالیت</a></div>
 </nav>
-</aside><div class="admin-content"><div class="admin-page-head"><div class="admin-page-title-wrap"><span class="admin-page-eyebrow">ZERO CONFIG · CONTROL CENTER</span><h1 id="adminPageTitle">نمای کلی و آمار</h1><p id="adminPageDescription">شاخص‌های اصلی، روند بازدید و خلاصه فروش.</p></div><div class="admin-page-actions"><a id="adminBack" class="admin-back-link" href="admin.html?page=overview">← بازگشت به مدیریت</a><button id="logout" class="btn btn-light admin-logout" type="button">خروج</button></div></div>
+<button id="logout" class="btn btn-light admin-logout" type="button">خروج از پنل</button>
+</aside><div class="admin-content"><div class="admin-page-head"><div class="admin-page-title-wrap"><span class="admin-page-eyebrow">ZERO CONFIG · CONTROL CENTER</span><h1 id="adminPageTitle">نمای کلی و آمار</h1><p id="adminPageDescription">شاخص‌های اصلی، روند بازدید و خلاصه فروش.</p></div><div class="admin-page-actions"><button id="menuToggleInline" class="admin-back-link" type="button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>منوی بخش‌ها</button></div></div>
 
-<section id="tab-overview" class="active"><div class="admin-overview-toolbar"><div><h2>نمای کلی فروشگاه</h2><p>شاخص‌ها مستقیماً از پایگاه داده ZERO Config دریافت می‌شوند.</p></div><button class="btn btn-light" id="refreshAll" type="button">↻ به‌روزرسانی آمار</button></div><div class="stats" style="margin-bottom:15px">
+<section id="tab-overview" class="active"><div class="admin-overview-toolbar"><div><h2>نمای کلی فروشگاه</h2><p>شاخص‌ها مستقیماً از پایگاه داده ZERO Config دریافت می‌شوند.</p></div><button class="btn btn-light" id="refreshAll" type="button">↻ به‌روزرسانی آمار</button></div><div class="stats">
 <div class="stat"><small>بازدید امروز</small><b id="pageViewsToday">۰</b></div>
 <div class="stat"><small>بازدید کل</small><b id="pageViewsTotal">۰</b></div>
 <div class="stat"><small>مرورگرهای امروز</small><b id="visitorsToday">۰</b></div>
@@ -344,6 +251,7 @@ body[data-admin-page="overview"] .admin-menu{display:block!important}
 <div class="stat"><small>کل سفارش‌ها</small><b id="ordersTotal">۰</b></div>
 <div class="stat"><small>سفارش‌های در انتظار</small><b id="pendingCount">۰</b></div>
 <div class="stat"><small>محصولات فعال</small><b id="activeProductCount">۰</b></div>
+<div class="stat stat-accent"><small>محصولات ویژه</small><b id="featuredCount">۰</b></div>
 <div class="stat"><small>افزودن به سبد</small><b id="cartAdditions">۰</b></div>
 <div class="stat"><small>شروع تسویه‌حساب</small><b id="checkoutStarts">۰</b></div>
 <div class="stat"><small>سفارش‌های پرداخت‌شده</small><b id="paidOrders">۰</b></div>
@@ -357,17 +265,18 @@ body[data-admin-page="overview"] .admin-menu{display:block!important}
 <div class="panel overview-panel"><h2>وضعیت جمع‌آوری آمار</h2><p class="overview-hint">ثبت رویدادهای بازدید پس از انتشار این نسخه آغاز می‌شود؛ داده قدیمی ساخته یا تخمین زده نمی‌شود.</p><p id="analyticsMsg">در حال اتصال به سرویس آمار…</p></div>
 </div>
 </section>
-<section id="tab-products"><details id="productEditorDetails" class="admin-editor-details"><summary><span>فرم ثبت و ویرایش محصول</span><small>برای باز کردن فرم، این قسمت را انتخاب کنید.</small></summary><div class="panel"><h2 id="productFormTitle">ثبت کالای جدید</h2><form id="productForm"><input type="hidden" id="productId"><div class="grid-2"><div class="field"><label>نام کالا</label><input id="title" required maxlength="120"></div><div class="field"><label>شناسه URL (Slug)</label><input id="slug" required maxlength="120"></div></div><div class="field"><label>توضیح کوتاه</label><input id="shortDesc" maxlength="250"></div><div class="field"><label>توضیحات کامل</label><textarea id="description"></textarea></div><div class="grid-2"><div class="field"><label>پروتکل</label><select id="protocol"><option>VLESS</option><option>VMess</option><option>Trojan</option><option>Other</option></select></div><div class="field"><label>نوع دسته‌بندی</label><input id="categoryType" value="standard"></div><div class="field"><label>دسته‌بندی فروشگاه</label><select id="categoryId"><option value="">بدون دسته‌بندی</option></select></div><div class="field"><label>نوع اشتراک</label><select id="subscription"><option value="daily">روزانه</option><option value="weekly">هفتگی</option><option value="monthly" selected>ماهانه</option><option value="quarterly">سه‌ماهه</option><option value="yearly">سالانه</option></select></div><div class="field"><label>سرعت</label><select id="speed"><option value="basic">پایه</option><option value="standard" selected>استاندارد</option><option value="high">پرسرعت</option><option value="premium">ویژه</option></select></div><div class="field"><label>کاربرد</label><select id="usecase"><option value="general">عمومی</option><option value="gaming">بازی</option><option value="streaming">پخش ویدئو</option><option value="work">کار و آموزش</option></select></div><div class="field"><label>مدت (روز)</label><input id="duration" type="number" min="1"></div><div class="field"><label>حجم (GB)</label><input id="traffic" type="number" min="0.1" step="0.1"></div><div class="field"><label>قیمت به واحد کوچک پول (مثلاً سنت)</label><input id="price" type="number" min="0" required></div><div class="field"><label>ارز</label><select id="currency"><option>USD</option><option>EUR</option><option>IRR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>موجودی (خالی = نامحدود)</label><input id="stock" type="number" min="0"></div><div class="field"><label>ترتیب نمایش</label><input id="sort" type="number" value="0"></div></div><div class="field"><label>تصاویر کالا (حداکثر ۵ تصویر، هرکدام ۵ مگابایت)</label><input id="images" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple><div id="imagePreview" class="specs"></div></div><section class="config-editor product-config-manager">
+<section id="tab-products"><details id="productEditorDetails" class="admin-editor-details"><summary><span>فرم ثبت و ویرایش محصول</span><small>برای باز کردن فرم، این قسمت را انتخاب کنید.</small></summary><div class="panel"><h2 id="productFormTitle">ثبت کالای جدید</h2><form id="productForm"><input type="hidden" id="productId"><div class="grid-2"><div class="field"><label>نام کالا</label><input id="title" required maxlength="120"></div><div class="field"><label>شناسه URL (Slug)</label><input id="slug" required maxlength="120"></div></div><div class="field"><label>توضیح کوتاه</label><input id="shortDesc" maxlength="250"></div><div class="field"><label>توضیحات کامل</label><textarea id="description"></textarea></div><div class="grid-2"><div class="field"><label>پروتکل</label><select id="protocol"><option>VLESS</option><option>VMess</option><option>Trojan</option><option>Other</option></select></div><div class="field"><label>نوع دسته‌بندی</label><input id="categoryType" value="standard"></div><div class="field"><label>دسته‌بندی فروشگاه</label><select id="categoryId"><option value="">بدون دسته‌بندی</option></select></div><div class="field"><label>نوع اشتراک</label><select id="subscription"><option value="daily">روزانه</option><option value="weekly">هفتگی</option><option value="monthly" selected>ماهانه</option><option value="quarterly">سه‌ماهه</option><option value="yearly">سالانه</option></select></div><div class="field"><label>سرعت</label><select id="speed"><option value="basic">پایه</option><option value="standard" selected>استاندارد</option><option value="high">پرسرعت</option><option value="premium">ویژه</option></select></div><div class="field"><label>کاربرد</label><select id="usecase"><option value="general">عمومی</option><option value="gaming">بازی</option><option value="streaming">پخش ویدئو</option><option value="work">کار و آموزش</option></select></div><div class="field"><label>مدت (روز)</label><input id="duration" type="number" min="1" inputmode="numeric"></div><div class="field"><label>حجم (GB)</label><input id="traffic" type="number" min="0.1" step="0.1" inputmode="decimal"></div><div class="field"><label>قیمت به واحد کوچک پول (مثلاً سنت)</label><input id="price" type="number" min="0" required inputmode="numeric"></div><div class="field"><label>ارز</label><select id="currency"><option>USD</option><option>EUR</option><option>IRR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>موجودی (خالی = نامحدود)</label><input id="stock" type="number" min="0" inputmode="numeric"></div><div class="field"><label>ترتیب نمایش</label><input id="sort" type="number" value="0" inputmode="numeric"></div></div><div class="field"><label>تصاویر کالا (حداکثر ۵ تصویر، هرکدام ۵ مگابایت)</label><input id="images" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple><div id="imagePreview" class="image-preview-grid"></div></div><section class="config-editor product-config-manager">
 <div class="config-manager-head"><div><h3>اشتراک‌ها و محتوای آماده محصول</h3><p>برای هر محصول می‌توان چند مسیر اتصال پشتیبان تعریف کرد. پس از پایان اشتراک فعال، اشتراک بعدی به‌ترتیب فعال می‌شود.</p></div><button type="button" class="btn btn-light btn-sm" id="addProductConfig">＋ افزودن اشتراک</button></div>
 <div id="productConfigList"></div>
 <small class="muted">نوع محتوا: URI، JSON، MTProto، متن، لینک یا سایر. روش ورود هر ردیف فقط متن یا فایل است. حجم و مدت از مشخصات خود محصول خوانده می‌شود.</small>
-</section></section><label style="font-size:11px"><input id="active" type="checkbox" checked> فعال و قابل نمایش در فروشگاه</label>　<label style="font-size:11px"><input id="featured" type="checkbox"> محصول منتخب</label><div class="actions" style="margin-top:14px"><button class="btn btn-red">ذخیره کالا</button><button type="button" class="btn btn-light" id="resetProduct">فرم جدید</button></div><p class="msg" id="productMsg"></p></form></div></details><div class="panel"><div class="product-list-heading"><div><h2>کالاهای ثبت‌شده</h2><p>فهرست محصولات فعال و غیرفعال فروشگاه</p></div><button id="openProductEditor" class="btn btn-red btn-sm" type="button">＋ افزودن کالای جدید</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>تصویر</th><th>نام</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
-<section id="tab-categories"><div class="panel"><h2>ساخت و مدیریت دسته‌بندی</h2><form id="categoryForm"><input type="hidden" id="categoryIdEdit"><div class="grid-2"><div class="field"><label>نام دسته‌بندی</label><input id="categoryName" required maxlength="80"></div><div class="field"><label>شناسه انگلیسی (Slug)</label><input id="categorySlug" required pattern="[a-z0-9-]{2,90}"></div><div class="field"><label>ترتیب نمایش</label><input id="categorySort" type="number" value="0"></div></div><div class="field"><label>توضیحات</label><input id="categoryDescription" maxlength="250"></div><label><input id="categoryActive" type="checkbox" checked> فعال</label><div class="actions"><button class="btn btn-red">ذخیره دسته‌بندی</button><button class="btn btn-light" type="button" id="categoryReset">فرم جدید</button></div><p id="categoryMsg" class="msg"></p></form></div><div class="panel"><h2>دسته‌بندی‌های ثبت‌شده</h2><div id="categoryRows"></div></div></section>
+</section><label style="font-size:11px;display:flex;align-items:center;gap:6px;margin-top:14px"><input id="active" type="checkbox" checked> فعال و قابل نمایش در فروشگاه</label><label style="font-size:11px;display:flex;align-items:center;gap:6px;margin-top:8px"><input id="featured" type="checkbox"> محصول ویژه (نمایش در بخش محصولات منتخب)</label><div class="actions" style="margin-top:14px"><button class="btn btn-red">ذخیره کالا</button><button type="button" class="btn btn-light" id="resetProduct">فرم جدید</button></div><p class="msg" id="productMsg"></p></form></div></details><div class="panel"><div class="product-list-heading"><div><h2>کالاهای ثبت‌شده</h2><p>فهرست محصولات فعال و غیرفعال فروشگاه</p></div><button id="openProductEditor" class="btn btn-red btn-sm" type="button">＋ افزودن کالای جدید</button></div><div class="list-toolbar"><label><input id="onlyFeatured" type="checkbox"> فقط محصولات ویژه</label></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>تصویر</th><th>نام</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
+<section id="tab-categories"><div class="panel"><h2>ساخت و مدیریت دسته‌بندی</h2><form id="categoryForm"><input type="hidden" id="categoryIdEdit"><div class="grid-2"><div class="field"><label>نام دسته‌بندی</label><input id="categoryName" required maxlength="80"></div><div class="field"><label>شناسه انگلیسی (Slug)</label><input id="categorySlug" required pattern="[a-z0-9-]{2,90}"></div><div class="field"><label>ترتیب نمایش</label><input id="categorySort" type="number" value="0" inputmode="numeric"></div></div><div class="field"><label>توضیحات</label><input id="categoryDescription" maxlength="250"></div><label style="display:flex;align-items:center;gap:6px"><input id="categoryActive" type="checkbox" checked> فعال</label><div class="actions"><button class="btn btn-red">ذخیره دسته‌بندی</button><button class="btn btn-light" type="button" id="categoryReset">فرم جدید</button></div><p id="categoryMsg" class="msg"></p></form></div><div class="panel"><h2>دسته‌بندی‌های ثبت‌شده</h2><div id="categoryRows"></div></div></section>
 <section id="tab-reviews"><div class="panel"><h2>مدیریت نظرات و امتیازها</h2><p class="overview-hint">نظرات تا زمان تأیید مدیر در فروشگاه عمومی نمایش داده نمی‌شوند.</p><div id="reviewRows"></div></div></section>
-<section id="tab-orders"><div class="panel"><h2>سفارش‌های مشتریان</h2><p class="product-desc">هر سفارش کد رهگیری مستقل دارد. برای تأیید، وضعیت و لینک پرداخت را ثبت کن.</p><div class="admin-table-wrap order-table-wrap"><table class="admin-table"><thead><tr><th>رهگیری</th><th>مشتری</th><th>مبلغ</th><th>اقلام</th><th>وضعیت</th><th>پرداخت و تصمیم</th></tr></thead><tbody id="orderRows"></tbody></table></div></div></section>
-<section id="tab-pricing"><div class="panel"><div class="builder-admin-heading"><h2>تعرفه کانفیگ سفارشی</h2><p>مشتری فقط حجم و مدت را انتخاب می‌کند. قیمت نهایی با همین فرمول و در سرور محاسبه می‌شود.</p></div><form id="builderSettingsForm"><div class="grid-2"><div class="field"><label>قیمت پایه</label><input id="builderBase" type="number" min="0" required value="0"></div><div class="field"><label>هزینه هر گیگابایت</label><input id="builderPerGb" type="number" min="0" required value="0"></div><div class="field"><label>هزینه هر روز</label><input id="builderPerDay" type="number" min="0" required value="0"></div><div class="field"><label>واحد پول</label><select id="builderCurrency"><option>IRR</option><option>USD</option><option>EUR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>حداقل حجم (GB)</label><input id="builderMinGb" type="number" min="0.1" step="0.1" value="1" required></div><div class="field"><label>حداکثر حجم (GB)</label><input id="builderMaxGb" type="number" min="0.1" step="0.1" value="200" required></div><div class="field"><label>حداقل مدت (روز)</label><input id="builderMinDays" type="number" min="1" value="1" required></div><div class="field"><label>حداکثر مدت (روز)</label><input id="builderMaxDays" type="number" min="1" value="365" required></div></div><label class="builder-active"><input id="builderActive" type="checkbox"> فعال‌سازی فروش کانفیگ سفارشی</label><div class="actions"><button class="btn btn-red">ذخیره تعرفه</button></div><p id="builderSettingsMsg" class="msg"></p></form><div class="notice">فرمول قیمت: قیمت پایه + (حجم × هزینه هر گیگابایت) + (روز × هزینه هر روز). اعداد ارزهای غیر IRR برحسب واحد کوچک پول، مانند سنت، وارد می‌شوند.</div><div class="panel bulk-price-panel"><h2>تغییر گروهی قیمت محصولات</h2><p class="overview-hint">افزایش یا کاهش همهٔ محصولات با ارز انتخاب‌شده؛ برای کاهش قیمت مقدار منفی وارد کن.</p><form id="bulkPriceForm"><div class="grid-2"><div class="field"><label>ارز محصولات</label><select id="bulkCurrency"><option>IRR</option><option>USD</option><option>EUR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>نوع تغییر</label><select id="bulkMode"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت</option></select></div><div class="field"><label>مقدار</label><input id="bulkValue" type="number" step="0.01" required></div></div><button class="btn btn-dark">اعمال تغییر گروهی</button><p class="msg" id="bulkPriceMsg"></p></form></div></div></section>
-<section id="tab-users"><div class="panel"><div class="section-title"><div><h2>مدیریت حساب‌های مشتریان</h2><p class="overview-hint">اطلاعات از Supabase Auth خوانده می‌شود؛ حساب‌های مدیر در این صفحه قابل تعلیق نیستند.</p></div><button id="refreshUsers" class="btn btn-light btn-sm" type="button">به‌روزرسانی</button></div><div class="grid-2"><div class="field"><label for="userSearch">جست‌وجو با ایمیل یا نام نمایشی</label><input id="userSearch" type="search" maxlength="100" placeholder="ایمیل یا نام مشتری"></div><div class="field" style="align-self:end"><button id="searchUsers" class="btn btn-dark" type="button">جست‌وجو</button></div></div><p id="usersMsg" class="msg" role="status" aria-live="polite"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>حساب</th><th>تاریخ عضویت</th><th>آخرین ورود</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="userRows"><tr><td colspan="5">برای دریافت فهرست، جست‌وجو را اجرا کنید.</td></tr></tbody></table></div></div></section><section id="tab-security"><div class="panel"><h2>امنیت حساب مدیریت</h2><p class="product-desc">ورود با رمز عبور Supabase Auth انجام می‌شود و دسترسی مدیر در هر نشست با تابع امن پایگاه داده بررسی می‌شود.</p><p><strong>ایمیل مجاز این پنل:</strong> <code>xdeveloper.com@gmail.com</code></p><p class="product-desc">برای پایان دادن به نشست مدیریت از دکمه «خروج» استفاده کنید. عملیات مدیریتی مهم در گزارش فعالیت ثبت می‌شوند.</p></div><div class="panel"><div class="section-title"><div><h2>گزارش فعالیت مدیران</h2><p class="overview-hint">آخرین عملیات ثبت‌شده در پایگاه داده</p></div><button id="refreshAudit" class="btn btn-light btn-sm" type="button">به‌روزرسانی</button></div><p id="auditMsg" class="msg" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>زمان</th><th>عملیات</th><th>بخش</th><th>شناسه</th><th>جزئیات</th></tr></thead><tbody id="auditRows"></tbody></table></div></div></section>
-</div></div></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script><script type="module">async function getSupabase(){
+<section id="tab-orders"><div class="panel"><h2>سفارش‌های مشتریان</h2><p class="muted">هر سفارش کد رهگیری مستقل دارد. برای تأیید، وضعیت و لینک پرداخت را ثبت کن.</p><div class="admin-table-wrap order-table-wrap"><table class="admin-table"><thead><tr><th>رهگیری</th><th>مشتری</th><th>مبلغ</th><th>اقلام</th><th>وضعیت</th><th>پرداخت و تصمیم</th></tr></thead><tbody id="orderRows"></tbody></table></div></div></section>
+<section id="tab-pricing"><div class="panel"><div class="builder-admin-heading"><h2>تعرفه کانفیگ سفارشی</h2><p>مشتری فقط حجم و مدت را انتخاب می‌کند. قیمت نهایی با همین فرمول و در سرور محاسبه می‌شود.</p></div><form id="builderSettingsForm"><div class="grid-2"><div class="field"><label>قیمت پایه</label><input id="builderBase" type="number" min="0" required value="0" inputmode="numeric"></div><div class="field"><label>هزینه هر گیگابایت</label><input id="builderPerGb" type="number" min="0" required value="0" inputmode="numeric"></div><div class="field"><label>هزینه هر روز</label><input id="builderPerDay" type="number" min="0" required value="0" inputmode="numeric"></div><div class="field"><label>واحد پول</label><select id="builderCurrency"><option>IRR</option><option>USD</option><option>EUR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>حداقل حجم (GB)</label><input id="builderMinGb" type="number" min="0.1" step="0.1" value="1" required inputmode="decimal"></div><div class="field"><label>حداکثر حجم (GB)</label><input id="builderMaxGb" type="number" min="0.1" step="0.1" value="200" required inputmode="decimal"></div><div class="field"><label>حداقل مدت (روز)</label><input id="builderMinDays" type="number" min="1" value="1" required inputmode="numeric"></div><div class="field"><label>حداکثر مدت (روز)</label><input id="builderMaxDays" type="number" min="1" value="365" required inputmode="numeric"></div></div><label style="display:flex;align-items:center;gap:6px;margin:14px 0"><input id="builderActive" type="checkbox"> فعال‌سازی فروش کانفیگ سفارشی</label><div class="actions"><button class="btn btn-red">ذخیره تعرفه</button></div><p id="builderSettingsMsg" class="msg"></p></form><div class="notice">فرمول قیمت: قیمت پایه + (حجم × هزینه هر گیگابایت) + (روز × هزینه هر روز). اعداد ارزهای غیر IRR برحسب واحد کوچک پول، مانند سنت، وارد می‌شوند.</div></div><div class="panel"><h2>تغییر گروهی قیمت محصولات</h2><p class="overview-hint">افزایش یا کاهش همهٔ محصولات با ارز انتخاب‌شده؛ برای کاهش قیمت مقدار منفی وارد کن.</p><form id="bulkPriceForm"><div class="grid-2"><div class="field"><label>ارز محصولات</label><select id="bulkCurrency"><option>IRR</option><option>USD</option><option>EUR</option><option>TRY</option><option>AED</option></select></div><div class="field"><label>نوع تغییر</label><select id="bulkMode"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت</option></select></div><div class="field"><label>مقدار</label><input id="bulkValue" type="number" step="0.01" required inputmode="decimal"></div></div><button class="btn btn-dark">اعمال تغییر گروهی</button><p class="msg" id="bulkPriceMsg"></p></form></div></section>
+<section id="tab-users"><div class="panel"><div class="section-title"><div><h2>مدیریت حساب‌های مشتریان</h2><p class="overview-hint">اطلاعات از Supabase Auth خوانده می‌شود؛ حساب‌های مدیر در این صفحه قابل تعلیق نیستند.</p></div><button id="refreshUsers" class="btn btn-light btn-sm" type="button">به‌روزرسانی</button></div><div class="grid-2"><div class="field"><label for="userSearch">جست‌وجو با ایمیل یا نام نمایشی</label><input id="userSearch" type="search" maxlength="100" placeholder="ایمیل یا نام مشتری"></div><div class="field" style="align-self:end"><button id="searchUsers" class="btn btn-dark" type="button">جست‌وجو</button></div></div><p id="usersMsg" class="msg" role="status" aria-live="polite"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>حساب</th><th>تاریخ عضویت</th><th>آخرین ورود</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="userRows"><tr><td colspan="5">برای دریافت فهرست، جست‌وجو را اجرا کنید.</td></tr></tbody></table></div></div></section><section id="tab-security"><div class="panel"><h2>امنیت حساب مدیریت</h2><p class="muted">ورود با رمز عبور Supabase Auth انجام می‌شود و دسترسی مدیر در هر نشست با تابع امن پایگاه داده بررسی می‌شود.</p><p><strong>ایمیل مجاز این پنل:</strong> <code>xdeveloper.com@gmail.com</code></p><p class="muted">برای پایان دادن به نشست مدیریت از دکمه «خروج» استفاده کنید. عملیات مدیریتی مهم در گزارش فعالیت ثبت می‌شوند.</p></div><div class="panel"><div class="section-title"><div><h2>گزارش فعالیت مدیران</h2><p class="overview-hint">آخرین عملیات ثبت‌شده در پایگاه داده</p></div><button id="refreshAudit" class="btn btn-light btn-sm" type="button">به‌روزرسانی</button></div><p id="auditMsg" class="msg" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>زمان</th><th>عملیات</th><th>بخش</th><th>شناسه</th><th>جزئیات</th></tr></thead><tbody id="auditRows"></tbody></table></div></div></section>
+</div></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script><script type="module">async function getSupabase(){
  if(window.__zcSupabase)return window.__zcSupabase;
  const createClient=window.supabase?.createClient;
  if(typeof createClient!=='function')throw new Error('Supabase SDK از CDN بارگذاری نشد؛ اتصال اینترنت یا مسدودکننده اسکریپت را بررسی کنید.');
@@ -375,6 +284,7 @@ body[data-admin-page="overview"] .admin-menu{display:block!important}
  return window.__zcSupabase;
 }
 const $=s=>document.querySelector(s);const supabase=await getSupabase();const ADMIN_EMAIL='xdeveloper.com@gmail.com';const fa=n=>Number(n||0).toLocaleString('fa-IR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'),money=(n,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:c==='IRR'?0:2}).format(Number(n||0)/(c==='IRR'?1:100));let user=null,products=[],orders=[],categories=[],reviews=[],productConfigs=[],builderSettings=null,analytics=null,orderChannel=null,analyticsRefreshTimer=null,adminUsers=[];
+let currentImageUrls=[],onlyFeatured=false;
 
 /* Inline SVG controls: icon-only decoration, never inject user-provided markup. */
 const zcAdminIconPaths={
@@ -482,7 +392,7 @@ async function initAdmin(){
   if(error){msg('#loginMsg','تأیید نقش مدیر در پایگاه داده ناموفق بود: '+error.message);return}
   if(data!==true){await supabase.auth.signOut();user=null;msg('#loginMsg','این حساب در فهرست مدیران مجاز نیست.');return}
   $('#loginBox').hidden=true;$('#adminApp').hidden=false;
-  activateAdminTab(currentAdminTab(),{scroll:false});
+  activateAdminTab(currentAdminTab());
   await loadAll();
   if(!orderChannel){
    orderChannel=supabase.channel('zero-config-admin-live')
@@ -523,10 +433,10 @@ function render(){
  $('#pendingCount').textContent=fa(orders.filter(x=>x.status==='pending_review').length);
  $('#priceCount').textContent=fa(builderSettings?.is_active?1:0);
  $('#productRows').innerHTML=products.map(p=>'<tr><td>'+(p.image_urls?.[0]?'<img class="admin-thumb" src="'+esc(p.image_urls[0])+'">':'—')+'</td><td>'+esc(p.title)+'</td><td>'+money(p.price_minor,p.currency)+'</td><td>'+(p.is_active?'فعال':'غیرفعال')+'</td><td><div class="actions"><button class="btn btn-light btn-sm" data-edit="'+p.id+'">ویرایش</button><button class="btn btn-light btn-sm" data-delete="'+p.id+'">غیرفعال‌سازی</button></div></td></tr>').join('');
- $('#orderRows').innerHTML=orders.map(o=>'<tr><td data-label="رهگیری"><b>'+esc(o.tracking_code)+'</b><br><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small></td><td data-label="مشتری">'+esc(o.contact)+'</td><td data-label="مبلغ">'+money(o.total_minor,o.currency)+'</td><td data-label="اقلام"><button class="btn btn-light btn-sm" data-items="'+o.id+'">مشاهده اقلام و سرویس</button></td><td data-label="وضعیت">'+({pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'}[o.status]||esc(o.status))+'</td><td data-label="پرداخت و تصمیم"><div class="field"><input type="url" inputmode="url" id="pay-'+o.id+'" placeholder="https://درگاه-پرداخت" value="'+esc(o.payment_url||'')+'"></div><div class="field"><input id="note-'+o.id+'" placeholder="یادداشت برای مشتری" value="'+esc(o.admin_note||'')+'"></div><div class="actions"><button class="btn btn-red btn-sm" data-accept="'+o.id+'">تأیید و ارسال لینک</button><button class="btn btn-light btn-sm" data-reject="'+o.id+'">رد سفارش</button><button class="btn btn-dark btn-sm" data-paid="'+o.id+'">ثبت پرداخت موفق</button></div></td></tr>').join('');
+ $('#orderRows').innerHTML=orders.map(o=>'<tr><td data-label="رهگیری"><b>'+esc(o.tracking_code)+'</b><br><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small></td><td data-label="مشتری">'+esc(o.contact)+'</td><td data-label="مبلغ">'+money(o.total_minor,o.currency)+'</td><td data-label="اقلام"><button class="btn btn-light btn-sm" data-items="'+o.id+'">مشاهده اقلام و سرویس</button></td><td data-label="وضعیت">'+({pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'}[o.status]||esc(o.status))+'</td><td data-label="پرداخت و تصمیم"><div class="field"><input type="url" inputmode="url" id="pay-'+o.id+'" placeholder="https://درگاه-پرداخت" value="'+esc(o.payment_url||'')+'"></div><div class="field"><input id="note-'+o.id+'" placeholder="یادداشت برای مشتری" value="'+esc(o.admin_note||'')+'"></div><div class="actions"><button class="btn btn-red btn-sm" data-accept="'+o.id+'">تأیید و ارسال لینک</button><button class="btn btn-light btn-sm" data-reject="'+o.id+'">رد سفارش</button><button class="btn btn-dark btn-sm" data-paid="'+o.id+'">ثبت پرداخت موفق</button></div></td></tr>').join('')||'<tr><td colspan="6"><div class="empty">هنوز سفارشی ثبت نشده است.</div></td></tr>';
 
 }
-function renderCategories(){$('#categoryRows').innerHTML='<table class="admin-table"><thead><tr><th>نام</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+categories.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.slug)+'</td><td>'+(c.is_active?'فعال':'خاموش')+'</td><td><button class="btn btn-light btn-sm" data-category-edit="'+c.id+'">ویرایش</button><button class="btn btn-light btn-sm" data-category-delete="'+c.id+'">غیرفعال‌سازی</button></td></tr>').join('')+'</tbody></table>'}
+function renderCategories(){$('#categoryRows').innerHTML=categories.length?'<table class="admin-table"><thead><tr><th>نام</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+categories.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.slug)+'</td><td>'+(c.is_active?'فعال':'خاموش')+'</td><td><button class="btn btn-light btn-sm" data-category-edit="'+c.id+'">ویرایش</button><button class="btn btn-light btn-sm" data-category-delete="'+c.id+'">غیرفعال‌سازی</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">هنوز دسته‌بندی‌ای ثبت نشده است.</div>'}
 function renderBuilderSettings(){const s=builderSettings||{};$('#builderBase').value=s.base_price_minor??0;$('#builderPerGb').value=s.per_gb_minor??0;$('#builderPerDay').value=s.per_day_minor??0;$('#builderCurrency').value=s.currency||'IRR';$('#builderMinGb').value=s.min_traffic_gb??1;$('#builderMaxGb').value=s.max_traffic_gb??200;$('#builderMinDays').value=s.min_duration_days??1;$('#builderMaxDays').value=s.max_duration_days??365;$('#builderActive').checked=!!s.is_active;}
 function renderReviews(){$('#reviewRows').innerHTML=reviews.length?'<table class="admin-table"><thead><tr><th>محصول</th><th>امتیاز</th><th>نظر</th><th>وضعیت</th><th>پاسخ / عملیات</th></tr></thead><tbody>'+reviews.map(r=>'<tr><td>'+esc(r.products?.title||'محصول حذف‌شده')+'</td><td>'+r.rating+'/5</td><td><b>'+esc(r.title||'')+'</b><br>'+esc(r.body)+'</td><td>'+esc(r.status)+'</td><td><input id="reply-'+r.id+'" placeholder="پاسخ مدیر" value="'+esc(r.admin_reply||'')+'"><div class="actions"><button class="btn btn-red btn-sm" data-review-approve="'+r.id+'">تأیید</button><button class="btn btn-light btn-sm" data-review-reject="'+r.id+'">رد</button></div></td></tr>').join('')+'</tbody></table>':'<div class="empty">هنوز نظری ثبت نشده است.</div>'}
 function renderAnalytics(){
@@ -579,7 +489,16 @@ $('#productConfigList')?.addEventListener('change',async e=>{
  if(e.target.matches('[data-config-mode]')){const fileMode=e.target.value==='file';row.querySelector('[data-config-text-wrap]').hidden=fileMode;row.querySelector('[data-config-file-wrap]').hidden=!fileMode;if(fileMode){row.querySelector('[data-config-text]').value='';row.dataset.fileName=''}else{row.querySelector('[data-config-file]').value='';row.dataset.fileName=''}return}
  if(e.target.matches('[data-config-file]')){const file=e.target.files?.[0];if(!file)return;if(file.size>131072){e.target.value='';msg('#productMsg','فایل کانفیگ حداکثر ۱۲۸ کیلوبایت است.');return}try{row.querySelector('[data-config-text]').value=await file.text();row.dataset.fileName=file.name;row.querySelector('[data-config-file-name]').textContent=file.name}catch(err){msg('#productMsg','خواندن فایل ناموفق بود: '+err.message);e.target.value=''}}
 });
-function resetProduct(){$('#productForm').reset();$('#productId').value='';$('#active').checked=true;$('#featured').checked=false;$('#productFormTitle').textContent='ثبت کالای جدید';$('#imagePreview').innerHTML='';renderProductConfigRows([])}
+function renderImagePreview(){
+ const root=$('#imagePreview');if(!root)return;
+ root.innerHTML=currentImageUrls.map((url,i)=>'<div class="image-preview-item"><img src="'+esc(url)+'" alt=""><button type="button" data-remove-image="'+i+'" aria-label="حذف تصویر"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>').join('');
+}
+$('#imagePreview')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-remove-image]');if(!btn)return;
+ currentImageUrls.splice(Number(btn.dataset.removeImage),1);renderImagePreview();
+});
+$('#onlyFeatured')?.addEventListener('change',e=>{onlyFeatured=e.target.checked;render()});
+function resetProduct(){$('#productForm').reset();$('#productId').value='';$('#active').checked=true;$('#featured').checked=false;$('#productFormTitle').textContent='ثبت کالای جدید';currentImageUrls=[];renderImagePreview();renderProductConfigRows([])}
 function resetCategory(){$('#categoryForm').reset();$('#categoryIdEdit').value='';$('#categoryActive').checked=true;$('#categorySort').value='0'}
 $('#categoryReset').onclick=resetCategory;
 $('#categoryForm').onsubmit=async e=>{e.preventDefault();const id=$('#categoryIdEdit').value;const payload={name:$('#categoryName').value.trim(),slug:$('#categorySlug').value.trim(),description:$('#categoryDescription').value.trim(),sort_order:Number($('#categorySort').value)||0,is_active:$('#categoryActive').checked,updated_at:new Date().toISOString()};msg('#categoryMsg','در حال ذخیره دسته‌بندی…');const r=id?await supabase.from('product_categories').update(payload).eq('id',id):await supabase.from('product_categories').insert(payload);if(r.error){msg('#categoryMsg','ذخیره ناموفق: '+r.error.message);return}await writeAudit(id?'category.update':'category.create','product_category',id||payload.slug,{name:payload.name});msg('#categoryMsg','دسته‌بندی ذخیره شد.',true);resetCategory();await loadAll()};
@@ -589,7 +508,7 @@ $('#refreshAll').onclick=()=>loadAll();
 // Legacy single-config controls were replaced by per-subscription rows in the product editor.
 $('#productForm').onsubmit=async e=>{
  e.preventDefault();msg('#productMsg','در حال ذخیره…');
- const oldId=$('#productId').value;let urls=[...(products.find(x=>x.id===oldId)?.image_urls||[])];
+ const oldId=$('#productId').value;let urls=[...currentImageUrls];
  const fs=[...$('#images').files];if(fs.length+urls.length>5){msg('#productMsg','حداکثر ۵ تصویر انتخاب کن.');return}
  for(const f of fs){if(f.size>5242880){msg('#productMsg','حجم هر تصویر باید کمتر از ۵ مگابایت باشد.');return}const path=Date.now()+'-'+crypto.randomUUID()+'.'+(f.name.split('.').pop()||'jpg');const up=await supabase.storage.from('product-images').upload(path,f,{upsert:false,contentType:f.type});if(up.error){msg('#productMsg','آپلود تصویر ناموفق: '+up.error.message);return}urls.push(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl)}
  const payload={title:$('#title').value.trim(),slug:$('#slug').value.trim(),short_description:$('#shortDesc').value.trim(),description:$('#description').value.trim(),image_urls:urls,protocol:$('#protocol').value,category_type:$('#categoryType').value.trim(),category_id:$('#categoryId').value||null,subscription_type:$('#subscription').value,speed_tier:$('#speed').value,use_case:$('#usecase').value,duration_days:$('#duration').value?+$('#duration').value:null,traffic_gb:$('#traffic').value?+$('#traffic').value:null,price_minor:+$('#price').value,currency:$('#currency').value,is_active:$('#active').checked,featured:$('#featured').checked,stock:$('#stock').value===''?null:+$('#stock').value,sort_order:+$('#sort').value||0};
@@ -616,7 +535,7 @@ $('#productForm').onsubmit=async e=>{
  await writeAudit(oldId?'product.update':'product.create','product',productId,{title:payload.title,price_minor:payload.price_minor,currency:payload.currency,is_active:payload.is_active,subscription_count:configs.length});
  msg('#productMsg','محصول و '+fa(configs.length)+' اشتراک/کانفیگ ذخیره شد.',true);resetProduct();$('#productEditorDetails').open=false;await loadAll();
 };
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.edit;if(id){const p=products.find(x=>x.id===id);$('#productId').value=p.id;$('#title').value=p.title;$('#slug').value=p.slug;$('#shortDesc').value=p.short_description;$('#description').value=p.description;$('#protocol').value=p.protocol;$('#categoryType').value=p.category_type;$('#categoryId').value=p.category_id||'';$('#subscription').value=p.subscription_type;$('#speed').value=p.speed_tier;$('#usecase').value=p.use_case;$('#duration').value=p.duration_days||'';$('#traffic').value=p.traffic_gb||'';$('#price').value=p.price_minor;$('#currency').value=p.currency;$('#stock').value=p.stock??'';$('#sort').value=p.sort_order;$('#active').checked=p.is_active;$('#featured').checked=p.featured;renderProductConfigRows(productConfigs.filter(x=>x.product_id===p.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)));$('#productFormTitle').textContent='ویرایش کالا';$('#imagePreview').textContent=(p.image_urls||[]).join(' · ');$('#productEditorDetails').open=true;$('#productEditorDetails').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.edit;if(id){const p=products.find(x=>x.id===id);$('#productId').value=p.id;$('#title').value=p.title;$('#slug').value=p.slug;$('#shortDesc').value=p.short_description;$('#description').value=p.description;$('#protocol').value=p.protocol;$('#categoryType').value=p.category_type;$('#categoryId').value=p.category_id||'';$('#subscription').value=p.subscription_type;$('#speed').value=p.speed_tier;$('#usecase').value=p.use_case;$('#duration').value=p.duration_days||'';$('#traffic').value=p.traffic_gb||'';$('#price').value=p.price_minor;$('#currency').value=p.currency;$('#stock').value=p.stock??'';$('#sort').value=p.sort_order;$('#active').checked=p.is_active;$('#featured').checked=p.featured;renderProductConfigRows(productConfigs.filter(x=>x.product_id===p.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)));$('#productFormTitle').textContent='ویرایش کالا';currentImageUrls=[...(p.image_urls||[])];renderImagePreview();$('#productEditorDetails').open=true;$('#productEditorDetails').scrollIntoView({behavior:'smooth',block:'start'})}
 if(b.dataset.categoryEdit){const c=categories.find(x=>x.id===b.dataset.categoryEdit);$('#categoryIdEdit').value=c.id;$('#categoryName').value=c.name;$('#categorySlug').value=c.slug;$('#categoryDescription').value=c.description;$('#categorySort').value=c.sort_order;$('#categoryActive').checked=c.is_active;}
 if(b.dataset.categoryDelete){if(!confirm('این دسته‌بندی غیرفعال شود؟ اطلاعات و ارتباط محصولات حفظ می‌شود.'))return;const r=await supabase.from('product_categories').update({is_active:false,updated_at:new Date().toISOString()}).eq('id',b.dataset.categoryDelete);if(r.error)alert(r.error.message);else await writeAudit('category.deactivate','product_category',b.dataset.categoryDelete,{});await loadAll()}
 if(b.dataset.reviewApprove||b.dataset.reviewReject){const id=b.dataset.reviewApprove||b.dataset.reviewReject;const status=b.dataset.reviewApprove?'approved':'rejected';const r=await supabase.from('product_reviews').update({status,admin_reply:$('#reply-'+id)?.value||'',updated_at:new Date().toISOString()}).eq('id',id);if(r.error)alert(r.error.message);else await writeAudit('review.moderate','product_review',id,{status});await loadAll()}
@@ -678,6 +597,36 @@ $('#bulkPriceForm').onsubmit=async e=>{e.preventDefault();const value=+$('#bulkV
 $('#builderSettingsForm').onsubmit=async e=>{e.preventDefault();const p={id:true,base_price_minor:+$('#builderBase').value,per_gb_minor:+$('#builderPerGb').value,per_day_minor:+$('#builderPerDay').value,currency:$('#builderCurrency').value,min_traffic_gb:+$('#builderMinGb').value,max_traffic_gb:+$('#builderMaxGb').value,min_duration_days:+$('#builderMinDays').value,max_duration_days:+$('#builderMaxDays').value,is_active:$('#builderActive').checked,updated_at:new Date().toISOString()};if(p.max_traffic_gb<p.min_traffic_gb||p.max_duration_days<p.min_duration_days){msg('#builderSettingsMsg','حداکثر باید از حداقل بزرگ‌تر یا مساوی باشد.');return}const r=await supabase.from('custom_builder_settings').upsert(p,{onConflict:'id'});if(r.error){msg('#builderSettingsMsg',r.error.message);return}msg('#builderSettingsMsg','تعرفه ذخیره شد.',true);await writeAudit('builder.settings_update','custom_builder_settings',true,p);await loadAll()};
 $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 zcInstallAdminInteractions();
+function zcCloseDrawer(){
+ $('#adminMenu')?.classList.remove('open');
+ $('#drawerBackdrop')?.classList.remove('open');
+ $('#menuToggle')?.setAttribute('aria-expanded','false');
+}
+function zcOpenDrawer(){
+ $('#adminMenu')?.classList.add('open');
+ $('#drawerBackdrop')?.classList.add('open');
+ $('#menuToggle')?.setAttribute('aria-expanded','true');
+}
+function zcInstallNav(){
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-tab]');
+  if(link){
+   e.preventDefault();
+   const tab=link.dataset.tab;
+   if(location.search!==('?page='+tab)){try{history.pushState({tab},'','admin.html?page='+tab)}catch(err){/* file:// or restricted context: ignore, still switch the view */}}
+   activateAdminTab(tab);
+   zcCloseDrawer();
+   $('.admin-content')?.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+  }
+  if(e.target.closest('#menuToggle,#menuToggleInline')){zcOpenDrawer();return}
+  if(e.target===$('#drawerBackdrop')){zcCloseDrawer();return}
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')zcCloseDrawer()});
+ window.addEventListener('popstate',()=>activateAdminTab(currentAdminTab()));
+}
+zcInstallNav();
+
 try{const {data,error}=await supabase.auth.getSession();if(error)msg('#loginMsg',error.message);else if(data.session){const sessionUser=data.session.user;if(String(sessionUser?.email||'').toLowerCase()===ADMIN_EMAIL){user=sessionUser;await initAdmin()}else{msg('#loginMsg','نشست فعلی متعلق به حساب دیگری است. از حساب مدیر خارج شوید و دوباره وارد شوید.')}}}catch(err){msg('#loginMsg','ارتباط با Supabase برقرار نشد: '+(err?.message||'خطای شبکه'))}
 const authError=new URLSearchParams(location.hash.replace(/^#/,''));
 if(authError.has('error')){history.replaceState(null,'',location.pathname+location.search);msg('#loginMsg','ورود انجام نشد. رمز عبور حساب مدیر را بررسی کنید.')}
