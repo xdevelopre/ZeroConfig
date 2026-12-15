@@ -128,8 +128,9 @@ jobs:
               return route.fulfill({ status: 200, headers, body: '[]' });
             });
             await account.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
-            await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 20000 });
+            await account.locator('#accountProfileForm').waitFor({ state: 'attached', timeout: 20000 });
             await account.locator('[data-panel="accountProfilePanel"]').click();
+            await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 10000 });
             await account.locator('#accountDisplayName').fill('نام جدید آزمایشی');
             await account.locator('#accountEmail').fill('new@example.test');
             await account.locator('#accountPhone').fill('09121112233');
