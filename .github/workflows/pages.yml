@@ -190,6 +190,23 @@ jobs:
             await home.goto(new URL('index.html?page=account', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#activeAccountServices').waitFor({ state: 'attached', timeout: 15000 });
             await home.locator('#orders').waitFor({ state: 'attached', timeout: 10000 });
+            if (await home.locator('.profile-floating-support').count()) failures.push('Profile support floating button must be absent');
+            if (await home.locator('.mobile-nav [data-nav="help"]').count()) failures.push('Support dock icon must be absent');
+            if (await home.locator('.profile-menu-section #activeAccountServices').count() !== 1) failures.push('Active services are not grouped in the profile section');
+            if (await home.locator('.profile-menu-section #orders').count() !== 1) failures.push('Orders are not grouped in the profile section');
+            for (const width of [360, 390, 430, 1365]) {
+              await home.setViewportSize({ width, height: 900 });
+              const metrics = await home.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                page: document.documentElement.scrollWidth,
+                svgCount: document.querySelectorAll('.profile-dk svg').length,
+                filledIcons: [...document.querySelectorAll('.profile-dk svg')].filter(svg => getComputedStyle(svg).fill !== 'none').length
+              }));
+              if (metrics.page > metrics.viewport + 2) failures.push('Profile horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+              if (metrics.filledIcons) failures.push('Profile SVG icons use default fill at ' + width + 'px: ' + JSON.stringify(metrics));
+              if (!metrics.svgCount) failures.push('Profile SVG icons did not render at ' + width + 'px');
+            }
+            reports.push({ profileLayout: 'support controls removed, services and orders grouped, SVG stroke rendering and overflow checked at 360/390/430/1365px' });
 
             await home.goto(new URL('index.html?page=catalog', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#items').waitFor({ state: 'attached', timeout: 30000 });
