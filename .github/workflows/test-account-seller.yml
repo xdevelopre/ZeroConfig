@@ -133,18 +133,18 @@ jobs:
               if(!(await page.locator('#accountNewEmail').isVisible()))failures.push(label+' email editor missing');
               await page.locator('#accountDisplayName').fill('نام آزمایشی جدید');
               await page.locator('#accountNameForm button[type=submit]').click();
-              await page.locator('#accountNameMsg').waitFor({state:'visible'});
+              await page.waitForFunction(()=>document.querySelector('#accountNameMsg')?.textContent.length>0);
               if(!(await page.locator('#accountNameMsg').textContent()).includes('ذخیره شد'))failures.push(label+' profile name update failed');
               await page.locator('#accountNewEmail').fill('new-browser-test@example.com');
               await page.locator('#accountEmailForm button[type=submit]').click();
-              await page.locator('#accountEmailMsg').waitFor({state:'visible'});
+              await page.waitForFunction(()=>document.querySelector('#accountEmailMsg')?.textContent.length>0);
               if(!(await page.locator('#accountEmailMsg').textContent()).includes('درخواست تغییر ایمیل ثبت شد'))failures.push(label+' email update request failed');
               await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
               await page.locator('#sellerApplyForm').waitFor({state:'visible'});
               await page.locator('#sellerStoreName').fill('فروشگاه آزمایشی');
               await page.locator('#sellerStoreDescription').fill('تست مسیر ثبت درخواست فروشندگی');
               await page.locator('#sellerApplySubmit').click();
-              await page.locator('.seller-apply-panel .status').waitFor({state:'visible'});
+              await page.waitForFunction(()=>document.querySelector('.seller-apply-panel .status')?.textContent.includes('در انتظار بررسی'));
               const sellerPanelText=await page.locator('.seller-apply-panel').textContent();
               if(!sellerPanelText.includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing; panel='+sellerPanelText+'; message='+(await page.locator('#sellerApplyMsg').textContent()));
               await page.screenshot({path:'seller-'+label+'.png',fullPage:true});
@@ -155,7 +155,7 @@ jobs:
               await page.locator('#sellerProductSlug').fill('browser-test-product');
               await page.locator('#sellerProductPrice').fill('120000');
               await page.locator('#sellerProductSubmit').click();
-              await page.locator('.seller-products-panel').waitFor({state:'visible'});
+              await page.waitForFunction(()=>document.querySelector('.toast')?.textContent.includes('محصول برای بررسی مدیر ارسال شد.'));
 
               await page.close();
             }
