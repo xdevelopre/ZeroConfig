@@ -38,7 +38,7 @@ jobs:
           for (const file of ['index.html','admin.html']) {
             const html=fs.readFileSync(file,'utf8');
             const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1]);
-            for (const source of scripts) new vm.Script('(async()=>{\\n'+source+'\\n})()',{filename:file});
+            for (const source of scripts) new vm.Script('(async()=>{\n'+source+'\n})()',{filename:file});
             console.log(file+': inline scripts parse successfully');
           }
           NODE
@@ -72,20 +72,21 @@ jobs:
           const user={id:userId,aud:'authenticated',role:'authenticated',email,email_confirmed_at:new Date().toISOString(),app_metadata:{provider:'email',providers:['email']},user_metadata:{display_name:'آزمایش مرورگر',phone:'+989120000000'},identities:[],created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
           const now=Math.floor(Date.now()/1000);
           const session={access_token:'browser-test-access-token',refresh_token:'browser-test-refresh-token',token_type:'bearer',expires_in:3600,expires_at:now+3600,user};
-          const testView=async(viewport,label,accountUser=user)=>{\n            const pageSession={...session,user:accountUser};
+          const testView=async(viewport,label,accountUser=user)=>{
+            const pageSession={...session,user:accountUser};
             const page=await browser.newPage({viewport,deviceScaleFactor:1,isMobile:viewport.width<600,hasTouch:viewport.width<600});
             page.on('pageerror',e=>failures.push(label+' pageerror: '+e.message));
             page.on('console',m=>{if(m.type()==='error')failures.push(label+' console: '+m.text())});
             await page.addInitScript(({session})=>{
               localStorage.setItem('zc_welcome_accepted_v1','yes');
-              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(session));
-            },{session});
+              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(pageSession));
+            },{session:pageSession});
             await page.route('https://dutxglpthjdpyurycbuj.supabase.co/**',async route=>{
               const req=route.request(),url=new URL(req.url()),method=req.method();
               const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'},body:JSON.stringify(body)});
               if(method==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'}});
-              if(url.pathname==='/auth/v1/user')return json(user);
-              if(url.pathname==='/auth/v1/user'&&method==='PUT')return json(user);
+              if(url.pathname==='/auth/v1/user'&&method==='PUT')return json(accountUser);
+              if(url.pathname==='/auth/v1/user')return json(accountUser);
               if(url.pathname==='/rest/v1/store_orders')return json([]);
               if(url.pathname==='/rest/v1/store_order_items')return json([]);
               if(url.pathname==='/rest/v1/order_item_subscriptions')return json([]);
@@ -95,7 +96,10 @@ jobs:
               if(url.pathname==='/rest/v1/product_categories')return json([]);
               if(url.pathname==='/rest/v1/products')return json([]);
               if(url.pathname==='/rest/v1/profiles')return json([{id:userId,display_name:'آزمایش مرورگر'}]);
-              if(url.pathname==='/rest/v1/rpc/sync_my_order_item_subscriptions')return json(0);\n              if(url.pathname==='/rest/v1/rpc/is_zero_config_admin')return json(accountUser.email==='xdeveloper.com@gmail.com');\n              if(url.pathname==='/rest/v1/rpc/admin_list_users')return json([{user_id:userId,email:'browser-test@example.com'}]);\n              if(url.pathname==='/rest/v1/rpc/admin_review_seller_upgrade'||url.pathname==='/rest/v1/rpc/admin_review_seller_product')return json({});
+              if(url.pathname==='/rest/v1/rpc/sync_my_order_item_subscriptions')return json(0);
+              if(url.pathname==='/rest/v1/rpc/is_zero_config_admin')return json(accountUser.email==='xdeveloper.com@gmail.com');
+              if(url.pathname==='/rest/v1/rpc/admin_list_users')return json([{user_id:userId,email:'browser-test@example.com'}]);
+              if(url.pathname==='/rest/v1/rpc/admin_review_seller_upgrade'||url.pathname==='/rest/v1/rpc/admin_review_seller_product')return json({});
               if(url.pathname==='/rest/v1/rpc/seller_request_upgrade'&&method==='POST'){
                 sellerRequest={id:'00000000-0000-4000-8000-000000000321',user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'pending',created_at:new Date().toISOString()};
                 return json(sellerRequest.id);
