@@ -485,10 +485,9 @@ async function init_index(){
    const external=/^https:\/\//i.test(target);
    bannerNode.classList.add('home-banner-ad');
    bannerNode.innerHTML='<a class="home-ad-link" href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ads.data.alt_text||ads.data.title)+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ads.data.title)+'</b><i>مشاهده ←</i></span></a>';
-  }else if(banner&&bannerNode){
-   bannerNode.querySelector('.home-banner-copy h1').textContent=banner.title;
-   bannerNode.querySelector('.home-banner-copy p').textContent=banner.short_description||'مشخصات سرویس، حجم و مدت اشتراک را بررسی کن.';
-   bannerNode.querySelector('.home-banner-copy .btn').href='index.html?page=product&slug='+encodeURIComponent(banner.slug);
+  }else if(bannerNode){
+   bannerNode.classList.add('home-banner-ad','home-banner-ad-empty');
+   bannerNode.innerHTML='<div class="home-ad-placeholder"><img src="./zero-config-logo.webp" alt="" loading="lazy"><div><small>جایگاه تبلیغاتی</small><h2>تبلیغ منتخب در این بخش نمایش داده می‌شود</h2><p>پس از فعال‌سازی تبلیغ توسط مدیریت، تصویر و پیوند آن اینجا نمایش داده خواهد شد.</p></div></div>';
   }
   const quick=[
    {label:'پروکسی',sub:'اتصال سریع',icon:'network',href:categoryBySlug['proxy']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['proxy'].id):'index.html?page=categories'},
