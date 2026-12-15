@@ -1186,6 +1186,14 @@ const zcTextTranslations=[
 ,['پیوند مقصد','Destination link']
 ,['متن جایگزین تصویر','Image alternative text']
 ,['در انتظار تأیید','Pending approval']
+
+,['در حال بارگذاری دسته‌ها…','Loading categories…']
+,['/ ساخت کانفیگ','/ Configuration builder']
+,['اشتراک‌ها','Subscriptions']
+,['نکته:','Tip:']
+,['وارد «ساخت کانفیگ» شو.','Open the configuration builder.']
+,['توجه:','Note:']
+,['مشاهده سفارش و پرداخت','View order and payment']
 ].sort((a,b)=>b[0].length-a[0].length);
 const zcOriginalText=new WeakMap(),zcOriginalAttrs=new WeakMap(),zcTranslatedNodes=new WeakSet();
 function zcTranslateText(value){let result=String(value??'');for(const [fa,en] of zcTextTranslations)result=result.split(fa).join(en);return result;}
