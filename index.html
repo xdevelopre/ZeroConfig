@@ -671,8 +671,7 @@ function subscriptionOrderMarkup(item,d,o){
  return '<article class="order-product-card"><div class="order-product-head"><img class="order-product-icon" src="./zero-config-logo.webp" alt="ZERO Config"><div><b>'+escapeHtml(item.title_snapshot)+'</b><small>اشتراک '+fa(d.sequence_no||1)+'</small></div><span class="status '+(active?'green':d.status==='queued'?'':'red')+'">'+stateText+'</span></div><div class="service-metrics"><div><small>حجم باقی‌مانده</small><b>'+(remaining===null?'ثبت نشده':fa(remaining)+' GB')+'</b>'+(total!==null?'<div class="metric-track"><i style="width:'+percent+'%"></i></div><small>از '+fa(total)+' GB</small>':'')+'</div><div><small>روز باقی‌مانده</small><b>'+(days===null?'ثبت نشده':fa(days)+' روز')+'</b></div><div><small>پینگ مرجع</small><b>'+(d.ping_ms?fa(d.ping_ms)+' ms':'ثبت نشده')+'</b></div></div>'+view+'<p class="order-muted">'+(active?'اتصال فعلی':'این اشتراک پس از پایان اشتراک قبلی فعال خواهد شد.')+'</p></article>';
 }
 async function init_account(){
- const supabase=await getSupabase(),$=s=>document.querySelector(s),s=await session();
- const statusLabel={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
+ const $=s=>document.querySelector(s);
  document.addEventListener('click',e=>{
   const toggle=e.target.closest('[data-panel]');
   if(!toggle)return;
@@ -685,6 +684,8 @@ async function init_account(){
   });
   if(panel&&!open){panel.hidden=false;toggle.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
  });
+ const supabase=await getSupabase(),s=await session();
+ const statusLabel={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
 
  if(!s){
   $('#account').innerHTML='<div class="profile-avatar">◯</div><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
