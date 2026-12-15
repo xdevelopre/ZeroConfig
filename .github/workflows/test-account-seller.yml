@@ -79,7 +79,7 @@ jobs:
             page.on('console',m=>{if(m.type()==='error')failures.push(label+' console: '+m.text())});
             await page.addInitScript(({session})=>{
               localStorage.setItem('zc_welcome_accepted_v1','yes');
-              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(pageSession));
+              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(session));
             },{session:pageSession});
             await page.route('https://dutxglpthjdpyurycbuj.supabase.co/**',async route=>{
               const req=route.request(),url=new URL(req.url()),method=req.method();
@@ -113,6 +113,7 @@ jobs:
           };
           try{
             for(const viewport of [{width:390,height:844},{width:1365,height:900}]){
+              sellerRequest=null;sellerApproved=false;
               const label=viewport.width<600?'android-390':'desktop-1365';
               const page=await testView(viewport,label);
               await page.goto('http://127.0.0.1:4173/index.html?page=account',{waitUntil:'networkidle',timeout:60000});
