@@ -166,7 +166,7 @@ jobs:
               if(path==='/rest/v1/seller_upgrade_requests')return json(route,state.sellerRequest?[state.sellerRequest]:[]);
               if(path==='/rest/v1/product_categories')return json(route,[]);
               if(path==='/rest/v1/products'){
-                if(method==='GET')return json(route,[]);
+                if(method==='GET')return json(route,state.sellerProducts.map(x=>({id:x.product_id,seller_id:userId,title:x.title,slug:'browser-test-product',price_minor:x.price_minor,currency:'IRR',seller_review_note:'',seller_review_status:x.review_status||'pending',is_active:x.review_status==='approved',created_at:new Date().toISOString()})));
                 return json(route,[]);
               }
               if(path==='/rest/v1/product_reviews')return json(route,[]);
@@ -240,7 +240,7 @@ jobs:
                 state.sellerApproved=body.p_decision==='approved';
                 return json(route,{});
               }
-              if(path==='/rest/v1/rpc/admin_review_seller_product')return json(route,{});
+              if(path==='/rest/v1/rpc/admin_review_seller_product'){const body=parseBody(req);state.sellerProducts=state.sellerProducts.map(x=>({...x,review_status:body.p_decision,is_active:body.p_decision==='approved'}));return json(route,{});}
               if(path==='/rest/v1/rpc/admin_list_users')return json(route,[{user_id:userId,email:'browser-test@example.com'}]);
               if(path==='/rest/v1/rpc/is_zero_config_admin')return json(route,accountUser.email==='xdeveloper.com@gmail.com');
               if(path==='/rest/v1/rpc/get_store_analytics_summary')return json(route,{});
@@ -333,12 +333,40 @@ jobs:
             await admin.waitForFunction(()=>document.querySelector('#paymentSettingsMsg')?.textContent.includes('با موفقیت ذخیره'));
             if(!state.settingsSaved||state.paymentSettings.card_holder_name!=='مدیر آزمایش')failures.push('admin card settings save failed');
             await admin.locator('[data-payment-confirm]').waitFor({state:'visible'});
+            const paymentReviewResponse=admin.waitForResponse(response=>response.url().includes('/rpc/admin_review_customer_payment')&&response.ok(),{timeout:30000});
             await admin.locator('[data-payment-confirm]').click();
-            await admin.waitForFunction(()=>statePaymentConfirmed(),null,{timeout:30000}).catch(()=>{});
+            await paymentReviewResponse;
+            await admin.waitForFunction(()=>document.querySelector('#paymentReportsMsg')?.textContent.includes('تصمیم پرداخت ثبت شد'),null,{timeout:30000});
             if(state.order.status!=='paid'||state.paymentReports[0]?.status!=='confirmed')failures.push('admin approval did not mark payment confirmed');
             if(!(await admin.locator('#paidOrderRows').textContent()).includes('BANK-TRACE-987654'))failures.push('confirmed bank reference code not shown in paid orders');
             await admin.screenshot({path:'admin-payment.png',fullPage:true});
+            await admin.goto('http://127.0.0.1:4173/admin.html?page=sellers',{waitUntil:'networkidle',timeout:60000});
+            await admin.locator('[data-seller-request-approve]').waitFor({state:'visible',timeout:30000});
+            const sellerReviewResponse=admin.waitForResponse(response=>response.url().includes('/rpc/admin_review_seller_upgrade')&&response.ok(),{timeout:30000});
+            await admin.locator('[data-seller-request-approve]').click();
+            await sellerReviewResponse;
+            if(!state.sellerApproved)failures.push('admin did not activate seller account');
             await admin.close();
+
+            const sellerPage=await newPage({width:390,height:844},'seller-product-submit',baseUser);
+            await sellerPage.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
+            await sellerPage.locator('#sellerProductForm').waitFor({state:'visible'});
+            await sellerPage.locator('#sellerProductTitle').fill('محصول آزمایشی');
+            await sellerPage.locator('#sellerProductSlug').fill('browser-test-product');
+            await sellerPage.locator('#sellerProductPrice').fill('120000');
+            await sellerPage.locator('#sellerProductSubmit').click();
+            await sellerPage.waitForFunction(()=>document.querySelector('.toast')?.textContent.includes('محصول برای بررسی مدیر ارسال شد.'),null,{timeout:30000});
+            if(!state.calls.some(x=>x.name==='seller_submit_product'))failures.push('seller product submission RPC was not called');
+            await sellerPage.close();
+
+            const sellerProductAdmin=await newPage({width:1365,height:900},'seller-product-admin-review',adminUser,'dark');
+            await sellerProductAdmin.goto('http://127.0.0.1:4173/admin.html?page=sellers',{waitUntil:'networkidle',timeout:60000});
+            await sellerProductAdmin.locator('[data-seller-product-approve]').waitFor({state:'visible',timeout:30000});
+            const productReviewResponse=sellerProductAdmin.waitForResponse(response=>response.url().includes('/rpc/admin_review_seller_product')&&response.ok(),{timeout:30000});
+            await sellerProductAdmin.locator('[data-seller-product-approve]').click();
+            await productReviewResponse;
+            if(state.sellerProducts[0]?.review_status!=='approved')failures.push('admin did not approve seller product');
+            await sellerProductAdmin.close();
 
             // Advertisement upload and publishing are admin-only.
             const adAdmin=await newPage({width:1365,height:900},'admin-ads',adminUser,'dark');
@@ -356,9 +384,7 @@ jobs:
             if(failures.length){console.error(failures.join('\n'));process.exitCode=1}
             else console.log(JSON.stringify({result:'passed',reports},null,2));
           }finally{await browser.close();server.close()}
-
-          function statePaymentConfirmed(){return state.paymentReports[0]?.status==='confirmed'}
-          NODE
+\n          NODE
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
