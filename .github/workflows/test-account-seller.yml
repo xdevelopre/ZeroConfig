@@ -356,7 +356,7 @@ jobs:
             const paymentReviewResponse=admin.waitForResponse(response=>response.url().includes('/rpc/admin_review_customer_payment')&&response.ok(),{timeout:30000});
             await admin.locator('[data-payment-confirm]').click();
             await paymentReviewResponse;
-            await admin.locator('#paidOrderRows').getByText('BANK-TRACE-987654').waitFor({state:'visible',timeout:30000});
+            await admin.locator('#paidOrderRows .paid-order-reference').filter({hasText:'BANK-TRACE-987654'}).waitFor({state:'visible',timeout:30000});
             if(state.order.status!=='paid'||state.paymentReports[0]?.status!=='confirmed')failures.push('admin approval did not mark payment confirmed');
             if(!(await admin.locator('#paidOrderRows').textContent()).includes('BANK-TRACE-987654'))failures.push('confirmed bank reference code not shown in paid orders');
             await admin.screenshot({path:'admin-payment.png',fullPage:true});
