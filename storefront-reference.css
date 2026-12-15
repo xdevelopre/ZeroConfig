@@ -1205,3 +1205,23 @@ html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions 
 @media(prefers-reduced-motion:reduce){
  .mobile-nav a{transition:none}
 }
+
+/* Higher-specificity override: the legacy profile dock rules must not offset or hide the new four-item dock. */
+@media(max-width:720px){
+ body:has(.profile-dk) .mobile-nav{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:calc(100vw - 22px)!important;max-width:560px;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  height:auto!important;min-height:66px;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(226,228,234,.9)!important;border-radius:21px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 12px 38px rgba(24,30,45,.16),0 2px 8px rgba(24,30,45,.06)!important;
+  backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+ }
+ body:has(.profile-dk) .mobile-nav a{height:auto!important;min-height:51px!important;padding:0!important;gap:3px!important;border-radius:14px!important}
+ body:has(.profile-dk) .mobile-nav a small{display:block!important;font-size:9px!important}
+ body:has(.profile-dk) .mobile-nav a .nav-icon{width:34px!important;height:27px!important;border-radius:12px!important}
+ body:has(.profile-dk) .mobile-nav a.active{background:#fff0f2!important;color:#ef4056!important}
+ body:has(.profile-dk) .mobile-nav a.active .nav-icon{background:#ffe0e5!important;color:#e7354e!important}
+}
