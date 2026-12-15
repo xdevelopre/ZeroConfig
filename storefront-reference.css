@@ -1322,3 +1322,20 @@ body:has(.mobile-nav) .page{padding-bottom:104px}
 
 /* Keep destination labels visible on every page and every viewport. */
 .mobile-nav a small{display:block!important;visibility:visible!important;opacity:1!important}
+
+.home-seller-card{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ margin:14px 0 18px;padding:18px 20px;border:1px solid #e8ebef;
+ border-radius:18px;background:linear-gradient(115deg,#fff 0%,#f7f9f2 100%);
+ box-shadow:0 5px 18px rgba(28,38,25,.045);
+}
+.home-seller-card-copy{min-width:0}
+.home-seller-card-copy>span{font-size:9px;font-weight:900;letter-spacing:1px;color:#8aa34c}
+.home-seller-card h2{margin:5px 0 4px;font-size:15px;color:#252a32}
+.home-seller-card p{margin:0;color:#7a818c;font-size:11px;line-height:1.8}
+.home-seller-card>a{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:11px 14px;border-radius:12px;background:#252a32;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.home-seller-card>a b{font-size:15px}
+@media(max-width:520px){
+ .home-seller-card{align-items:flex-start;flex-direction:column;gap:12px;margin:12px 0;padding:15px;border-radius:15px}
+ .home-seller-card>a{width:100%;min-height:42px}
+}
