@@ -1182,3 +1182,160 @@ body:has(.mobile-nav) .page{padding-bottom:104px}
  .profile-dk .profile-menu-section{border:1px solid #ececf0!important;border-radius:12px!important;overflow:hidden}
  .profile-dk .profile-menu-section .profile-menu a{padding:9px 11px}
 }
+/* Account workspace and consistent four-item floating dock */
+.mobile-nav{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ position:fixed;
+ z-index:80;
+ left:50%;
+ bottom:calc(12px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);
+ width:min(560px,calc(100vw - 32px));
+ min-height:68px;
+ padding:7px 9px calc(7px + env(safe-area-inset-bottom));
+ gap:5px;
+ border:1px solid rgba(226,228,234,.9);
+ border-radius:23px;
+ background:rgba(255,255,255,.94);
+ box-shadow:0 12px 38px rgba(24,30,45,.16),0 2px 8px rgba(24,30,45,.06);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+}
+.mobile-nav a{
+ min-width:0;
+ min-height:52px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ border-radius:16px;
+ color:#747986;
+ text-decoration:none;
+ transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.mobile-nav a .nav-icon{
+ width:36px;height:29px;display:grid;place-items:center;
+ border-radius:12px;background:transparent;color:currentColor;
+}
+.mobile-nav a .nav-icon svg{
+ display:block;width:22px;height:22px;fill:none;stroke:currentColor;
+ stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+.mobile-nav a small{font-size:10px;font-weight:700;line-height:1.4;white-space:nowrap}
+.mobile-nav a.active{color:#ef4056;background:#fff0f2}
+.mobile-nav a.active .nav-icon{background:#ffe0e5;color:#e7354e}
+.mobile-nav a:active{transform:scale(.96)}
+.page{padding-bottom:116px}
+.account-subpage{max-width:760px;min-height:60vh}
+.account-back-link{display:inline-flex;align-items:center;gap:8px;color:#686e7a;font-size:13px;font-weight:700;text-decoration:none;padding:8px 0}
+.account-subpage-head{margin:12px 0 18px;padding:18px 20px;border:1px solid #eceef2;border-radius:18px;background:linear-gradient(135deg,#fff,#fafbfc)}
+.account-subpage-kicker{display:block;color:#9aa0aa;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.account-subpage-head h1{font-size:22px;margin:6px 0;color:#242936}
+.account-subpage-head p{margin:0;color:#858b97;font-size:12px;line-height:1.8}
+.account-subpage-content{display:grid;gap:14px}
+.account-form-panel,.account-empty-panel{padding:20px;border:1px solid #eceef2;border-radius:18px;background:#fff}
+.account-form-panel h2,.account-empty-panel h2{margin:0 0 8px;font-size:16px}
+.account-form-panel>p,.account-empty-panel>p{color:#7c8390;font-size:12px;line-height:1.9}
+.account-form-panel form{margin-top:14px}
+.account-form-panel hr{border:0;border-top:1px solid #eceef2;margin:22px 0}
+.account-form-panel [role=status]{min-height:20px;font-size:11px}
+.account-form-panel small{display:block;color:#858b97;font-size:10px;line-height:1.9;margin-top:8px}
+.success-text{color:#188653!important}
+.account-order-card{padding:16px;border:1px solid #e9ebef;border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(20,25,35,.035)}
+.account-order-card>header,.account-order-card>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.account-order-card>header b{font-size:13px}
+.account-order-card>small{display:block;color:#8b919d;margin-top:6px;font-size:10px}
+.account-order-items{display:grid;gap:8px;margin:14px 0;padding:12px 0;border-top:1px solid #eff0f3;border-bottom:1px solid #eff0f3}
+.account-order-items>div{display:flex;justify-content:space-between;gap:12px;font-size:11px}
+.account-order-card>footer{font-size:12px}
+.account-order-card .notice{margin-top:12px}
+.seller-welcome{padding:20px;border-radius:18px;border:1px solid #e9ebef;background:#fff}
+.seller-welcome h2{font-size:18px;margin:10px 0 4px}
+.seller-welcome p{font-size:11px;color:#7e8490;line-height:1.8}
+.seller-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.seller-metrics>div{padding:12px 8px;border-radius:13px;background:#f7f8fa;text-align:center;display:grid;gap:4px}
+.seller-metrics b{font-size:20px;color:#252a35}
+.seller-metrics small{font-size:10px;color:#7d8490}
+.seller-apply-panel{padding:20px;border:1px solid #e9ebef;border-radius:18px;background:#fff}
+.seller-apply-panel h2{font-size:17px;margin:12px 0 5px}
+.seller-apply-panel>p{font-size:12px;line-height:1.9;color:#7c8390}
+.seller-apply-panel form{margin-top:18px}
+.seller-products-panel{padding:18px;border:1px solid #e9ebef;border-radius:18px;background:#fff}
+.seller-products-panel h2{font-size:16px;margin:0 0 14px}
+.seller-product-list{display:grid;gap:10px}
+.seller-product-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid #eff0f3;border-radius:13px}
+.seller-product-row>div:first-child{min-width:0;display:grid;gap:5px}
+.seller-product-row>div:first-child b{font-size:12px;overflow-wrap:anywhere}
+.seller-product-row>div:first-child small{font-size:10px;color:#7c8390}
+.seller-product-stats{display:grid;grid-template-columns:auto auto;gap:2px 7px;align-items:center;flex:none}
+.seller-product-stats b{font-size:12px;text-align:left}
+.seller-product-stats small{font-size:9px;color:#858b97}
+@media(min-width:721px){
+ .mobile-nav{bottom:18px}
+ .page{padding-bottom:130px}
+ .account-subpage-head{padding:22px 24px}
+}
+@media(max-width:720px){
+ .mobile-nav{width:calc(100vw - 22px);min-height:66px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px 7px calc(6px + env(safe-area-inset-bottom));border-radius:21px}
+ .mobile-nav a{min-height:51px;border-radius:14px}
+ .mobile-nav a small{font-size:9px}
+ .mobile-nav a .nav-icon{width:34px;height:27px}
+ .mobile-nav a .nav-icon svg{width:21px;height:21px}
+ .account-subpage-head{padding:15px 16px;border-radius:15px}
+ .account-subpage-head h1{font-size:18px}
+ .account-form-panel,.account-empty-panel,.seller-welcome,.seller-apply-panel,.seller-products-panel{padding:14px;border-radius:15px}
+ .seller-metrics{gap:5px}
+ .seller-metrics>div{padding:10px 5px}
+ .seller-metrics b{font-size:17px}
+ .seller-metrics small{font-size:9px}
+ .seller-product-row{align-items:flex-start;padding:10px;gap:8px}
+ .seller-product-stats{grid-template-columns:1fr;gap:1px}
+ .seller-product-stats b{text-align:right}
+ .seller-product-stats small{margin-bottom:4px}
+ .account-order-card{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-nav a{transition:none}
+}
+
+/* Higher-specificity override: the legacy profile dock rules must not offset or hide the new four-item dock. */
+@media(max-width:720px){
+ body:has(.profile-dk) .mobile-nav{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:calc(100vw - 22px)!important;max-width:560px;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  height:auto!important;min-height:66px;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(226,228,234,.9)!important;border-radius:21px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 12px 38px rgba(24,30,45,.16),0 2px 8px rgba(24,30,45,.06)!important;
+  backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+ }
+ body:has(.profile-dk) .mobile-nav a{height:auto!important;min-height:51px!important;padding:0!important;gap:3px!important;border-radius:14px!important}
+ body:has(.profile-dk) .mobile-nav a small{display:block!important;font-size:9px!important}
+ body:has(.profile-dk) .mobile-nav a .nav-icon{width:34px!important;height:27px!important;border-radius:12px!important}
+ body:has(.profile-dk) .mobile-nav a.active{background:#fff0f2!important;color:#ef4056!important}
+ body:has(.profile-dk) .mobile-nav a.active .nav-icon{background:#ffe0e5!important;color:#e7354e!important}
+}
+
+/* Keep destination labels visible on every page and every viewport. */
+.mobile-nav a small{display:block!important;visibility:visible!important;opacity:1!important}
+
+.home-seller-card{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ margin:14px 0 18px;padding:18px 20px;border:1px solid #e8ebef;
+ border-radius:18px;background:linear-gradient(115deg,#fff 0%,#f7f9f2 100%);
+ box-shadow:0 5px 18px rgba(28,38,25,.045);
+}
+.home-seller-card-copy{min-width:0}
+.home-seller-card-copy>span{font-size:9px;font-weight:900;letter-spacing:1px;color:#8aa34c}
+.home-seller-card h2{margin:5px 0 4px;font-size:15px;color:#252a32}
+.home-seller-card p{margin:0;color:#7a818c;font-size:11px;line-height:1.8}
+.home-seller-card>a{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:11px 14px;border-radius:12px;background:#252a32;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.home-seller-card>a b{font-size:15px}
+@media(max-width:520px){
+ .home-seller-card{align-items:flex-start;flex-direction:column;gap:12px;margin:12px 0;padding:15px;border-radius:15px}
+ .home-seller-card>a{width:100%;min-height:42px}
+}
