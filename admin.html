@@ -536,6 +536,30 @@ async function loadPaymentAdmin(){
   return '<tr><td><b>'+esc(order?.tracking_code||String(p.order_id).slice(0,12))+'</b><br><small>'+new Date(p.created_at).toLocaleString('fa-IR')+'</small></td><td>'+esc(order?.contact||'—')+'</td><td>'+money(order?.total_minor,order?.currency||'IRR')+'</td><td><b dir="ltr">'+esc(p.bank_tracking_code)+'</b></td><td><span class="status '+(p.status==='confirmed'?'green':p.status==='rejected'?'red':'')+'">'+state+'</span>'+(p.admin_note?'<small>'+esc(p.admin_note)+'</small>':'')+'</td><td>'+(p.status==='pending_review'?'<div class="actions"><button class="btn btn-red btn-sm" data-payment-confirm="'+p.id+'">تأیید پرداخت</button><button class="btn btn-light btn-sm" data-payment-reject="'+p.id+'">رد گزارش</button></div>':'—')+'</td></tr>';
  }).join(''):'<tr><td colspan="6">گزارش پرداختی ثبت نشده است.</td></tr>';
  msg('#paymentReportsMsg',fa(adminPaymentReports.filter(x=>x.status==='pending_review').length)+' گزارش پرداخت در انتظار بررسی.',true);
+ const paymentRows=$('#paymentReportRows');
+ if(paymentRows&&!paymentRows.dataset.paymentDecisionHandler){
+  paymentRows.dataset.paymentDecisionHandler='1';
+  paymentRows.addEventListener('click',async event=>{
+   const button=event.target.closest('button[data-payment-confirm],button[data-payment-reject]');
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();
+   const id=button.dataset.paymentConfirm||button.dataset.paymentReject;
+   const decision=button.dataset.paymentConfirm?'confirmed':'rejected';
+   if(!confirm(decision==='confirmed'?'کد رهگیری را تأیید می‌کنی؟ با تأیید، سفارش پرداخت‌شده می‌شود.':'گزارش پرداخت رد شود؟'))return;
+   const note=prompt('یادداشت مدیر (اختیاری):','')||'';
+   button.disabled=true;
+   try{
+    const result=await supabase.rpc('admin_review_customer_payment',{p_submission_id:id,p_decision:decision,p_admin_note:note});
+    if(result.error)throw result.error;
+    msg('#paymentReportsMsg','تصمیم پرداخت ثبت شد.',true);
+    await loadAll();
+    await loadPaymentAdmin();
+   }catch(error){
+    msg('#paymentReportsMsg','ثبت تصمیم پرداخت ناموفق بود: '+(error.message||'خطا'));
+    button.disabled=false;
+   }
+  });
+ }
  renderPaidOrderPayments();
 }
 function renderPaidOrderPayments(){
