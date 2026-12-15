@@ -673,7 +673,9 @@ function subscriptionOrderMarkup(item,d,o){
 async function init_account(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s),s=await session();
  const statusLabel={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
- document.querySelectorAll('[data-panel]').forEach(toggle=>toggle.addEventListener('click',e=>{
+ document.addEventListener('click',e=>{
+  const toggle=e.target.closest('[data-panel]');
+  if(!toggle)return;
   e.preventDefault();
   const panel=document.getElementById(toggle.dataset.panel),open=panel&&!panel.hidden;
   document.querySelectorAll('[data-panel]').forEach(other=>{
@@ -682,7 +684,7 @@ async function init_account(){
    other.setAttribute('aria-expanded','false');
   });
   if(panel&&!open){panel.hidden=false;toggle.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
- }));
+ });
 
  if(!s){
   $('#account').innerHTML='<div class="profile-avatar">◯</div><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
