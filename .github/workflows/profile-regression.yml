@@ -91,6 +91,7 @@ jobs:
               if (metrics.dockPosition !== 'fixed') failures.push(route + ': dock is not fixed');
             }
             await page.goto(base + 'index.html', { waitUntil: 'domcontentloaded' });
+            if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
             await page.locator('.mobile-nav [data-nav="categories"]').click();
             await page.waitForURL(/page=categories/);
             await page.locator('.mobile-nav [data-nav="cart"]').click();
@@ -108,7 +109,6 @@ jobs:
             await page.screenshot({ path: '/tmp/zero-config-dock-desktop.png', fullPage: true });
             await page.setViewportSize({ width: 390, height: 844 });
             await page.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
-            if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
             await page.locator('.profile-menu-section').waitFor();
             if (await page.locator('#ordersSection').count() || await page.locator('#activeAccountServicesSection').count()) failures.push('Legacy standalone order/subscription sections still exist');
             for (const id of ['accountSubscriptionsPanel', 'accountOrdersPanel', 'accountProfilePanel']) {
