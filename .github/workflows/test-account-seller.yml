@@ -129,6 +129,14 @@ jobs:
               if(!(await dock.locator('a small').first().isVisible()))failures.push(label+' dock labels hidden');
               if(await page.locator('.profile-menu a').count()<9)failures.push(label+' account menu items missing');
               await page.screenshot({path:'account-'+label+'.png',fullPage:true});
+              for(const [path,expected] of [['index.html','index.html'],['index.html?page=categories','page=categories'],['index.html?page=cart','page=cart'],['index.html?page=account','page=account']]){
+                await page.goto('http://127.0.0.1:4173/'+path,{waitUntil:'networkidle'});
+                const active=page.locator('.mobile-nav a.active');
+                if(await active.count()!==1)failures.push(label+' nav active item count mismatch on '+path);
+                const href=await active.getAttribute('href');
+                if(!href||!href.includes(expected))failures.push(label+' wrong active nav item on '+path+': '+href);
+              }
+
               reports.push({viewport:label,dockBox,menuItems:await page.locator('.profile-menu a').count()});
               await page.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle'});
               if(!(await page.locator('#accountSubpageTitle').textContent()).includes('سفارش'))failures.push(label+' orders route did not render dedicated page');
