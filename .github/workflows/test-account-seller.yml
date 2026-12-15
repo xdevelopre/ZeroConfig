@@ -288,7 +288,8 @@ jobs:
               await page.locator('#accountSubpageTitle').waitFor({state:'visible',timeout:15000});
               if(!(await page.locator('#accountSubpageTitle').textContent()).includes('اعلان'))failures.push(label+' notifications link opened wrong page');
               await page.locator('.account-back-link').click();
-              await page.waitForURL(/page=account/);
+              await page.waitForURL(url=>url.searchParams.get('page')==='account',{timeout:15000});
+              await page.locator('.profile-menu').waitFor({state:'visible',timeout:15000});
               const dock=page.locator('.mobile-nav');
               const dockBox=await dock.boundingBox();
               if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
