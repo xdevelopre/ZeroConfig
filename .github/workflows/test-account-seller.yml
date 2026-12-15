@@ -384,7 +384,8 @@ jobs:
             if(failures.length){console.error(failures.join('\n'));process.exitCode=1}
             else console.log(JSON.stringify({result:'passed',reports},null,2));
           }finally{await browser.close();server.close()}
-\n          NODE
+
+          NODE
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
