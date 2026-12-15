@@ -342,6 +342,40 @@ body.zc-drawer-open{overflow:hidden}
  return window.__zcSupabase;
 }
 try{document.documentElement.dataset.zcTheme=localStorage.getItem('zc_theme')==='dark'?'dark':'light'}catch{}
+const adminLocale=(()=>{try{return localStorage.getItem('zc_locale')==='en'?'en':'fa'}catch{return 'fa'}})();
+document.documentElement.lang=adminLocale;
+document.documentElement.dir=adminLocale==='en'?'ltr':'rtl';
+document.documentElement.dataset.zcLocale=adminLocale;
+const adminEnglish=[
+ ['مدیریت تبلیغات','Advertisement management'],['تبلیغات صفحه خانه','Homepage advertisements'],['مدیریت فروشندگان','Seller management'],['درخواست‌های فروشندگی','Seller applications'],['امنیت و گزارش فعالیت','Security and activity log'],['مدیریت کاربران','User management'],['تعرفه و قیمت‌گذاری','Pricing'],['سفارش‌ها و پرداخت','Orders and payments'],['نظرات مشتریان','Customer reviews'],['دسته‌بندی‌ها','Categories'],['مدیریت کالاها و پلن‌ها','Products and plans'],['نمای کلی و آمار','Overview and analytics'],['خروج از پنل','Sign out'],['خروج','Sign out'],['محصولات و پلن‌ها','Products and plans'],['محصولات فعال','Active products'],['محصولات ویژه','Featured products'],['کل سفارش‌ها','Total orders'],['سفارش‌های در انتظار','Pending orders'],['بازدید امروز','Views today'],['بازدید کل','Total views'],['کاربران یکتا','Unique visitors'],['درخواست‌های فعال‌سازی فروشندگی','Seller applications'],['محصولات منتظر تأیید','Products awaiting review'],['تأیید فروشنده','Approve seller'],['رد درخواست','Reject request'],['تأیید و انتشار','Approve and publish'],['رد محصول','Reject product'],['تأیید پرداخت','Confirm payment'],['رد گزارش','Reject report'],['گزارش‌های پرداخت مشتریان','Customer payment reports'],['تنظیم پرداخت کارت‌به‌کارت','Bank transfer settings'],['شماره کارت ۱۶ رقمی','16-digit card number'],['نام صاحب کارت','Cardholder name'],['توضیحات پرداخت','Payment instructions'],['ذخیره اطلاعات کارت','Save card details'],['کد رهگیری بانکی','Bank reference code'],['تصمیم مدیر','Admin decision'],['در انتظار بررسی','Pending review'],['تأییدشده','Approved'],['ردشده','Rejected'],['وضعیت','Status'],['ذخیره تبلیغ','Save advertisement'],['تبلیغ ثبت شده است','Advertisements saved'],['بنر تبلیغاتی صفحهٔ خانه','Homepage advertisement banner'],['عنوان تبلیغ','Advertisement title'],['پیوند مقصد','Destination URL'],['تصویر تبلیغ','Advertisement image'],['متن جایگزین تصویر','Image alt text'],['ترتیب','Sort order'],['فعال‌سازی تبلیغ روی صفحه خانه','Show advertisement on homepage'],['فعال در صفحه خانه','Active on homepage'],['غیرفعال','Inactive'],['فعال‌سازی','Activate'],['غیرفعال‌سازی','Deactivate'],['حذف','Delete'],['ویرایش','Edit'],['فرم جدید','New form'],['به‌روزرسانی','Refresh'],['در حال دریافت','Loading'],['در حال بارگذاری','Loading'],['ذخیره شد','Saved'],['اطلاعات کارت با موفقیت ذخیره شد.','Card details were saved successfully.'],['تبلیغ ذخیره شد.','Advertisement saved.'],['مدیریت حساب‌های مشتریان','Customer accounts'],['جست‌وجو با ایمیل یا نام نمایشی','Search by email or display name'],['ثبت کالای جدید','Create product'],['فرم ثبت و ویرایش محصول','Product editor'],['نام کالا','Product name'],['شناسه URL (Slug)','URL slug'],['توضیح کوتاه','Short description'],['توضیحات کامل','Full description'],['پروتکل','Protocol'],['نوع دسته‌بندی','Category type'],['دسته‌بندی فروشگاه','Store category'],['نوع اشتراک','Subscription type'],['سرعت','Speed'],['کاربرد','Use case'],['مدت (روز)','Duration (days)'],['حجم (GB)','Traffic (GB)'],['قیمت','Price'],['واحد پول','Currency'],['ذخیره محصول','Save product'],['فعال','Active'],['غیرفعال‌سازی','Deactivate'],['جست‌وجو','Search'],['تاریخ ثبت','Created at'],['مشتری','Customer'],['مبلغ','Amount'],['اقلام','Items'],['پرداخت و تصمیم','Payment and decision'],['سفارش پرداخت‌نشده‌ای برای نمایش وجود ندارد.','There are no unpaid orders to display.'],['هنوز سفارش پرداخت‌شده‌ای ثبت نشده است.','There are no paid orders yet.'],['امنیت حساب مدیریت','Admin account security'],['ایمیل مجاز این پنل:','Authorized admin email:'],['گزارش فعالیت مدیران','Admin activity log'],['زمان','Time'],['عملیات','Action'],['بخش','Section'],['شناسه','ID'],['جزئیات','Details']
+].sort((a,b)=>b[0].length-a[0].length);
+const adminOriginalText=new WeakMap(),adminTranslated=new WeakSet(),adminOriginalAttrs=new WeakMap();
+function translateAdmin(value){let text=String(value??'');for(const pair of adminEnglish)text=text.split(pair[0]).join(pair[1]);return text}
+function applyAdminLocale(){
+ if(adminLocale!=='en')return;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){
+  const parent=node.parentElement;if(!parent||parent.closest('script,style,textarea,pre,code'))continue;
+  if(!adminOriginalText.has(node)&&!adminTranslated.has(node))adminOriginalText.set(node,node.data);
+  const original=adminOriginalText.get(node)??node.data,translated=translateAdmin(original);
+  if(translated!==node.data){node.data=translated;if(translated!==original)adminTranslated.add(node)}
+ }
+ ['placeholder','title','aria-label','alt'].forEach(name=>document.querySelectorAll('['+name+']').forEach(el=>{
+  let record=adminOriginalAttrs.get(el);if(!record){record={};adminOriginalAttrs.set(el,record)}
+  if(!(name in record))record[name]=el.getAttribute(name);
+  el.setAttribute(name,translateAdmin(record[name]));
+ }));
+}
+if(adminLocale==='en'){
+ const adminObserver=new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==='characterData'){const node=record.target;if(adminTranslated.has(node))continue;const parent=node.parentElement;if(parent&&!parent.closest('script,style,textarea,pre,code')){adminOriginalText.set(node,node.data);const next=translateAdmin(node.data);if(next!==node.data){adminTranslated.add(node);node.data=next}}}
+   else if([...record.addedNodes].some(n=>n.nodeType===Node.ELEMENT_NODE||n.nodeType===Node.TEXT_NODE))applyAdminLocale();
+  }
+ });
+ adminObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+ applyAdminLocale();
+}
 const $=s=>document.querySelector(s);const supabase=await getSupabase();const ADMIN_EMAIL='xdeveloper.com@gmail.com';const fa=n=>Number(n||0).toLocaleString('fa-IR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'),money=(n,c)=>c==='IRR'?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Number(n||0)/10)+' تومان':new Intl.NumberFormat('fa-IR',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);let user=null,products=[],orders=[],categories=[],reviews=[],productConfigs=[],builderSettings=null,analytics=null,orderChannel=null,analyticsRefreshTimer=null,adminUsers=[],adminPaymentReports=[],storeAds=[];
 let currentImageUrls=[],onlyFeatured=false;
 
