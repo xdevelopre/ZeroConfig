@@ -396,8 +396,20 @@ jobs:
             await adAdmin.locator('#storeAdTarget').fill('index.html?page=catalog');
             await adAdmin.locator('#storeAdImage').setInputFiles({name:'campaign.webp',mimeType:'image/webp',buffer:fs.readFileSync('assets/account/wallet-illustration.webp')});
             await adAdmin.locator('#storeAdSave').click();
-            await adAdmin.locator('.store-ad-admin-row').filter({hasText:'تبلیغ بارگذاری‌شده'}).waitFor({state:'visible',timeout:30000});
+            let adRow=adAdmin.locator('.store-ad-admin-row').filter({hasText:'تبلیغ بارگذاری‌شده'});
+            await adRow.waitFor({state:'visible',timeout:30000});
             if(!state.adUploaded||!state.adSaved)failures.push('admin advertisement image upload/save failed');
+            await adRow.locator('[data-ad-edit]').click();
+            if(await adAdmin.locator('#storeAdTitle').inputValue()!=='تبلیغ بارگذاری‌شده')failures.push('ad edit did not load selected record');
+            await adAdmin.locator('#storeAdTitle').fill('تبلیغ ویرایش‌شده');
+            await adAdmin.locator('#storeAdSave').click();
+            adRow=adAdmin.locator('.store-ad-admin-row').filter({hasText:'تبلیغ ویرایش‌شده'});
+            await adRow.waitFor({state:'visible',timeout:30000});
+            await adRow.locator('[data-ad-toggle]').click();
+            await adRow.getByText('غیرفعال').waitFor({state:'visible',timeout:15000});
+            await adRow.locator('[data-ad-toggle]').click();
+            await adRow.getByText('فعال در صفحه خانه').waitFor({state:'visible',timeout:15000});
+            if(state.ads[0]?.title!=='تبلیغ ویرایش‌شده'||!state.ads[0]?.is_active)failures.push('ad edit/activate/deactivate lifecycle failed');
             await adAdmin.screenshot({path:'admin-ads.png',fullPage:true});
             await adAdmin.close();
 
