@@ -228,11 +228,42 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(226,24,54,.28);outli
  .admin-editor-details>summary{padding:12px;position:relative;padding-left:44px}
  .admin-editor-details>summary:after{position:absolute;left:15px;top:14px}
 }
+/* Reviews are cards instead of a wide table, so moderation fits phone screens. */
+#reviewRows{width:100%;min-width:0}
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;min-width:0}
+.review-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(18,30,50,.035)}
+.review-card-head,.review-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.review-product{font-size:12px;font-weight:850;min-width:0;overflow-wrap:anywhere}
+.review-rating{flex:none;padding:4px 8px;border-radius:20px;background:#fff6df;color:#9a6b00;font-size:11px;font-weight:850;white-space:nowrap}
+.review-card-content{min-width:0;overflow-wrap:anywhere}
+.review-card-content>b{display:block;font-size:12px;line-height:1.8}
+.review-card-content p{margin:5px 0 0;color:#586274;font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-card-meta time{color:var(--muted);font-size:10px;text-align:left;overflow-wrap:anywhere}
+.review-reply{display:grid;gap:6px;min-width:0}
+.review-reply label{font-size:11px;font-weight:800}
+.review-reply textarea{width:100%;min-width:0;min-height:82px;padding:10px;border:1px solid #e1e3e7;border-radius:10px;background:#fff;font:inherit;font-size:13px;resize:vertical}
+.review-reply textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(226,24,54,.1)}
+.review-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.review-actions .btn{min-width:0}
+body.zc-drawer-open{overflow:hidden}
+.admin-content,.admin-layout,.admin-page-title-wrap,.admin-page-actions{min-width:0}
+@media(max-width:720px){
+ .review-list{grid-template-columns:minmax(0,1fr);gap:10px}
+ .review-card{padding:12px;border-radius:12px}
+ .review-card-meta{align-items:flex-start}
+ .review-card-meta time{max-width:48%}
+ .review-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-page-head{flex-wrap:wrap}
+ .admin-page-title-wrap{flex:1 1 190px}
+ .admin-page-actions{flex:0 1 auto;max-width:100%;flex-wrap:wrap}
+ .admin-content{width:100%;max-width:100%}
+ .admin-table-wrap{max-width:100%;min-width:0;-webkit-overflow-scrolling:touch}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style></head><body><div class="admin-top"><div class="container">
 <a class="admin-brand" href="index.html" target="_blank" rel="noopener"><img alt="" width="53" height="36" src="data:image/webp;base64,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"><span>ZERO CONFIG<small>پنل مدیریت و تحلیل فروشگاه</small></span></a>
-<div class="admin-top-actions"><a class="btn btn-light" href="index.html" target="_blank" rel="noopener">مشاهده فروشگاه</a><button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<div class="admin-top-actions"><a class="btn btn-light" href="index.html" target="_blank" rel="noopener">مشاهده فروشگاه</a><button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="باز و بسته کردن منو" aria-controls="adminMenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </div></div><main class="container page"><section id="loginBox" class="auth-box"><h1 style="font-size:19px">ورود مدیر</h1><p class="muted">رمز عبور حساب مدیریت را وارد کنید.</p><form id="loginForm" novalidate><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور مدیریت" required></div><button id="adminLogin" class="btn btn-red" type="submit" style="width:100%">ورود به پنل</button><p class="msg" id="loginMsg" role="status" aria-live="polite"></p></form><p class="auth-recovery-note">ورود فقط برای حساب مدیر مجاز است و نقش مدیریت در پایگاه داده بررسی می‌شود.</p></section><div id="adminApp" hidden><div class="admin-drawer-backdrop" id="drawerBackdrop"></div><div class="admin-layout"><aside class="panel admin-menu" id="adminMenu" aria-label="ناوبری پنل مدیریت">
 <nav class="admin-nav">
 <div class="admin-nav-group"><span>داشبورد</span><a href="admin.html?page=overview" class="active" data-tab="overview" data-tab-title="نمای کلی و آمار" data-tab-description="شاخص‌های اصلی، روند بازدید و خلاصه فروش."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نمای کلی و آمار</a></div>
@@ -438,7 +469,24 @@ function render(){
 }
 function renderCategories(){$('#categoryRows').innerHTML=categories.length?'<table class="admin-table"><thead><tr><th>نام</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+categories.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.slug)+'</td><td>'+(c.is_active?'فعال':'خاموش')+'</td><td><button class="btn btn-light btn-sm" data-category-edit="'+c.id+'">ویرایش</button><button class="btn btn-light btn-sm" data-category-delete="'+c.id+'">غیرفعال‌سازی</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">هنوز دسته‌بندی‌ای ثبت نشده است.</div>'}
 function renderBuilderSettings(){const s=builderSettings||{};$('#builderBase').value=s.base_price_minor??0;$('#builderPerGb').value=s.per_gb_minor??0;$('#builderPerDay').value=s.per_day_minor??0;$('#builderCurrency').value=s.currency||'IRR';$('#builderMinGb').value=s.min_traffic_gb??1;$('#builderMaxGb').value=s.max_traffic_gb??200;$('#builderMinDays').value=s.min_duration_days??1;$('#builderMaxDays').value=s.max_duration_days??365;$('#builderActive').checked=!!s.is_active;}
-function renderReviews(){$('#reviewRows').innerHTML=reviews.length?'<table class="admin-table"><thead><tr><th>محصول</th><th>امتیاز</th><th>نظر</th><th>وضعیت</th><th>پاسخ / عملیات</th></tr></thead><tbody>'+reviews.map(r=>'<tr><td>'+esc(r.products?.title||'محصول حذف‌شده')+'</td><td>'+r.rating+'/5</td><td><b>'+esc(r.title||'')+'</b><br>'+esc(r.body)+'</td><td>'+esc(r.status)+'</td><td><input id="reply-'+r.id+'" placeholder="پاسخ مدیر" value="'+esc(r.admin_reply||'')+'"><div class="actions"><button class="btn btn-red btn-sm" data-review-approve="'+r.id+'">تأیید</button><button class="btn btn-light btn-sm" data-review-reject="'+r.id+'">رد</button></div></td></tr>').join('')+'</tbody></table>':'<div class="empty">هنوز نظری ثبت نشده است.</div>'}
+function renderReviews(){
+ const statusLabels={pending:'در انتظار بررسی',pending_review:'در انتظار بررسی',approved:'تأییدشده',rejected:'ردشده'};
+ const cards=reviews.map(r=>{
+  const id=String(r.id||'');
+  const status=String(r.status||'pending');
+  const statusClass=status==='approved'?'green':status==='rejected'?'red':'';
+  const date=r.created_at?new Date(r.created_at).toLocaleString('fa-IR'):'';
+  const rating=Number.isFinite(Number(r.rating))?fa(r.rating)+'/۵':'—';
+  return '<article class="review-card" data-review-card="'+esc(id)+'">'+
+   '<div class="review-card-head"><div class="review-product">'+esc(r.products?.title||'محصول حذف‌شده')+'</div><span class="review-rating" aria-label="امتیاز '+esc(r.rating)+' از ۵">★ '+rating+'</span></div>'+
+   '<div class="review-card-content"><b>'+esc(r.title||'بدون عنوان')+'</b><p>'+esc(r.body||'بدون متن نظر')+'</p></div>'+
+   '<div class="review-card-meta"><span class="status '+statusClass+'">'+esc(statusLabels[status]||status)+'</span>'+(date?'<time>'+esc(date)+'</time>':'')+'</div>'+
+   '<div class="review-reply"><label for="reply-'+esc(id)+'">پاسخ مدیر</label><textarea id="reply-'+esc(id)+'" rows="3" maxlength="3000" placeholder="پاسخ خود را بنویسید…">'+esc(r.admin_reply||'')+'</textarea></div>'+
+   '<div class="actions review-actions"><button class="btn btn-red btn-sm" type="button" data-review-approve="'+esc(id)+'">تأیید نظر</button><button class="btn btn-light btn-sm" type="button" data-review-reject="'+esc(id)+'">رد نظر</button></div>'+
+  '</article>';
+ }).join('');
+ $('#reviewRows').innerHTML=cards?'<div class="review-list">'+cards+'</div>':'<div class="empty">هنوز نظری ثبت نشده است.</div>';
+}
 function renderAnalytics(){
  const a=analytics||{};
  const put=(id,v)=>{const el=$('#'+id);if(el)el.textContent=fa(v||0)};
@@ -597,16 +645,21 @@ $('#bulkPriceForm').onsubmit=async e=>{e.preventDefault();const value=+$('#bulkV
 $('#builderSettingsForm').onsubmit=async e=>{e.preventDefault();const p={id:true,base_price_minor:+$('#builderBase').value,per_gb_minor:+$('#builderPerGb').value,per_day_minor:+$('#builderPerDay').value,currency:$('#builderCurrency').value,min_traffic_gb:+$('#builderMinGb').value,max_traffic_gb:+$('#builderMaxGb').value,min_duration_days:+$('#builderMinDays').value,max_duration_days:+$('#builderMaxDays').value,is_active:$('#builderActive').checked,updated_at:new Date().toISOString()};if(p.max_traffic_gb<p.min_traffic_gb||p.max_duration_days<p.min_duration_days){msg('#builderSettingsMsg','حداکثر باید از حداقل بزرگ‌تر یا مساوی باشد.');return}const r=await supabase.from('custom_builder_settings').upsert(p,{onConflict:'id'});if(r.error){msg('#builderSettingsMsg',r.error.message);return}msg('#builderSettingsMsg','تعرفه ذخیره شد.',true);await writeAudit('builder.settings_update','custom_builder_settings',true,p);await loadAll()};
 $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
 zcInstallAdminInteractions();
-function zcCloseDrawer(){
- $('#adminMenu')?.classList.remove('open');
- $('#drawerBackdrop')?.classList.remove('open');
- $('#menuToggle')?.setAttribute('aria-expanded','false');
+function zcSetDrawer(open){
+ const isOpen=Boolean(open);
+ $('#adminMenu')?.classList.toggle('open',isOpen);
+ $('#drawerBackdrop')?.classList.toggle('open',isOpen);
+ document.body.classList.toggle('zc-drawer-open',isOpen);
+ ['#menuToggle','#menuToggleInline'].forEach(selector=>{
+  const button=$(selector);
+  if(!button)return;
+  button.setAttribute('aria-expanded',String(isOpen));
+  button.setAttribute('aria-label',isOpen?'بستن منو':'باز کردن منو');
+ });
 }
-function zcOpenDrawer(){
- $('#adminMenu')?.classList.add('open');
- $('#drawerBackdrop')?.classList.add('open');
- $('#menuToggle')?.setAttribute('aria-expanded','true');
-}
+function zcCloseDrawer(){zcSetDrawer(false)}
+function zcOpenDrawer(){zcSetDrawer(true)}
+function zcToggleDrawer(){zcSetDrawer(!$('#adminMenu')?.classList.contains('open'))}
 function zcInstallNav(){
  document.addEventListener('click',e=>{
   const link=e.target.closest('[data-tab]');
@@ -619,7 +672,7 @@ function zcInstallNav(){
    $('.admin-content')?.scrollIntoView({behavior:'smooth',block:'start'});
    return;
   }
-  if(e.target.closest('#menuToggle,#menuToggleInline')){zcOpenDrawer();return}
+  if(e.target.closest('#menuToggle,#menuToggleInline')){zcToggleDrawer();return}
   if(e.target===$('#drawerBackdrop')){zcCloseDrawer();return}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')zcCloseDrawer()});
