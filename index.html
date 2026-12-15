@@ -470,7 +470,8 @@ async function init_index(){
   ];
   document.querySelector('#homeQuickCategories').innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><span class="quick-category-icon">'+homeIcon(x.icon)+'</span><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
   document.querySelector('#featured').innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="offer-product-art offer-art-'+i+'"><img src="./zero-config-logo.webp" alt="ZERO Config"></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
-  document.querySelector('#homeCategories').innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'">'+categoryHomeIcon(x)+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
+  const categoryImages={'internet-config':'./3c159d18-c143-45dd-b1ba-f4df96b6051c.webp','filter-breaker':'./3cb3b7c7-83e4-476d-9620-84bae46edba4.webp','proxy':'./b961983c-a359-4044-b2f1-f02d0044a7d5.webp'};
+  document.querySelector('#homeCategories').innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'">'+(categoryImages[x.slug]?'<img loading="lazy" src="'+categoryImages[x.slug]+'" alt="">':categoryHomeIcon(x))+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
  }catch(e){console.error('Home catalog failed:',e);document.querySelector('#featured').innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد.</div>';document.querySelector('#homeCategories').innerHTML='<div class="empty">دریافت دسته‌ها ممکن نیست.</div>'}
 
 }
@@ -479,12 +480,12 @@ async function init_categories(){
  try{
   const [cats,items]=await Promise.all([supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),products()]);
   if(cats.error)throw cats.error;
-  const art={'internet-config':'category-illustration-rocket','filter-breaker':'category-illustration-shield','proxy':'category-illustration-plane'};
+  const categoryImages={'internet-config':'./3c159d18-c143-45dd-b1ba-f4df96b6051c.webp','filter-breaker':'./3cb3b7c7-83e4-476d-9620-84bae46edba4.webp','proxy':'./b961983c-a359-4044-b2f1-f02d0044a7d5.webp'};
   root.innerHTML=(cats.data||[]).map(c=>{
    const count=items.filter(p=>p.category_id===c.id).length;
    const desc=c.description||'سرویس‌های منتخب این دسته را بررسی کنید.';
-   const artClass=art[c.slug]||'category-illustration-rocket';
-   return '<a class="category-screen-card" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'"><div class="category-screen-copy"><h2>'+escapeHtml(c.name)+'</h2><p>'+escapeHtml(desc)+'</p><small>'+fa(count)+' محصول فعال</small><span class="btn">مشاهده پلن‌ها ←</span></div><span class="category-screen-art '+artClass+'" aria-hidden="true"></span></a>';
+   const image=categoryImages[c.slug];
+   return '<a class="category-screen-card" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'"><div class="category-screen-copy"><h2>'+escapeHtml(c.name)+'</h2><p>'+escapeHtml(desc)+'</p><small>'+fa(count)+' محصول فعال</small><span class="btn">مشاهده پلن‌ها ←</span></div><span class="category-screen-art" aria-hidden="true">'+(image?'<img loading="lazy" src="'+image+'" alt="">':categoryHomeIcon(c))+'</span></a>';
   }).join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
  }catch(error){console.error('Categories failed:',error);root.innerHTML='<div class="empty">دریافت دسته‌بندی‌ها با خطا روبه‌رو شد. اتصال را بررسی و دوباره تلاش کنید.</div>'}
 }
