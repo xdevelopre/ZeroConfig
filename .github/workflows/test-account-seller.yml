@@ -290,6 +290,9 @@ jobs:
               await page.locator('.account-back-link').click();
               await page.waitForURL(url=>url.searchParams.get('page')==='account',{timeout:15000});
               await page.locator('.profile-menu').waitFor({state:'visible',timeout:15000});
+              await page.locator('#account .profile-user').waitFor({state:'visible',timeout:30000});
+              const profileName=(await page.locator('#account .profile-user b').textContent()).trim();
+              if(profileName!=='آزمایش مرورگر')failures.push(label+' profile identity did not initialize: '+profileName);
               const dock=page.locator('.mobile-nav');
               const dockBox=await dock.boundingBox();
               if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
