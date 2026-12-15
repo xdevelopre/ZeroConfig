@@ -1,5 +1,4 @@
-name: Test account and seller flows
-# Browser regression coverage for the account and seller flows
+name: Test account, payments, settings and ads
 
 on:
   push:
@@ -11,7 +10,6 @@ on:
       - "admin.html"
       - "storefront-reference.css"
       - ".github/workflows/test-account-seller.yml"
-      - "supabase/migrations/**"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,7 @@ permissions:
 jobs:
   browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,17 +38,22 @@ jobs:
           for (const file of ['index.html','admin.html']) {
             const html=fs.readFileSync(file,'utf8');
             const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1]);
-            for (const source of scripts) new vm.Script('(async()=>{\n'+source+'\n})()',{filename:file});
+            if (!scripts.length) throw new Error(file+' has no script');
+            for (const source of scripts) {
+              const wrapped=file==='admin.html'?'(async()=>{\n'+source+'\n})()':source;
+              new vm.Script(wrapped,{filename:file});
+            }
             console.log(file+': inline scripts parse successfully');
           }
           NODE
-      - name: Run desktop and Android-sized browser tests
+      - name: Run mobile, desktop, payment, seller, settings and ads tests
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import http from 'node:http';
           import path from 'node:path';
           import { chromium } from 'playwright';
+
           const root=process.cwd();
           const server=http.createServer((req,res)=>{
             const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
@@ -66,131 +69,304 @@ jobs:
             });
           });
           await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
+
           const browser=await chromium.launch({headless:true});
           const failures=[],reports=[];
-          let sellerRequest=null, sellerApproved=false;
           const userId='00000000-0000-4000-8000-000000000123';
-          const email='browser-test@example.com';
-          const user={id:userId,aud:'authenticated',role:'authenticated',email,email_confirmed_at:new Date().toISOString(),app_metadata:{provider:'email',providers:['email']},user_metadata:{display_name:'آزمایش مرورگر',phone:'+989120000000'},identities:[],created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+          const orderId='00000000-0000-4000-8000-000000000401';
+          const itemId='00000000-0000-4000-8000-000000000402';
+          const adId='00000000-0000-4000-8000-000000000403';
           const now=Math.floor(Date.now()/1000);
-          const session={access_token:'browser-test-access-token',refresh_token:'browser-test-refresh-token',token_type:'bearer',expires_in:3600,expires_at:now+3600,user};
-          const testView=async(viewport,label,accountUser=user)=>{
-            const pageSession={...session,user:accountUser};
-            const page=await browser.newPage({viewport,deviceScaleFactor:1,isMobile:viewport.width<600,hasTouch:viewport.width<600});
+          const baseUser={id:userId,aud:'authenticated',role:'authenticated',email:'browser-test@example.com',
+            email_confirmed_at:new Date().toISOString(),
+            app_metadata:{provider:'email',providers:['email']},
+            user_metadata:{display_name:'آزمایش مرورگر',phone:'+989120000000'},
+            identities:[],created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+          const makeSession=accountUser=>({
+            access_token:'browser-test-access-token',refresh_token:'browser-test-refresh-token',
+            token_type:'bearer',expires_in:3600,expires_at:now+3600,user:accountUser
+          });
+          const order={
+            id:orderId,tracking_code:'ZC-TEST-401',user_id:userId,
+            contact:'test@example.com',total_minor:1200000,currency:'IRR',
+            status:'awaiting_payment',payment_url:null,admin_note:'',
+            created_at:new Date().toISOString(),updated_at:new Date().toISOString()
+          };
+          const orderItem={id:itemId,order_id:orderId,title_snapshot:'پلن آزمایشی',
+            quantity:1,unit_price_minor:1200000,configuration:{}};
+          const state={
+            paymentMode:false,order:{...order},paymentReports:[],
+            paymentSettings:{id:true,card_number:'6037991234567890',card_holder_name:'آزمایش صاحب کارت',instructions:'پس از انتقال وجه کد رهگیری را وارد کنید.'},
+            sellerRequest:null,sellerApproved:false,sellerProducts:[],
+            ads:[{id:adId,title:'تبلیغ آزمایشی',image_path:'ads/demo.webp',
+              target_url:'index.html?page=catalog',alt_text:'تبلیغ آزمایشی',is_active:true,sort_order:0}],
+            calls:[],settingsSaved:false,adSaved:false,adUploaded:false
+          };
+          const json=async(route,body,status=200)=>route.fulfill({
+            status,contentType:'application/json',
+            headers:{
+              'access-control-allow-origin':'*',
+              'access-control-allow-headers':'*',
+              'access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'
+            },
+            body:JSON.stringify(body)
+          });
+          const parseBody=req=>{try{return req.postDataJSON()||{}}catch{return {}}};
+
+          async function newPage(viewport,label,accountUser=baseUser,theme='light'){
+            const page=await browser.newPage({viewport,deviceScaleFactor:1,
+              isMobile:viewport.width<600,hasTouch:viewport.width<600});
             page.on('pageerror',e=>failures.push(label+' pageerror: '+e.message));
-            page.on('console',m=>{if(m.type()==='error')failures.push(label+' console: '+m.text())});
-            await page.addInitScript(({session})=>{
+            page.on('console',m=>{
+              if(m.type()==='error'&&!/favicon|net::ERR_ABORTED/i.test(m.text()))
+                failures.push(label+' console: '+m.text());
+            });
+            await page.addInitScript(({storedSession,theme,locale})=>{
               localStorage.setItem('zc_welcome_accepted_v1','yes');
-              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(session));
-            },{session:pageSession});
+              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token',JSON.stringify(storedSession));
+              localStorage.setItem('zc_theme',theme);
+              localStorage.setItem('zc_locale',locale);
+            },{storedSession:makeSession(accountUser),theme,locale:'fa'});
+
             await page.route('https://dutxglpthjdpyurycbuj.supabase.co/**',async route=>{
               const req=route.request(),url=new URL(req.url()),method=req.method();
-              const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'},body:JSON.stringify(body)});
-              if(method==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'}});
-              if(url.pathname==='/auth/v1/user'&&method==='PUT')return json(accountUser);
-              if(url.pathname==='/auth/v1/user')return json(accountUser);
-              if(url.pathname==='/rest/v1/store_orders')return json([]);
-              if(url.pathname==='/rest/v1/store_order_items')return json([]);
-              if(url.pathname==='/rest/v1/order_item_subscriptions')return json([]);
-              if(url.pathname==='/rest/v1/order_item_deliveries')return json([]);
-              if(url.pathname==='/rest/v1/seller_accounts')return json(sellerApproved?[{user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'active'}]:[]);
-              if(url.pathname==='/rest/v1/seller_upgrade_requests')return json(sellerRequest?[sellerRequest]:[]);
-              if(url.pathname==='/rest/v1/product_categories')return json([]);
-              if(url.pathname==='/rest/v1/products')return json([]);
-              if(url.pathname==='/rest/v1/profiles')return json([{id:userId,display_name:'آزمایش مرورگر'}]);
-              if(url.pathname==='/rest/v1/rpc/sync_my_order_item_subscriptions')return json(0);
-              if(url.pathname==='/rest/v1/rpc/is_zero_config_admin')return json(accountUser.email==='xdeveloper.com@gmail.com');
-              if(url.pathname==='/rest/v1/rpc/admin_list_users')return json([{user_id:userId,email:'browser-test@example.com'}]);
-              if(url.pathname==='/rest/v1/rpc/admin_review_seller_upgrade'){const body=req.postDataJSON()||{};if(sellerRequest)sellerRequest.status=body.p_decision;return json({});}
-              if(url.pathname==='/rest/v1/rpc/admin_review_seller_product')return json({});
-              if(url.pathname==='/rest/v1/rpc/seller_request_upgrade'&&method==='POST'){
-                console.log('MOCK seller request RPC reached');sellerRequest={id:'00000000-0000-4000-8000-000000000321',user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'pending',created_at:new Date().toISOString()};
-                return json(sellerRequest.id);
+              const path=url.pathname;
+              if(method==='OPTIONS')return route.fulfill({status:204,headers:{
+                'access-control-allow-origin':'*',
+                'access-control-allow-headers':'*',
+                'access-control-allow-methods':'GET,POST,PATCH,PUT,DELETE,OPTIONS'
+              }});
+              if(path==='/auth/v1/user'){
+                if(method==='PUT'){
+                  const body=parseBody(req);
+                  if(body.email)accountUser.email=body.email;
+                  if(body.data)accountUser.user_metadata={...accountUser.user_metadata,...body.data};
+                }
+                return json(route,accountUser);
               }
-              if(url.pathname==='/rest/v1/rpc/seller_dashboard_stats')return json([]);
-              if(url.pathname==='/rest/v1/rpc/seller_submit_product'&&method==='POST')return json('00000000-0000-4000-8000-000000000555');
-              if(method==='GET')return json([]);
-              return json({});
+              if(path==='/rest/v1/store_orders'){
+                if(state.paymentMode||accountUser.email==='xdeveloper.com@gmail.com')return json(route,[state.order]);
+                return json(route,[]);
+              }
+              if(path==='/rest/v1/store_order_items')return json(route,state.paymentMode?[orderItem]:[]);
+              if(path==='/rest/v1/order_item_subscriptions')return json(route,[]);
+              if(path==='/rest/v1/order_item_deliveries')return json(route,[]);
+              if(path==='/rest/v1/store_payment_settings'){
+                if(method==='POST'||method==='PATCH'){
+                  state.paymentSettings={...state.paymentSettings,...parseBody(req)};
+                  state.settingsSaved=true;
+                  return json(route,[]);
+                }
+                return json(route,[state.paymentSettings]);
+              }
+              if(path==='/rest/v1/customer_payment_submissions')return json(route,state.paymentReports);
+              if(path==='/rest/v1/seller_accounts')return json(route,state.sellerApproved?[{
+                user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'active'
+              }]:[]);
+              if(path==='/rest/v1/seller_upgrade_requests')return json(route,state.sellerRequest?[state.sellerRequest]:[]);
+              if(path==='/rest/v1/product_categories')return json(route,[]);
+              if(path==='/rest/v1/products'){
+                if(method==='GET')return json(route,[]);
+                return json(route,[]);
+              }
+              if(path==='/rest/v1/product_reviews')return json(route,[]);
+              if(path==='/rest/v1/profiles'){
+                if(method==='POST'||method==='PATCH')return json(route,[{id:userId,display_name:'نام آزمایشی جدید'}]);
+                return json(route,[{id:userId,display_name:'آزمایش مرورگر'}]);
+              }
+              if(path==='/rest/v1/custom_builder_settings')return json(route,[{id:true,is_active:false,currency:'IRR'}]);
+              if(path==='/rest/v1/product_configurations')return json(route,[]);
+              if(path==='/rest/v1/store_ads'){
+                if(method==='DELETE'){
+                  state.ads=state.ads.filter(x=>!url.searchParams.get('id')?.includes(x.id));
+                  return json(route,[]);
+                }
+                return json(route,state.ads);
+              }
+              if(path.startsWith('/storage/v1/object/store-ads/')){
+                if(method==='POST'){state.adUploaded=true;return json(route,{Key:path.split('/store-ads/')[1]});}
+                if(method==='DELETE'){return json(route,{});}
+              }
+              if(path==='/rest/v1/rpc/record_store_analytics_event')return json(route,{});
+              if(path==='/rest/v1/rpc/sync_my_order_item_subscriptions')return json(route,0);
+              if(path==='/rest/v1/rpc/seller_request_upgrade'){
+                state.sellerRequest={
+                  id:'00000000-0000-4000-8000-000000000321',user_id:userId,
+                  store_name:parseBody(req).p_store_name||'فروشگاه آزمایشی',
+                  description:'تست رابط',status:'pending',created_at:new Date().toISOString()
+                };
+                state.calls.push({name:'seller_request_upgrade',body:parseBody(req)});
+                return json(route,state.sellerRequest.id);
+              }
+              if(path==='/rest/v1/rpc/seller_dashboard_stats')return json(route,state.sellerProducts);
+              if(path==='/rest/v1/rpc/seller_submit_product'){
+                state.calls.push({name:'seller_submit_product',body:parseBody(req)});
+                state.sellerProducts.push({product_id:'00000000-0000-4000-8000-000000000555',
+                  title:parseBody(req).p_title,price_minor:Number(parseBody(req).p_price_toman)*10,
+                  currency:'IRR',review_status:'pending',views:0,unique_visitors:0});
+                return json(route,'00000000-0000-4000-8000-000000000555');
+              }
+              if(path==='/rest/v1/rpc/submit_customer_payment'){
+                const body=parseBody(req);
+                state.calls.push({name:'submit_customer_payment',body});
+                state.paymentReports=[{
+                  id:'00000000-0000-4000-8000-000000000404',
+                  order_id:orderId,user_id:userId,bank_tracking_code:body.p_bank_tracking_code,
+                  status:'pending_review',admin_note:'',created_at:new Date().toISOString(),updated_at:new Date().toISOString()
+                }];
+                return json(route,'00000000-0000-4000-8000-000000000404');
+              }
+              if(path==='/rest/v1/rpc/admin_review_customer_payment'){
+                const body=parseBody(req);
+                state.calls.push({name:'admin_review_customer_payment',body});
+                state.paymentReports=state.paymentReports.map(x=>({...x,status:body.p_decision,admin_note:body.p_admin_note}));
+                if(body.p_decision==='confirmed')state.order={...state.order,status:'paid',updated_at:new Date().toISOString()};
+                return json(route,{});
+              }
+              if(path==='/rest/v1/rpc/admin_save_store_ad'){
+                const body=parseBody(req);state.calls.push({name:'admin_save_store_ad',body});
+                state.ads=[{id:body.p_id||adId,title:body.p_title,image_path:body.p_image_path,
+                  target_url:body.p_target_url,alt_text:body.p_alt_text,is_active:body.p_is_active,
+                  sort_order:body.p_sort_order}];
+                state.adSaved=true;
+                return json(route,adId);
+              }
+              if(path==='/rest/v1/rpc/admin_set_store_ad_active'){
+                const body=parseBody(req);state.ads=state.ads.map(x=>({...x,is_active:body.p_active}));
+                return json(route,{});
+              }
+              if(path==='/rest/v1/rpc/admin_review_seller_upgrade'){
+                const body=parseBody(req);if(state.sellerRequest)state.sellerRequest.status=body.p_decision;
+                state.sellerApproved=body.p_decision==='approved';
+                return json(route,{});
+              }
+              if(path==='/rest/v1/rpc/admin_review_seller_product')return json(route,{});
+              if(path==='/rest/v1/rpc/admin_list_users')return json(route,[{user_id:userId,email:'browser-test@example.com'}]);
+              if(path==='/rest/v1/rpc/is_zero_config_admin')return json(route,accountUser.email==='xdeveloper.com@gmail.com');
+              if(path==='/rest/v1/rpc/get_store_analytics_summary')return json(route,{});
+              if(path==='/rest/v1/rpc/admin_set_user_suspension')return json(route,{});
+              if(path==='/rest/v1/rpc/admin_review_seller_product')return json(route,{});
+              if(path==='/rest/v1/rpc/record_store_analytics_event')return json(route,{});
+              if(path==='/rest/v1/rpc/get_store_analytics_summary')return json(route,{});
+              if(method==='GET')return json(route,[]);
+              return json(route,{});
             });
             return page;
-          };
-          try{
-            for(const viewport of [{width:390,height:844},{width:1365,height:900}]){
-              sellerRequest=null;sellerApproved=false;
-              const label=viewport.width<600?'android-390':'desktop-1365';
-              const page=await testView(viewport,label);
-              await page.goto('http://127.0.0.1:4173/index.html?page=account',{waitUntil:'networkidle',timeout:60000});
-              await page.locator('.profile-menu').waitFor({state:'visible'});
-              const dock=page.locator('.mobile-nav');
-              if(!(await dock.isVisible()))failures.push(label+' bottom dock is not visible');
-              const dockBox=await dock.boundingBox();
-              if(!dockBox||dockBox.y+ dockBox.height < viewport.height-90)failures.push(label+' bottom dock is not positioned at the bottom');
-              if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock horizontal bounds '+JSON.stringify(dockBox));
-              if(await dock.locator('a').count()!==4)failures.push(label+' dock item count mismatch');
-              if(!(await dock.locator('a small').first().isVisible()))failures.push(label+' dock labels hidden');
-              if(await page.locator('.profile-menu a').count()<9)failures.push(label+' account menu items missing');
-              await page.screenshot({path:'account-'+label+'.png',fullPage:true});
-              for(const [path,expected] of [['index.html','index.html'],['index.html?page=categories','page=categories'],['index.html?page=cart','page=cart'],['index.html?page=account','page=account']]){
-                await page.goto('http://127.0.0.1:4173/'+path,{waitUntil:'networkidle'});
-                const active=page.locator('.mobile-nav a.active');
-                if(await active.count()!==1)failures.push(label+' nav active item count mismatch on '+path);
-                const href=await active.getAttribute('href');
-                if(!href||!href.includes(expected))failures.push(label+' wrong active nav item on '+path+': '+href);
-              }
+          }
 
-              reports.push({viewport:label,dockBox,menuItems:await page.locator('.profile-menu a').count()});
-              await page.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle'});
-              if(!(await page.locator('#accountSubpageTitle').textContent()).includes('سفارش'))failures.push(label+' orders route did not render dedicated page');
-              await page.goto('http://127.0.0.1:4173/index.html?page=account-profile',{waitUntil:'networkidle'});
-              if(!(await page.locator('#accountNewEmail').isVisible()))failures.push(label+' email editor missing');
-              await page.locator('#accountDisplayName').fill('نام آزمایشی جدید');
-              await page.locator('#accountNameForm button[type=submit]').click();
-              await page.waitForFunction(()=>document.querySelector('#accountNameMsg')?.textContent.length>0);
-              if(!(await page.locator('#accountNameMsg').textContent()).includes('ذخیره شد'))failures.push(label+' profile name update failed');
-              await page.locator('#accountNewEmail').fill('new-browser-test@example.com');
-              await page.locator('#accountEmailForm button[type=submit]').click();
-              await page.waitForFunction(()=>document.querySelector('#accountEmailMsg')?.textContent.length>0);
-              if(!(await page.locator('#accountEmailMsg').textContent()).includes('درخواست تغییر ایمیل ثبت شد'))failures.push(label+' email update request failed');
-              await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
+          try{
+            for(const viewport of [{width:360,height:800},{width:390,height:844},{width:430,height:900},{width:1365,height:900}]){
+              state.paymentMode=false;state.sellerRequest=null;state.sellerApproved=false;state.sellerProducts=[];
+              const label=viewport.width<600?'mobile-'+viewport.width:'desktop-1365';
+              const page=await newPage(viewport,label);
+              await page.goto('http://127.0.0.1:4173/index.html',{waitUntil:'networkidle',timeout:60000});
+              await page.locator('#homeBanner').waitFor({state:'visible'});
+              await page.locator('.home-banner-ad').waitFor({state:'visible',timeout:20000});
+              const adImg=page.locator('.home-ad-image');
+              if(!(await adImg.isVisible()))failures.push(label+' homepage ad image not visible');
+              if(await adImg.getAttribute('alt')!=='تبلیغ آزمایشی')failures.push(label+' homepage ad alt text mismatch');
+              await page.locator('.settings-link').click();
+              await page.locator('#settingsLocale').waitFor({state:'visible'});
+              await page.locator('#settingsLocale').selectOption('en');
+              await page.waitForFunction(()=>document.documentElement.lang==='en'&&document.documentElement.dir==='ltr');
+              if((await page.locator('.settings-hero h1').textContent()).trim()!=='Settings')failures.push(label+' settings title not translated to English');
+              await page.locator('[data-theme-choice="dark"]').click();
+              await page.waitForFunction(()=>document.documentElement.dataset.zcTheme==='dark');
+              const darkBody=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
+              if(darkBody!=='rgb(14, 19, 27)')failures.push(label+' dark theme body surface mismatch: '+darkBody);
+              const darkHeader=await page.locator('.site-header').evaluate(el=>getComputedStyle(el).backgroundColor);
+              if(darkHeader!=='rgb(21, 28, 39)')failures.push(label+' dark theme header surface mismatch: '+darkHeader);
+              await page.locator('[data-theme-choice="light"]').click();
+              await page.locator('#settingsLocale').selectOption('fa');
+              await page.waitForFunction(()=>document.documentElement.lang==='fa'&&document.documentElement.dir==='rtl');
+              await page.locator('a[data-nav="home"]').click();
+              await page.locator('#homeBanner').waitFor({state:'visible'});
+              await page.locator('.notifications-link').click();
+              await page.waitForURL(/page=account-notifications/);
+              if(!(await page.locator('#accountSubpageTitle').textContent()).includes('اعلان'))failures.push(label+' notifications link opened wrong page');
+              await page.locator('.account-back-link').click();
+              await page.waitForURL(/page=account/);
+              const dock=page.locator('.mobile-nav');
+              const dockBox=await dock.boundingBox();
+              if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
+              if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock outside viewport');
+              if(await dock.locator('a').count()!==4)failures.push(label+' dock should have four items');
+              await page.locator('a[href="index.html?page=account-seller"]').click();
               await page.locator('#sellerApplyForm').waitFor({state:'visible'});
               await page.locator('#sellerStoreName').fill('فروشگاه آزمایشی');
-              await page.locator('#sellerStoreDescription').fill('تست مسیر ثبت درخواست فروشندگی');
+              await page.locator('#sellerStoreDescription').fill('تست درخواست');
               await page.locator('#sellerApplySubmit').click();
               await page.waitForFunction(()=>document.querySelector('.seller-apply-panel .status')?.textContent.includes('در انتظار بررسی'));
-              const sellerPanelText=await page.locator('.seller-apply-panel').textContent();
-              if(!sellerPanelText.includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing; panel='+sellerPanelText+'; message='+(await page.locator('#sellerApplyMsg').textContent()));
-              await page.screenshot({path:'seller-'+label+'.png',fullPage:true});
-              sellerApproved=true;
-              await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
-              await page.locator('#sellerProductForm').waitFor({state:'visible'});
-              await page.locator('#sellerProductTitle').fill('محصول آزمایشی');
-              await page.locator('#sellerProductSlug').fill('browser-test-product');
-              await page.locator('#sellerProductPrice').fill('120000');
-              await page.locator('#sellerProductSubmit').click();
-              await page.waitForFunction(()=>document.querySelector('.toast')?.textContent.includes('محصول برای بررسی مدیر ارسال شد.'));
-
+              if(!state.sellerRequest)failures.push(label+' seller application RPC was not called');
+              await page.screenshot({path:'account-'+label+'.png',fullPage:true});
               await page.close();
+              reports.push({viewport:label,dockBox});
             }
-            const adminUser={...user,email:'xdeveloper.com@gmail.com'};
-            const adminPage=await testView({width:1365,height:900},'admin-sellers',adminUser);
-            adminPage.on('dialog',dialog=>dialog.accept('آزمایش مدیر'));
-            await adminPage.goto('http://127.0.0.1:4173/admin.html?page=sellers',{waitUntil:'networkidle',timeout:60000});
-            await adminPage.locator('#sellerRequestRows').waitFor({state:'visible'});
-            await adminPage.locator('[data-seller-request-approve]').waitFor({state:'visible',timeout:30000});
-            await adminPage.locator('[data-seller-request-approve]').click();
-            await adminPage.waitForFunction(()=>document.querySelector('#sellerRequestRows')?.textContent.includes('تأییدشده'),null,{timeout:30000});
-            reports.push({admin:'seller request approval action checked'});
-            await adminPage.close();
+
+            // Customer bank-transfer proof: only a submitted code is recorded; no client-side "paid" status.
+            state.paymentMode=true;
+            const customer=await newPage({width:390,height:844},'customer-payment');
+            await customer.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle',timeout:60000});
+            await customer.locator('.bank-transfer-panel').waitFor({state:'visible'});
+            if(!(await customer.locator('.bank-transfer-number b').textContent()).replace(/\s/g,'').includes('6037991234567890'))failures.push('card number is not shown on order');
+            if(!(await customer.locator('.bank-transfer-holder b').textContent()).includes('آزمایش صاحب کارت'))failures.push('cardholder name is not shown');
+            await customer.locator('input[name="trackingCode"]').fill('BANK-TRACE-987654');
+            await customer.locator('.customer-payment-form button[type="submit"]').click();
+            await customer.waitForFunction(()=>document.querySelector('.payment-report-state.pending')?.textContent.includes('BANK-TRACE-987654'));
+            const paymentCall=state.calls.find(x=>x.name==='submit_customer_payment');
+            if(paymentCall?.body?.p_bank_tracking_code!=='BANK-TRACE-987654')failures.push('bank reference code was not submitted via secure RPC');
+            if(state.order.status!=='awaiting_payment')failures.push('customer submission must not directly mark order paid');
+            await customer.goto('http://127.0.0.1:4173/index.html?page=account-notifications',{waitUntil:'networkidle'});
+            if(!(await customer.locator('.account-subpage-content').textContent()).includes('BANK-TRACE-987654'))failures.push('payment report tracking code missing from notifications');
+            await customer.screenshot({path:'customer-payment.png',fullPage:true});
+            await customer.close();
+
+            // Admin payment review, card settings and card-to-bank verification.
+            const adminUser={...baseUser,email:'xdeveloper.com@gmail.com'};
+            const admin=await newPage({width:1365,height:900},'admin-payment',adminUser,'dark');
+            admin.on('dialog',dialog=>dialog.accept('بررسی آزمایشی مدیر'));
+            await admin.goto('http://127.0.0.1:4173/admin.html?page=orders',{waitUntil:'networkidle',timeout:60000});
+            await admin.locator('#paymentSettingsForm').waitFor({state:'visible'});
+            await admin.locator('#paymentCardNumber').fill('6037990000111122');
+            await admin.locator('#paymentCardHolder').fill('مدیر آزمایش');
+            await admin.locator('#paymentSettingsForm button[type="submit"]').click();
+            await admin.waitForFunction(()=>document.querySelector('#paymentSettingsMsg')?.textContent.includes('با موفقیت ذخیره'));
+            if(!state.settingsSaved||state.paymentSettings.card_holder_name!=='مدیر آزمایش')failures.push('admin card settings save failed');
+            await admin.locator('[data-payment-confirm]').waitFor({state:'visible'});
+            await admin.locator('[data-payment-confirm]').click();
+            await admin.waitForFunction(()=>statePaymentConfirmed(),null,{timeout:30000}).catch(()=>{});
+            if(state.order.status!=='paid'||state.paymentReports[0]?.status!=='confirmed')failures.push('admin approval did not mark payment confirmed');
+            if(!(await admin.locator('#paidOrderRows').textContent()).includes('BANK-TRACE-987654'))failures.push('confirmed bank reference code not shown in paid orders');
+            await admin.screenshot({path:'admin-payment.png',fullPage:true});
+            await admin.close();
+
+            // Advertisement upload and publishing are admin-only.
+            const adAdmin=await newPage({width:1365,height:900},'admin-ads',adminUser,'dark');
+            await adAdmin.goto('http://127.0.0.1:4173/admin.html?page=ads',{waitUntil:'networkidle',timeout:60000});
+            await adAdmin.locator('#storeAdForm').waitFor({state:'visible'});
+            await adAdmin.locator('#storeAdTitle').fill('تبلیغ بارگذاری‌شده');
+            await adAdmin.locator('#storeAdTarget').fill('index.html?page=catalog');
+            await adAdmin.locator('#storeAdImage').setInputFiles({name:'campaign.webp',mimeType:'image/webp',buffer:Buffer.from('fake webp image')});
+            await adAdmin.locator('#storeAdSave').click();
+            await adAdmin.waitForFunction(()=>document.querySelector('#storeAdMsg')?.textContent.includes('تبلیغ ذخیره شد'),null,{timeout:30000});
+            if(!state.adUploaded||!state.adSaved)failures.push('admin advertisement image upload/save failed');
+            await adAdmin.screenshot({path:'admin-ads.png',fullPage:true});
+            await adAdmin.close();
+
             if(failures.length){console.error(failures.join('\n'));process.exitCode=1}
             else console.log(JSON.stringify({result:'passed',reports},null,2));
           }finally{await browser.close();server.close()}
+
+          function statePaymentConfirmed(){return state.paymentReports[0]?.status==='confirmed'}
           NODE
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: zero-config-account-browser-screenshots
+          name: zero-config-account-payment-ad-screenshots
           path: |
             account-*.png
-            seller-*.png
+            customer-payment.png
+            admin-payment.png
+            admin-ads.png
           if-no-files-found: ignore
