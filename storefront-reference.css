@@ -1225,3 +1225,135 @@ html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions 
  body:has(.profile-dk) .mobile-nav a.active{background:#fff0f2!important;color:#ef4056!important}
  body:has(.profile-dk) .mobile-nav a.active .nav-icon{background:#ffe0e5!important;color:#e7354e!important}
 }
+
+
+/* Full dark theme: shared tokens plus explicit surfaces used across every route. */
+html[data-zc-theme="dark"]{color-scheme:dark;--bg:#0e131b;--line:#283241;--ink:#e7ebf2;--muted:#9ba6b7;--shadow:0 6px 24px rgba(0,0,0,.24);background:#0e131b;color:#e7ebf2}
+html[data-zc-theme="dark"] body{background:#0e131b!important;color:#e7ebf2!important}
+html[data-zc-theme="dark"] .site-header{background:#151c27!important;color:#e9edf4!important;border-bottom:1px solid #293343}
+html[data-zc-theme="dark"] .main-nav{border-color:#293343!important}
+html[data-zc-theme="dark"] .nav-inner{color:#b4bdcb!important}
+html[data-zc-theme="dark"] .searchbar,
+html[data-zc-theme="dark"] .icon-btn,
+html[data-zc-theme="dark"] .btn-light{background:#222c3a!important;color:#e6ebf3!important;border-color:#334052!important}
+html[data-zc-theme="dark"] .brand small,
+html[data-zc-theme="dark"] .muted,
+html[data-zc-theme="dark"] .product-desc,
+html[data-zc-theme="dark"] .crumb,
+html[data-zc-theme="dark"] .overview-hint{color:#a1adbd!important}
+html[data-zc-theme="dark"] :is(.panel,.product-card,.category-card,.home-category-card,.offer-product,.cart-item-card,.cart-bill,.profile-shortcuts,.profile-verification,.profile-order-summary,.account-subpage-head,.account-form-panel,.account-empty-panel,.account-order-card,.settings-card,.seller-welcome,.seller-apply-panel,.seller-products-panel,.paid-order,.help-step,.help-step-content,.profile-section){background:#171f2b!important;color:#e9edf4!important;border-color:#2b3747!important;box-shadow:0 5px 20px rgba(0,0,0,.16)!important}
+html[data-zc-theme="dark"] :is(.profile-dk,.profile-dk .profile-menu,.profile-dk .profile-menu a,.profile-dk .profile-toolbar,.profile-order-state,.profile-user,.profile-identity){background:#131a24!important;color:#e9edf4!important;border-color:#2a3544!important}
+html[data-zc-theme="dark"] .profile-dk .profile-menu-label>span:last-child,
+html[data-zc-theme="dark"] .profile-dk .profile-menu a>b,
+html[data-zc-theme="dark"] .profile-order-state small{color:#e1e6ee!important}
+html[data-zc-theme="dark"] .profile-dk .profile-menu-icon{color:#dce4ef!important}
+html[data-zc-theme="dark"] :is(input,textarea,select){background:#101722!important;color:#edf2f8!important;border-color:#344255!important}
+html[data-zc-theme="dark"] input::placeholder,
+html[data-zc-theme="dark"] textarea::placeholder{color:#79879a!important}
+html[data-zc-theme="dark"] :is(.notice,.help-note,.home-guest-card,.config-delivery,.active-config,.category-art,.product-image,.cart-item-description,.paid-order-body,.admin-table-wrap){background:#202a38!important;color:#dce4ed!important;border-color:#344255!important}
+html[data-zc-theme="dark"] :is(.admin-table th,.admin-table td){background:#171f2b!important;color:#e5eaf2!important;border-color:#303c4c!important}
+html[data-zc-theme="dark"] .admin-table tbody tr:nth-child(even){background:#1b2532!important}
+html[data-zc-theme="dark"] :is(.status,.profile-state-icon,.quick-category-icon){filter:brightness(.88) saturate(.9)}
+html[data-zc-theme="dark"] .mobile-nav{background:rgba(20,27,38,.96)!important;border-color:#354154!important;box-shadow:0 -8px 26px rgba(0,0,0,.35)!important}
+html[data-zc-theme="dark"] .mobile-nav a{color:#aeb9c9!important}
+html[data-zc-theme="dark"] .mobile-nav a.active{background:#30202a!important;color:#ff7184!important}
+html[data-zc-theme="dark"] .mobile-nav a.active .nav-icon{background:#512a37!important;color:#ff8797!important}
+html[data-zc-theme="dark"] :is(.section-title h2,.home-category-card b,.offer-product b,.product-info h3,.account-order-card b,.settings-card h2,.seller-product-row b,.account-subpage-head h1){color:#f0f3f8!important}
+html[data-zc-theme="dark"] .home-banner{background:linear-gradient(125deg,#202a3a,#303a4d)!important}
+html[data-zc-theme="dark"] .home-banner-ad{background:#121923!important}
+html[data-zc-theme="dark"] .home-ad-caption{background:#182230!important;color:#f0f3f8!important}
+html[data-zc-theme="dark"] .settings-choice{background:#111a26!important;color:#dbe4f0!important;border-color:#354255!important}
+html[data-zc-theme="dark"] .settings-choice.active{background:#292b3d!important;border-color:#e94a62!important}
+html[data-zc-theme="dark"] .account-notification-card{background:#171f2b!important;border-color:#2b3747!important;color:#edf2f8!important}
+html[data-zc-theme="dark"] .payment-report-state{background:#202a38!important;border-color:#39475a!important;color:#edf2f8!important}
+html[data-zc-theme="dark"] .bank-transfer-panel{background:#141e2b!important;border-color:#344255!important;color:#ecf2fa!important}
+html[data-zc-theme="dark"] .account-back-link,
+html[data-zc-theme="dark"] .account-subpage-head p,
+html[data-zc-theme="dark"] .settings-card p,
+html[data-zc-theme="dark"] .settings-footnote{color:#aab5c5!important}
+html[data-zc-theme="dark"] .profile-logout{background:#202a38!important;color:#edf2f8!important;border-color:#354255!important}
+html[data-zc-theme="dark"] .zc-toast{background:#232d3b!important;color:#f3f5f8!important}
+html[data-zc-theme="dark"] .zc-modal-backdrop{background:rgba(0,0,0,.72)!important}
+html[data-zc-theme="dark"] .zc-subscription-modal{background:#17202c!important;color:#ecf1f8!important;border-color:#344154!important}
+
+/* Settings, bank transfer, advertisement creative and page motion */
+.settings-page{max-width:760px}
+.settings-hero{margin:8px 0 16px;padding:22px;border-radius:20px;background:linear-gradient(130deg,#fff,#f8f9fb);border:1px solid #eceef2}
+.settings-eyebrow{font-size:9px;letter-spacing:1.2px;font-weight:800;color:#9aa0aa}
+.settings-hero h1{font-size:22px;margin:6px 0}
+.settings-hero p{font-size:12px;color:#7f8794;margin:0}
+.settings-card{background:#fff;border:1px solid #e8ebef;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(20,28,44,.035)}
+.settings-card-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.settings-card-title>span{width:39px;height:39px;border-radius:12px;background:#fff0f2;color:#ef4056;display:grid;place-items:center;font-size:19px}
+.settings-card-title h2{font-size:15px;margin:0}
+.settings-card-title p{font-size:11px;color:#858d99;margin:4px 0 0}
+.settings-choice-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.settings-choice{display:grid;justify-items:start;gap:4px;border:1px solid #e8ebef;border-radius:14px;padding:14px;background:#fff;color:#343b49;text-align:right}
+.settings-choice>span{font-size:21px;color:#ef4056}
+.settings-choice b{font-size:12px}
+.settings-choice small{font-size:10px;color:#8a919d}
+.settings-choice.active{border-color:#ef4056;background:#fff4f5;box-shadow:0 0 0 2px #ef405618}
+.settings-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid #eceef2}
+.settings-link-row span{display:grid;gap:4px}
+.settings-link-row b{font-size:12px}
+.settings-link-row small{font-size:10px;color:#8b929e}
+.settings-link-row i{font-style:normal;color:#a0a5ae;font-size:24px}
+.settings-footnote{text-align:center;color:#8b929e;font-size:10px;margin:18px 0}
+.home-banner.home-banner-ad{display:block;min-height:0;padding:0;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e8ebef;box-shadow:0 8px 28px rgba(20,28,44,.07)}
+.home-ad-link{display:block;color:inherit}
+.home-ad-image{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#f4f5f7}
+.home-ad-caption{display:flex;align-items:center;gap:12px;padding:11px 15px;background:#fff}
+.home-ad-caption small{font-size:9px;font-weight:800;color:#ef4056;border:1px solid #ffd1d8;border-radius:20px;padding:4px 8px}
+.home-ad-caption b{font-size:13px;flex:1}
+.home-ad-caption i{font-style:normal;color:#ef4056;font-size:11px;font-weight:800}
+.account-notification-card{display:flex;align-items:center;gap:12px;margin:9px 0;padding:14px;border:1px solid #e8ebef;border-radius:14px;background:#fff}
+.account-notification-icon{width:38px;height:38px;border-radius:12px;background:#fff0f2;color:#ef4056;display:grid;place-items:center;flex:none}
+.account-notification-copy{display:grid;gap:5px;min-width:0;flex:1}
+.account-notification-copy b{font-size:12px}
+.account-notification-copy small,.account-notification-copy time{font-size:10px;color:#858d99;overflow-wrap:anywhere}
+.account-notification-card>i{font-style:normal;color:#a2a8b2;font-size:20px}
+.bank-transfer-panel{margin-top:14px;padding:15px;border:1px solid #dfe5ed;border-radius:15px;background:#f8fafc}
+.bank-transfer-panel h3{margin:0 0 12px;font-size:14px}
+.bank-transfer-number,.bank-transfer-holder{display:flex;align-items:center;gap:9px;justify-content:space-between;padding:10px 0;border-top:1px solid #e4e9ef}
+.bank-transfer-number span,.bank-transfer-holder span{font-size:10px;color:#828a98}
+.bank-transfer-number b{font:800 14px/1.6 Arial,sans-serif;letter-spacing:1px;color:#242b38}
+.bank-transfer-number button{border:0;border-radius:8px;padding:7px 10px;background:#eef0f4;color:#424a59;font-size:10px}
+.bank-transfer-holder b{font-size:12px}
+.bank-transfer-panel>p{font-size:10px;color:#7d8693;line-height:1.8}
+.customer-payment-form{margin-top:12px;padding-top:12px;border-top:1px solid #e2e7ee}
+.customer-payment-form .field{margin-bottom:10px}
+.customer-payment-form>small{display:block;font-size:9px;color:#858d99;margin-top:8px}
+.payment-form-message{min-height:18px;font-size:10px}
+.payment-report-state{display:grid;gap:5px;margin:12px 0;padding:12px;border-radius:12px;background:#eef7f1;border:1px solid #d4eadb;color:#275c3c}
+.payment-report-state b{font-size:11px}
+.payment-report-state small{font-size:10px;overflow-wrap:anywhere}
+.payment-report-state.pending{background:#fff8e9;border-color:#f1dfb8;color:#79571d}
+.payment-report-state.rejected{background:#fff0f1;border-color:#f3ced2;color:#933a45}
+#app.route-leaving{opacity:.55;transform:translateY(3px);transition:opacity .1s,transform .1s}
+#app>.page{animation:zcPageEnter .26s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zcPageEnter{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+::view-transition-old(root){animation:zcViewOut .12s ease both}
+::view-transition-new(root){animation:zcViewIn .24s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zcViewOut{to{opacity:0;transform:scale(.995)}}
+@keyframes zcViewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+html[data-zc-locale="en"] body{font-family:Inter,Arial,Tahoma,sans-serif}
+html[data-zc-locale="en"] .mobile-nav small{font-size:9px}
+html[data-zc-locale="en"] .profile-dk .profile-menu-label>span:last-child,
+html[data-zc-locale="en"] .profile-user,
+html[data-zc-locale="en"] .settings-page,
+html[data-zc-locale="en"] .account-subpage{direction:ltr;text-align:left}
+html[data-zc-locale="en"] .profile-dk .profile-menu a{direction:ltr}
+html[data-zc-locale="en"] .profile-menu-label{flex-direction:row}
+@media(max-width:720px){
+ .settings-hero{padding:16px;border-radius:16px}
+ .settings-hero h1{font-size:19px}
+ .settings-card{padding:14px;border-radius:15px}
+ .settings-choice{padding:11px}
+ .home-ad-caption{padding:9px 11px;gap:8px}
+ .home-ad-caption b{font-size:11px}
+ .bank-transfer-number b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app>.page,::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ #app.route-leaving{transition:none!important}
+}
