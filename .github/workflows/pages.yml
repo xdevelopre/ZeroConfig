@@ -325,7 +325,7 @@ jobs:
             await admin.locator('#productRows').waitFor({ state: 'attached', timeout: 15000 });
             const productWidth = await admin.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
             if (productWidth.content > productWidth.viewport + 2) failures.push('Mobile products page has horizontal overflow: ' + JSON.stringify(productWidth));
-            if (await admin.locator('#productEditorDetails').isOpen()) failures.push('Product editor should start collapsed on its own page');
+            if (await admin.locator('#productEditorDetails').evaluate(el => el.open)) failures.push('Product editor should start collapsed on its own page');
             if (failures.length) throw new Error(failures.join('\\n'));
             console.log('PASS: storefront flows, customer auth, admin auth, mobile drawer open/close/backdrop/Escape/navigation, responsive review cards at 360/390/430px, users/audit/categories/products.');
             console.log('PERFORMANCE:', JSON.stringify(reports));
