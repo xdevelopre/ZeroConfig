@@ -673,6 +673,17 @@ function subscriptionOrderMarkup(item,d,o){
 async function init_account(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s),s=await session();
  const statusLabel={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
+ document.querySelectorAll('.profile-menu-toggle[data-panel]').forEach(toggle=>toggle.addEventListener('click',e=>{
+  e.preventDefault();
+  const panel=document.getElementById(toggle.dataset.panel),open=panel&&!panel.hidden;
+  document.querySelectorAll('.profile-menu-toggle[data-panel]').forEach(other=>{
+   const target=document.getElementById(other.dataset.panel);
+   if(target)target.hidden=true;
+   other.setAttribute('aria-expanded','false');
+  });
+  if(panel&&!open){panel.hidden=false;toggle.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ }));
+
  if(!s){
   $('#account').innerHTML='<div class="profile-avatar">◯</div><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
   $('#activeAccountServices').innerHTML='<div class="home-guest-card"><span><b>هنوز وارد حساب نشده‌اید</b><small>پس از ورود، سرویس‌های فعال در این بخش نمایش داده می‌شوند.</small></span><a class="btn btn-red" href="index.html?page=auth&next=account">ورود</a></div>';
@@ -683,31 +694,40 @@ async function init_account(){
  const logout=document.createElement('button');logout.id='logout';logout.className='profile-logout';logout.innerHTML='<span class="profile-menu-label"><span class="profile-menu-icon">↪</span><span>خروج از حساب</span></span><b>‹</b>';document.querySelector('.profile-menu').append(logout);
  $('#logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
  document.querySelectorAll('.profile-dk [data-coming-soon]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();toast('بخش «'+link.dataset.comingSoon+'» هنوز در ZERO Config فعال نشده است.')}));
- const nameSection=document.createElement('section');
- nameSection.className='profile-section profile-name-editor';
- nameSection.id='displayNameEditor';
- nameSection.innerHTML='<h2>نام نمایشی</h2><p class="profile-name-hint">این نام در پروفایل و بخش‌های قابل مشاهده حساب شما نمایش داده می‌شود.</p><form id="displayNameForm"><div class="field"><label for="displayNameInput">نام نمایشی جدید</label><input id="displayNameInput" type="text" maxlength="40" minlength="2" autocomplete="nickname" required value="'+escapeHtml(user.user_metadata?.display_name||'')+'" placeholder="نامی که دیگران می‌بینند"></div><button class="btn btn-red" id="saveDisplayName" type="submit">ذخیره نام نمایشی</button><p id="displayNameMessage" class="product-desc" role="status" aria-live="polite"></p></form>';
- const menu=document.querySelector('.profile-menu');
- if(menu)document.querySelector('#ordersSection')?.insertAdjacentElement('afterend',nameSection);
- const nameForm=document.querySelector('#displayNameForm');
- if(nameForm)nameForm.onsubmit=async e=>{
-  e.preventDefault();
-  const input=document.querySelector('#displayNameInput'),button=document.querySelector('#saveDisplayName'),msg=document.querySelector('#displayNameMessage');
-  const displayName=input.value.trim().replace(/\s+/g,' ');
-  if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
-  button.disabled=true;msg.textContent='در حال ذخیره نام نمایشی…';
-  try{
-   const profileResult=await supabase.from('profiles').update({display_name:displayName}).eq('id',user.id).select('id').maybeSingle();
-   if(profileResult.error)throw profileResult.error;
-   if(!profileResult.data)throw new Error('پروفایل کاربری پیدا نشد. لطفاً یک‌بار خارج و دوباره وارد شوید.');
-   const metadataResult=await supabase.auth.updateUser({data:{display_name:displayName}});
-   if(metadataResult.error)throw metadataResult.error;
-   const heading=document.querySelector('#account .profile-user b');
-   if(heading)heading.textContent=displayName;
-   msg.textContent='نام نمایشی با موفقیت ذخیره شد.';
-  }catch(err){msg.textContent='ذخیره نام انجام نشد: '+(err?.message||'خطای ارتباطی')}
-  finally{button.disabled=false}
- };
+ const accountForm=document.querySelector('#accountProfileForm');
+ if(accountForm){
+  $('#accountDisplayName').value=user.user_metadata?.display_name||'';
+  $('#accountEmail').value=user.email||'';
+  $('#accountPhone').value=user.user_metadata?.phone||'';
+  accountForm.onsubmit=async e=>{
+   e.preventDefault();
+   const button=$('#saveAccountProfile'),msg=$('#accountProfileMessage');
+   const displayName=$('#accountDisplayName').value.trim().replace(/\\s+/g,' ');
+   const email=$('#accountEmail').value.trim();
+   const phone=$('#accountPhone').value.trim();
+   const password=$('#accountPassword').value;
+   if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
+   if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){msg.textContent='ایمیل معتبر وارد کنید.';return}
+   if(password&&password.length<8){msg.textContent='رمز عبور جدید باید حداقل ۸ نویسه باشد.';return}
+   button.disabled=true;msg.textContent='در حال ذخیره تغییرات…';
+   try{
+    const authChanges={data:{...(user.user_metadata||{}),display_name:displayName,phone}};
+    if(email!==user.email)authChanges.email=email;
+    if(password)authChanges.password=password;
+    const authResult=await supabase.auth.updateUser(authChanges);
+    if(authResult.error)throw authResult.error;
+    const profileResult=await supabase.from('profiles').update({display_name:displayName}).eq('id',user.id).select('id').maybeSingle();
+    if(profileResult.error)throw profileResult.error;
+    if(!profileResult.data)throw new Error('پروفایل کاربری پیدا نشد. یک‌بار خارج و دوباره وارد شوید.');
+    const heading=document.querySelector('#account .profile-user b');
+    if(heading)heading.textContent=displayName;
+    $('#account .profile-phone').textContent=phone||'ثبت نشده';
+    $('#accountPassword').value='';
+    msg.textContent=email!==user.email?'تغییرات ذخیره شد. برای نهایی‌شدن تغییر ایمیل، پیوند تأیید ارسال‌شده به ایمیل جدید را باز کنید.':(password?'اطلاعات حساب و رمز عبور با موفقیت به‌روزرسانی شد.':'اطلاعات حساب با موفقیت به‌روزرسانی شد.');
+   }catch(err){msg.textContent='ذخیره تغییرات انجام نشد: '+(err?.message||'خطای ارتباطی')}
+   finally{button.disabled=false}
+  };
+ }
  const {data:orders,error}=await supabase.from('store_orders').select('id,tracking_code,total_minor,currency,status,payment_url,admin_note,created_at').order('created_at',{ascending:false});
  if(error){$('#orders').innerHTML='<div class="empty">خطا در دریافت سفارش‌ها: '+escapeHtml(error.message)+'</div>';$('#activeAccountServices').innerHTML='<div class="empty">اطلاعات سرویس‌ها در دسترس نیست.</div>';return}
  const currentCount=(orders||[]).filter(o=>['pending_review','accepted','awaiting_payment'].includes(o.status)).length;
