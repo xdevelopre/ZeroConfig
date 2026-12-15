@@ -705,12 +705,12 @@ async function init_account(){
   accountForm.onsubmit=async e=>{
    e.preventDefault();
    const button=$('#saveAccountProfile'),msg=$('#accountProfileMessage');
-   const displayName=$('#accountDisplayName').value.trim().replace(/\\s+/g,' ');
+   const displayName=$('#accountDisplayName').value.trim().replace(/\s+/g,' ');
    const email=$('#accountEmail').value.trim();
    const phone=$('#accountPhone').value.trim();
    const password=$('#accountPassword').value;
    if(displayName.length<2||displayName.length>40){msg.textContent='نام نمایشی باید بین ۲ تا ۴۰ نویسه باشد.';return}
-   if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){msg.textContent='ایمیل معتبر وارد کنید.';return}
+   if(!email||!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='ایمیل معتبر وارد کنید.';return}
    if(password&&password.length<8){msg.textContent='رمز عبور جدید باید حداقل ۸ نویسه باشد.';return}
    button.disabled=true;msg.textContent='در حال ذخیره تغییرات…';
    try{
