@@ -2,15 +2,13 @@
 
 Persian RTL storefront backed by an independent Supabase project.
 
-## Backend
-- Supabase project ref: `dutxglpthjdpyurycbuj`
-- Project URL: `https://dutxglpthjdpyurycbuj.supabase.co`
+- Project URL: `urycbuj.supabase.co`
 - Browser client uses only the public publishable key in `supabase-config.js`.
 - Never put a Supabase secret or service-role key in this repository.
 
 ## Database
 Schema migrations are in `supabase/migrations/`. Core tables:
-- `profiles`: customer profile created on signup.
+- `profiles`: customer profile created 
 - `services`: catalog; only active services are public.
 - `orders`: authenticated customer requests; RLS restricts customers to their own orders.
 - `admin_audit_logs`: restricted administrative event log table.
