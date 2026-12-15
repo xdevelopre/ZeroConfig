@@ -1557,3 +1557,24 @@ html[data-zc-theme="dark"] .zc-subscription-modal{background:#151c27!important;c
 .cart-heading-art{display:block;width:44px;height:44px;object-fit:contain;flex:none}
 .cart-title-brand{gap:12px}
 @media(max-width:720px){.cart-heading-art{width:39px;height:39px}}
+
+.home-banner.home-banner-ad-empty{min-height:180px;padding:0;display:grid;place-items:center;background:linear-gradient(120deg,#f8f9fb,#fff);border:1px dashed #cfd5df}
+.home-ad-placeholder{display:flex;align-items:center;justify-content:center;gap:22px;width:100%;min-height:180px;padding:22px}
+.home-ad-placeholder>img{width:80px;height:80px;object-fit:contain;opacity:.92;flex:none}
+.home-ad-placeholder>div{max-width:570px}
+.home-ad-placeholder small{display:inline-block;font-size:9px;font-weight:900;color:#ef4056;border:1px solid #ffd1d8;border-radius:20px;padding:4px 9px}
+.home-ad-placeholder h2{margin:8px 0 4px;font-size:18px;color:#303848}
+.home-ad-placeholder p{margin:0;color:#7e8795;font-size:11px;line-height:1.9}
+html[data-zc-theme="dark"] .home-banner.home-banner-ad-empty{
+ background:linear-gradient(120deg,#151c27,#1b2635)!important;
+ border-color:#46556b!important;
+}
+html[data-zc-theme="dark"] .home-ad-placeholder h2{color:#f0f3f8!important}
+html[data-zc-theme="dark"] .home-ad-placeholder p{color:#aab5c5!important}
+@media(max-width:720px){
+ .home-banner.home-banner-ad-empty{min-height:150px}
+ .home-ad-placeholder{min-height:150px;gap:13px;padding:15px}
+ .home-ad-placeholder>img{width:58px;height:58px}
+ .home-ad-placeholder h2{font-size:14px;line-height:1.7}
+ .home-ad-placeholder p{font-size:9px;line-height:1.7}
+}
