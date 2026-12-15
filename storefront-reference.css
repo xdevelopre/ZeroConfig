@@ -1319,3 +1319,6 @@ body:has(.mobile-nav) .page{padding-bottom:104px}
  body:has(.profile-dk) .mobile-nav a.active{background:#fff0f2!important;color:#ef4056!important}
  body:has(.profile-dk) .mobile-nav a.active .nav-icon{background:#ffe0e5!important;color:#e7354e!important}
 }
+
+/* Keep destination labels visible on every page and every viewport. */
+.mobile-nav a small{display:block!important;visibility:visible!important;opacity:1!important}
