@@ -117,6 +117,39 @@ jobs:
             const mobileWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
             if (mobileWidth.scroll > mobileWidth.client + 2) failures.push('Storefront home overflows horizontally on mobile');
 
+            // Full-bleed category artwork: exercise actual deployed CSS at mobile and desktop widths.
+            await home.evaluate(() => {
+              const root = document.querySelector('#homeCategories');
+              if (!root) throw new Error('Home category container is missing');
+              root.innerHTML = '<a class="home-category-card"><span class="category-art"><img src="./3c159d18-c143-45dd-b1ba-f4df96b6051c.webp" alt=""></span><span><b>Image coverage test</b><small>Full card artwork</small></span></a>';
+              const list = document.querySelector('#categoryList');
+              if (list) list.innerHTML = '<a class="category-screen-card"><div class="category-screen-copy"><h2>Image coverage test</h2><p>Full card artwork</p></div><span class="category-screen-art"><img src="./3cb3b7c7-83e4-476d-9620-84bae46edba4.webp" alt=""></span></a>';
+            });
+            for (const width of [360, 390, 430, 1365]) {
+              await home.setViewportSize({ width, height: 900 });
+              const metrics = await home.evaluate(() => {
+                const measure = cardSelector => {
+                  const card = document.querySelector(cardSelector);
+                  const img = card?.querySelector('img');
+                  if (!card || !img) return null;
+                  const a = card.getBoundingClientRect(), b = img.getBoundingClientRect();
+                  return { card: { x:a.x, y:a.y, width:a.width, height:a.height },
+                    image: { x:b.x, y:b.y, width:b.width, height:b.height },
+                    objectFit: getComputedStyle(img).objectFit, loaded: img.complete && img.naturalWidth > 0 };
+                };
+                return { home: measure('.home-category-card'), category: measure('.category-screen-card') };
+              });
+              for (const [kind, item] of Object.entries(metrics)) {
+                if (!item) { failures.push(kind + ' full-bleed image test card missing'); continue; }
+                if (!item.loaded) failures.push(kind + ' category artwork did not load');
+                if (item.objectFit !== 'cover') failures.push(kind + ' artwork object-fit is not cover');
+                if (Math.abs(item.card.x-item.image.x)>1 || Math.abs(item.card.y-item.image.y)>1 ||
+                    Math.abs(item.card.width-item.image.width)>1 || Math.abs(item.card.height-item.image.height)>1)
+                  failures.push(kind + ' image does not cover the entire card at ' + width + 'px: ' + JSON.stringify(item));
+              }
+            }
+            reports.push({ categoryArtwork: 'full-card image coverage, object-fit: cover, image loading checked at 360/390/430/1365px' });
+
             await home.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.locator('#categoryList').waitFor({ state: 'attached', timeout: 15000 });
             await home.locator('.category-screen-heading').waitFor({ state: 'visible', timeout: 10000 });
