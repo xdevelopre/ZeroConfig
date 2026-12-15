@@ -124,12 +124,13 @@ jobs:
             account.on('pageerror', e => failures.push('authenticated pageerror: ' + e.message));
             const fixture = testUser('old@example.test', { display_name: 'کاربر آزمایشی', phone: '09120000000' });
             await account.addInitScript(session => localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token', JSON.stringify(session)), fixture);
-            let authPatch = null;
+            let authPatch = null, authMethod = null;
             await account.route('**/auth/v1/**', async route => {
               const req = route.request(), url = new URL(req.url()), headers = { ...cors(req), 'content-type': 'application/json' };
               if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors(req) });
               if (url.pathname.endsWith('/user') && req.method() === 'GET') return route.fulfill({ status: 200, headers, body: JSON.stringify(fixture.user) });
-              if (url.pathname.endsWith('/user') && req.method() === 'PUT') {
+              if (url.pathname.endsWith('/user') && req.method() !== 'GET') {
+                authMethod = req.method();
                 authPatch = req.postDataJSON();
                 return route.fulfill({ status: 200, headers, body: JSON.stringify({ ...fixture.user, email: authPatch.email || fixture.user.email, user_metadata: authPatch.data || fixture.user.user_metadata }) });
               }
@@ -153,9 +154,9 @@ jobs:
             await account.locator('#accountPhone').fill('09121112233');
             await account.locator('#accountPassword').fill('NewSecurePass123');
             await account.locator('#saveAccountProfile').click();
-            await account.waitForFunction(() => { const t=document.querySelector('#accountProfileMessage')?.textContent||''; return t.includes('تغییرات ذخیره شد') || t.includes('ذخیره تغییرات انجام نشد'); });
+            await account.waitForTimeout(2500);
             const accountMessage=await account.locator('#accountProfileMessage').textContent();
-            if(!accountMessage.includes('تغییرات ذخیره شد')) failures.push('Account profile update failed: '+accountMessage);
+            if(!accountMessage.includes('تغییرات ذخیره شد')) failures.push('Account profile update failed: '+accountMessage+'; auth method='+authMethod+'; auth payload='+JSON.stringify(authPatch));
             if (!authPatch || authPatch.data?.display_name !== 'نام جدید آزمایشی' || authPatch.data?.phone !== '09121112233' || authPatch.email !== 'new@example.test' || authPatch.password !== 'NewSecurePass123') {
               failures.push('Account profile form did not send the expected Supabase auth update payload: ' + JSON.stringify(authPatch));
             }
