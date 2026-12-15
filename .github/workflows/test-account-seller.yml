@@ -280,7 +280,7 @@ jobs:
               await page.locator('[data-theme-choice="light"]').click();
               await page.locator('#settingsLocale').selectOption('fa');
               await page.waitForFunction(()=>document.documentElement.lang==='fa'&&document.documentElement.dir==='rtl');
-              await page.locator('a[data-nav="home"]').click();
+              await page.locator('.mobile-nav a[data-nav="home"]').click();
               await page.locator('#homeBanner').waitFor({state:'visible'});
               await page.locator('.notifications-link').click();
               await page.waitForURL(/page=account-notifications/,{timeout:15000});
