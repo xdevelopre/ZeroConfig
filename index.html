@@ -734,7 +734,8 @@ async function init_account_subpage(kind){
   gifts:['کارت‌های هدیه','وضعیت کارت‌ها و اعتبار هدیه'],
   messages:['پیام‌ها','راهنما و ارتباط با مدیریت'],
   notifications:['اعلان‌ها','وضعیت سفارش‌ها و گزارش‌های پرداخت'],
-  recent:['بازدیدهای اخیر','محصولاتی که اخیراً مشاهده کرده‌اید']
+  recent:['بازدیدهای اخیر','محصولاتی که اخیراً مشاهده کرده‌اید'],
+  notifications:['مرکز اعلان‌ها','رویدادهای حساب، سفارش‌ها و پرداخت‌ها']
  };
  const info=meta[kind]||['حساب کاربری','مدیریت بخش حساب'];
  title.textContent=info[0];desc.textContent=info[1];
@@ -852,6 +853,38 @@ async function init_account_subpage(kind){
   const last=requests.data?.[0];
   root.innerHTML='<div class="panel seller-apply-panel"><span class="status '+(last?.status==='approved'?'green':last?.status==='rejected'?'red':'')+'">'+(last?({pending:'در انتظار بررسی',approved:'تأییدشده',rejected:'ردشده'}[last.status]||last.status):'هنوز درخواست نداده‌ای')+'</span><h2>درخواست فعال‌سازی فروشندگی</h2><p>درخواستت برای مدیر ارسال می‌شود. پس از تأیید، امکان افزودن محصول و مشاهده آمار بازدید فعال خواهد شد.</p>'+(last?.status==='pending'?'<div class="notice">درخواست «'+escapeHtml(last.store_name)+'» در صف بررسی مدیر است.</div>':'')+(last?.admin_note?'<p class="notice">پاسخ مدیر: '+escapeHtml(last.admin_note)+'</p>':'')+(last?.status!=='pending'?'<form id="sellerApplyForm"><div class="field"><label for="sellerStoreName">نام فروشگاه</label><input id="sellerStoreName" required minlength="2" maxlength="80" value="'+escapeHtml(last?.store_name||'')+'"></div><div class="field"><label for="sellerStoreDescription">معرفی کوتاه فروشگاه</label><textarea id="sellerStoreDescription" rows="3" maxlength="1200">'+escapeHtml(last?.description||'')+'</textarea></div><button class="btn btn-red" id="sellerApplySubmit" type="submit">ارسال درخواست به مدیریت</button><p id="sellerApplyMsg" role="status"></p></form>':'')+'</div>';
   const apply=document.getElementById('sellerApplyForm');if(apply)apply.onsubmit=async e=>{e.preventDefault();const button=document.getElementById('sellerApplySubmit');button.disabled=true;try{const result=await supabase.rpc('seller_request_upgrade',{p_store_name:document.getElementById('sellerStoreName').value.trim(),p_description:document.getElementById('sellerStoreDescription').value.trim()});if(result.error)throw result.error;toast('درخواست فروشندگی برای مدیر ارسال شد.');await init_account_subpage('seller')}catch(err){msg('sellerApplyMsg','ارسال درخواست ناموفق بود: '+(err.message||'خطا'))}finally{button.disabled=false}};
+  return;
+ }
+ if(kind==='notifications'){
+  root.innerHTML='<div class="account-notifications-list"><div class="empty">در حال دریافت اعلان‌ها…</div></div>';
+  const [ordersResult,paymentsResult,sellerResult]=await Promise.all([
+   supabase.from('store_orders').select('id,tracking_code,status,admin_note,created_at,payment_url').order('created_at',{ascending:false}).limit(100),
+   supabase.from('customer_payment_submissions').select('id,order_id,bank_tracking_code,status,admin_note,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),
+   supabase.from('seller_upgrade_requests').select('id,store_name,status,admin_note,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20)
+  ]);
+  const failed=ordersResult.error||paymentsResult.error||sellerResult.error;
+  if(failed){root.innerHTML='<div class="notice">دریافت اعلان‌ها ناموفق بود: '+escapeHtml(failed.message)+'</div>';return}
+  const orderLabels={pending_review:'در انتظار بررسی',accepted:'سفارش تأیید شد',rejected:'سفارش رد شد',awaiting_payment:'در انتظار پرداخت',paid:'پرداخت ثبت شد',fulfilled:'سفارش تحویل شد'};
+  const paymentLabels={pending_review:'گزارش پرداخت در انتظار بررسی',confirmed:'پرداخت تأیید شد',rejected:'گزارش پرداخت رد شد'};
+  const sellerLabels={pending:'درخواست فروشندگی در انتظار بررسی',approved:'درخواست فروشندگی تأیید شد',rejected:'درخواست فروشندگی رد شد'};
+  const events=[];
+  (ordersResult.data||[]).forEach(o=>events.push({
+   type:'order',date:o.created_at,title:orderLabels[o.status]||'به‌روزرسانی سفارش',
+   detail:'سفارش '+(o.tracking_code||'بدون کد رهگیری')+(o.admin_note?' · '+o.admin_note:''),
+   href:'index.html?page=account-orders'
+  }));
+  (paymentsResult.data||[]).forEach(p=>events.push({
+   type:'payment',date:p.updated_at||p.created_at,title:paymentLabels[p.status]||'وضعیت گزارش پرداخت',
+   detail:'کد رهگیری بانکی: '+(p.bank_tracking_code||'ثبت نشده')+(p.admin_note?' · '+p.admin_note:''),
+   href:'index.html?page=account-orders'
+  }));
+  (sellerResult.data||[]).forEach(r=>events.push({
+   type:'seller',date:r.updated_at||r.created_at,title:sellerLabels[r.status]||'به‌روزرسانی درخواست فروشندگی',
+   detail:'فروشگاه: '+r.store_name+(r.admin_note?' · '+r.admin_note:''),
+   href:'index.html?page=account-seller'
+  }));
+  events.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  root.innerHTML=events.length?'<div class="account-notifications-list">'+events.map(n=>'<a class="account-notification-card" href="'+n.href+'"><span class="account-notification-icon '+n.type+'">'+(n.type==='payment'?'↗':n.type==='seller'?'▣':'▤')+'</span><span class="account-notification-copy"><b>'+escapeHtml(n.title)+'</b><small>'+escapeHtml(n.detail)+'</small><time>'+new Date(n.date).toLocaleString('fa-IR')+'</time></span><i>‹</i></a>').join('')+'</div>':'<div class="panel account-empty-panel"><h2>هنوز اعلانی نداری</h2><p>پس از ثبت سفارش، گزارش پرداخت یا درخواست فروشندگی، به‌روزرسانی‌های آن در همین بخش نمایش داده می‌شود.</p><a class="btn btn-light" href="index.html?page=categories">مشاهده محصولات</a></div>';
   return;
  }
  if(kind==='reviews'){
@@ -1188,6 +1221,10 @@ const zcTextTranslations=[
 ,['در انتظار تأیید','Pending approval']
 
 ,['در حال بارگذاری دسته‌ها…','Loading categories…']
+,['مرکز اعلان‌ها','Notifications center']
+,['رویدادهای حساب، سفارش‌ها و پرداخت‌ها','Account, order and payment activity']
+,['هنوز اعلانی نداری','You have no notifications yet.']
+,['پس از ثبت سفارش، گزارش پرداخت یا درخواست فروشندگی، به‌روزرسانی‌های آن در همین بخش نمایش داده می‌شود.','Updates about your orders, payment reports and seller applications will appear here.']
 ,['/ ساخت کانفیگ','/ Configuration builder']
 ,['اشتراک‌ها','Subscriptions']
 ,['نکته:','Tip:']
