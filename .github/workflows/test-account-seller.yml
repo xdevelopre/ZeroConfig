@@ -278,11 +278,18 @@ jobs:
               if(darkBody!=='rgb(14, 19, 27)')failures.push(label+' dark theme body surface mismatch: '+darkBody);
               const darkHeader=await page.locator('.site-header').evaluate(el=>getComputedStyle(el).backgroundColor);
               if(darkHeader!=='rgb(21, 28, 39)')failures.push(label+' dark theme header surface mismatch: '+darkHeader);
+              const darkSettingsCard=await page.locator('.settings-card').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+              if(darkSettingsCard!=='rgb(21, 28, 39)')failures.push(label+' settings card did not use dark surface: '+darkSettingsCard);
+              const darkSettingsText=await page.locator('.settings-hero h1').evaluate(el=>getComputedStyle(el).color);
+              if(darkSettingsText==='rgb(48, 56, 72)')failures.push(label+' settings heading retained light-theme text color');
+              await page.screenshot({path:'settings-dark-'+label+'.png',fullPage:true});
               await page.locator('[data-theme-choice="light"]').click();
               await page.locator('#settingsLocale').selectOption('fa');
               await page.waitForFunction(()=>document.documentElement.lang==='fa'&&document.documentElement.dir==='rtl');
               await page.locator('.mobile-nav a[data-nav="home"]').click();
               await page.locator('#homeBanner').waitFor({state:'visible'});
+              const pageAnimation=await page.locator('#app>.page').evaluate(el=>getComputedStyle(el).animationName);
+              if(pageAnimation!=='zcPageEnter')failures.push(label+' page transition animation is missing: '+pageAnimation);
               await page.locator('.notifications-link').click();
               await page.waitForURL(/page=account-notifications/,{timeout:15000});
               await page.locator('#accountSubpageTitle').waitFor({state:'visible',timeout:15000});
