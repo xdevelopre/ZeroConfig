@@ -266,7 +266,8 @@ jobs:
               if(!(await adImg.isVisible()))failures.push(label+' homepage ad image not visible');
               if(await adImg.getAttribute('alt')!=='تبلیغ آزمایشی')failures.push(label+' homepage ad alt text mismatch');
               await page.locator('.settings-link').click();
-              await page.locator('#settingsLocale').waitFor({state:'visible'});
+              await page.waitForURL(/page=settings/,{timeout:15000});
+              await page.locator('#settingsLocale').waitFor({state:'visible',timeout:15000});
               await page.locator('#settingsLocale').selectOption('en');
               await page.waitForFunction(()=>document.documentElement.lang==='en'&&document.documentElement.dir==='ltr');
               if((await page.locator('.settings-hero h1').textContent()).trim()!=='Settings')failures.push(label+' settings title not translated to English');
@@ -282,7 +283,8 @@ jobs:
               await page.locator('a[data-nav="home"]').click();
               await page.locator('#homeBanner').waitFor({state:'visible'});
               await page.locator('.notifications-link').click();
-              await page.waitForURL(/page=account-notifications/);
+              await page.waitForURL(/page=account-notifications/,{timeout:15000});
+              await page.locator('#accountSubpageTitle').waitFor({state:'visible',timeout:15000});
               if(!(await page.locator('#accountSubpageTitle').textContent()).includes('اعلان'))failures.push(label+' notifications link opened wrong page');
               await page.locator('.account-back-link').click();
               await page.waitForURL(/page=account/);
