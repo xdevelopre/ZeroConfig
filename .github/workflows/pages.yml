@@ -212,7 +212,14 @@ jobs:
             if (loginCalls.length !== 1 || loginCalls[0]?.password !== 'Test-password-123!') failures.push('Customer password login failed');
 
             const admin = await openPage('admin.html', 'admin', { width: 1365, height: 900 });
-            await admin.locator('#loginForm[data-auth-ready="true"]').waitFor({ state: 'attached', timeout: 30000 });
+            try {
+              await admin.locator('#loginForm[data-auth-ready="true"]').waitFor({ state: 'attached', timeout: 30000 });
+            } catch (error) {
+              const state = await admin.evaluate(() => ({ title: document.title, body: document.body.innerText.slice(0, 1200),
+                scripts: [...document.scripts].map(script => script.src || 'inline') }));
+              throw new Error('Admin boot readiness failed: ' + error.message + '; browser diagnostics=' +
+                JSON.stringify(failures.filter(item => item.startsWith('admin '))) + '; page=' + JSON.stringify(state));
+            }
             if (!(await admin.locator('#adminPassword').isVisible())) failures.push('Admin password field is missing');
             if (await admin.locator('#adminOtp, #sendAdminOtp, #verifyAdminOtp').count()) failures.push('Legacy admin OTP controls remain');
             const adminAuthCalls = [];
