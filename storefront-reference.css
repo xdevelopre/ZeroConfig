@@ -1553,3 +1553,7 @@ html[data-zc-theme="dark"] .zc-subscription-modal{background:#151c27!important;c
  .empty-with-art{min-height:180px;padding:15px}
  .bank-transfer-heading img{width:36px;height:36px}
 }
+
+.cart-heading-art{display:block;width:44px;height:44px;object-fit:contain;flex:none}
+.cart-title-brand{gap:12px}
+@media(max-width:720px){.cart-heading-art{width:39px;height:39px}}
