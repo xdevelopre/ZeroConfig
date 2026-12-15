@@ -1578,3 +1578,38 @@ html[data-zc-theme="dark"] .home-ad-placeholder p{color:#aab5c5!important}
  .home-ad-placeholder h2{font-size:14px;line-height:1.7}
  .home-ad-placeholder p{font-size:9px;line-height:1.7}
 }
+
+
+/* Dark-mode empty states and admin table placeholders */
+html[data-zc-theme="dark"] :is(.empty,.muted,.admin-table-wrap,.admin-table-wrap td){
+ background-color:#171f2b!important;
+ color:#aab8ca!important;
+ border-color:#303d4e!important;
+}
+html[data-zc-theme="dark"] .admin-table-wrap .empty,
+html[data-zc-theme="dark"] .admin-table td .empty{
+ background:#171f2b!important;color:#c3cede!important;
+ border:1px solid #303d4e!important;border-radius:10px;
+}
+html[data-zc-theme="dark"] .admin-page-head{
+ background:#0e141e!important;border-color:#2b3747!important;
+}
+html[data-zc-theme="dark"] .admin-content{
+ background:#0e141e!important;color:#e8eef6!important;
+}
+html[data-zc-theme="dark"] .admin-content .panel{
+ background:#171f2b!important;color:#e8eef6!important;
+ border-color:#2e3a4b!important;
+}
+html[data-zc-theme="dark"] .admin-content .admin-table-wrap{
+ background:#141c28!important;border-color:#2e3a4b!important;
+}
+html[data-zc-theme="dark"] .admin-content .admin-table th{
+ background:#202a38!important;color:#cdd7e5!important;
+}
+html[data-zc-theme="dark"] .admin-content .admin-table td{
+ background:#171f2b!important;color:#e6edf6!important;
+}
+html[data-zc-theme="dark"] .admin-content .admin-table tbody tr:nth-child(even) td{
+ background:#1b2634!important;
+}
