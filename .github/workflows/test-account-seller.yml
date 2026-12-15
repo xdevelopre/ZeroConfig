@@ -11,6 +11,7 @@ on:
       - "admin.html"
       - "storefront-reference.css"
       - ".github/workflows/test-account-seller.yml"
+      - "supabase/migrations/**"
   workflow_dispatch:
 
 permissions:
