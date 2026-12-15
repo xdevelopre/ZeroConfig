@@ -183,6 +183,7 @@ jobs:
                 }
                 return json(route,state.ads);
               }
+              if(path.startsWith('/storage/v1/object/public/store-ads/'))return route.fulfill({status:200,contentType:'image/webp',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync('assets/account/wallet-illustration.webp')});
               if(path.startsWith('/storage/v1/object/store-ads/')){
                 if(method==='POST'){state.adUploaded=true;return json(route,{Key:path.split('/store-ads/')[1]});}
                 if(method==='DELETE'){return json(route,{});}
