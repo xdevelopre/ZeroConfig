@@ -472,13 +472,20 @@ function categoryHomeIcon(category){
 async function init_index(){
  const supabase=await getSupabase();
  try{
-  const [p,c]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order')]);
+  const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(1).maybeSingle()]);
   if(c.error)throw c.error;
+  if(ads.error)console.warn('Advertisement unavailable:',ads.error.message);
   const categories=c.data||[];
   const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
   const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
   const banner=chosen[0],bannerNode=document.querySelector('#homeBanner');
-  if(banner&&bannerNode){
+  if(ads.data&&bannerNode){
+   const image=supabase.storage.from('store-ads').getPublicUrl(ads.data.image_path).data.publicUrl;
+   const target=String(ads.data.target_url||'index.html?page=catalog');
+   const external=/^https:\/\//i.test(target);
+   bannerNode.classList.add('home-banner-ad');
+   bannerNode.innerHTML='<a class="home-ad-link" href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ads.data.alt_text||ads.data.title)+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ads.data.title)+'</b><i>مشاهده ←</i></span></a>';
+  }else if(banner&&bannerNode){
    bannerNode.querySelector('.home-banner-copy h1').textContent=banner.title;
    bannerNode.querySelector('.home-banner-copy p').textContent=banner.short_description||'مشخصات سرویس، حجم و مدت اشتراک را بررسی کن.';
    bannerNode.querySelector('.home-banner-copy .btn').href='index.html?page=product&slug='+encodeURIComponent(banner.slug);
