@@ -1039,3 +1039,50 @@ html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions 
 }
 
 @media(max-width:720px){body:has(.profile-dk) .profile-dk .profile-menu .profile-logout{width:100%;height:59px;min-height:59px;padding:0;border:0;border-top:1px solid #ececf0;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:space-between;direction:rtl;color:#353541;font:inherit}.profile-dk .profile-menu .profile-logout .profile-menu-label{display:flex;align-items:center;gap:12px}.profile-dk .profile-menu .profile-logout .profile-menu-icon{width:27px;height:27px;display:grid;place-items:center;background:transparent;color:#24242b;font-size:19px}.profile-dk .profile-menu .profile-logout .profile-menu-label>span:last-child{font-size:12px;font-weight:700}.profile-dk .profile-menu .profile-logout>b{font-size:22px;font-weight:300;color:#a6a7ad}}
+
+/* Account page repair: explicit SVG strokes, grouped account panels, no support badge */
+.profile-dk .profile-toolbar svg,
+.profile-dk .profile-edit-link svg,
+.profile-dk .profile-shortcut-icon svg,
+.profile-dk .profile-verification svg,
+.profile-dk .profile-menu-icon svg,
+.profile-dk .profile-order-state svg{
+ fill:none!important;
+ stroke:currentColor!important;
+ stroke-width:1.75;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.profile-dk .profile-order-state svg{stroke-width:1.5}
+.profile-dk .profile-menu-section{
+ margin:0;
+ padding:0;
+ border:1px solid #ececf0;
+ border-radius:12px;
+ background:#fff;
+ overflow:hidden;
+}
+.profile-dk .profile-menu-section .profile-menu{border:0;border-radius:0;box-shadow:none}
+.profile-dk .profile-subsection{
+ padding:18px 16px;
+ border-top:1px solid #ececf0;
+ background:#fff;
+ scroll-margin-top:18px;
+}
+.profile-dk .profile-subsection .profile-section-head{margin:0 0 12px}
+.profile-dk .profile-subsection .profile-services,
+.profile-dk .profile-subsection .orders-list{margin:0}
+.profile-dk .profile-menu-section .profile-menu a:last-child{border-bottom:0}
+.profile-dk .profile-menu-section .profile-logout{border-top:1px solid #ececf0}
+.profile-floating-support{display:none!important}
+@media(max-width:720px){
+ body:has(.profile-dk) .mobile-nav{left:18px;right:18px;grid-template-columns:repeat(4,minmax(0,1fr));}
+ .profile-dk .profile-menu-section{border-radius:0;border-left:0;border-right:0}
+ .profile-dk .profile-subsection{padding:16px 0}
+ .profile-dk .profile-subsection .profile-section-head{height:auto;min-height:34px;margin-bottom:12px}
+ .profile-dk .profile-order-state svg{fill:none!important}
+}
+@media(min-width:721px){
+ .profile-dk .profile-menu-section{max-width:760px;margin:0 auto}
+ .profile-dk .profile-subsection{padding:22px}
+}
