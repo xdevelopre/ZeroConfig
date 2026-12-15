@@ -112,7 +112,7 @@ jobs:
             await page.locator('.profile-menu-section').waitFor();
             if (await page.locator('#ordersSection').count() || await page.locator('#activeAccountServicesSection').count()) failures.push('Legacy standalone order/subscription sections still exist');
             for (const id of ['accountSubscriptionsPanel', 'accountOrdersPanel', 'accountProfilePanel']) {
-              const trigger = page.locator('[data-panel="' + id + '"]').first();
+              const trigger = page.locator('.profile-menu-toggle[data-panel="' + id + '"]').first();
               await trigger.click();
               if (!(await page.locator('#' + id).isVisible())) failures.push(id + ' did not open');
               if (await page.locator('#' + id).evaluate(el => !el.closest('.profile-menu-section'))) failures.push(id + ' is outside menu list');
@@ -145,7 +145,7 @@ jobs:
             await account.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
             if (await account.locator('#zcWelcome').count()) { await account.locator('#zcWelcomeConsent').check(); await account.locator('#zcWelcomeContinue').click(); }
             await account.locator('#accountProfileForm').waitFor({ state: 'attached', timeout: 20000 });
-            await account.locator('[data-panel="accountProfilePanel"]').click();
+            await account.locator('.profile-menu-toggle[data-panel="accountProfilePanel"]').click();
             await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 10000 });
             await account.locator('#accountDisplayName').fill('نام جدید آزمایشی');
             await account.locator('#accountEmail').fill('new@example.test');
