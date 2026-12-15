@@ -229,10 +229,10 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <a href="#displayNameEditor" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
 </header>
 <section class="profile-identity" id="account"><div class="empty">در حال بررسی حساب کاربری…</div></section>
-<div class="profile-shortcuts" aria-label="میانبرهای حساب">
-<a href="index.html?page=categories"><span class="profile-shortcut-icon">◇</span><b>خرید سرویس</b><small>سرویس‌های اتصال</small></a>
-<a href="index.html?page=cart"><span class="profile-shortcut-icon">▣</span><b>سبد خرید</b><small>سفارش جدید</small></a>
-<a href="#activeAccountServices"><span class="profile-shortcut-icon">⌁</span><b>اشتراک‌ها</b><small>سرویس‌های من</small></a>
+<div class="profile-shortcuts" aria-label="خلاصه حساب">
+<a href="#orders"><b id="profileTotalOrders">—</b><span>کل سفارش‌ها</span></a>
+<a href="#activeAccountServices"><b id="profileActiveServices">—</b><span>سرویس فعال</span></a>
+<a href="#orders"><b id="profilePendingOrders">—</b><span>در انتظار بررسی</span></a>
 </div>
 <a class="profile-verification" href="#displayNameEditor"><span class="profile-verification-mark">✓</span><span><b>اطلاعات حساب کاربری</b><small>برای اصلاح نام و اطلاعات تماس، مشخصات خود را بررسی کنید.</small></span><strong>ویرایش</strong></a>
 <section class="profile-section profile-order-summary"><div class="profile-section-head"><h2>سفارش‌های من</h2><a href="#orders">مشاهده همه</a></div>
@@ -706,6 +706,7 @@ async function init_account(){
  const doneCount=(orders||[]).filter(o=>['paid','fulfilled'].includes(o.status)).length;
  const rejectedCount=(orders||[]).filter(o=>o.status==='rejected').length;
  $('#profileOrderCurrent').textContent=fa(currentCount);$('#profileOrderDone').textContent=fa(doneCount);$('#profileOrderRejected').textContent=fa(rejectedCount);
+ $('#profileTotalOrders').textContent=fa(orders.length);$('#profilePendingOrders').textContent=fa(currentCount);
  if(!orders?.length){$('#orders').innerHTML='<div class="empty">هنوز سفارشی ثبت نکرده‌اید.</div>';$('#activeAccountServices').innerHTML='<div class="home-guest-card"><span><b>هنوز اشتراک فعالی ندارید</b><small>از بخش دسته‌بندی‌ها سرویس موردنظر را انتخاب کنید.</small></span><a class="btn btn-red" href="index.html?page=categories">مشاهده سرویس‌ها</a></div>';return}
  const ids=orders.map(o=>o.id);
  const {data:items,error:itemError}=await supabase.from('store_order_items').select('id,order_id,title_snapshot,quantity,unit_price_minor,configuration').in('order_id',ids);
@@ -721,6 +722,7 @@ async function init_account(){
  const activeCards=issued.filter(x=>['active','queued'].includes(x.status)).map(d=>({item:(items||[]).find(item=>item.id===d.order_item_id),delivery:d})).filter(x=>x.item);
  const legacyCards=(items||[]).map(item=>({item,delivery:(deliveries||[]).find(d=>d.order_item_id===item.id)})).filter(x=>x.delivery&&!issued.some(d=>d.order_item_id===x.item.id));
  const allCards=[...activeCards,...legacyCards];
+ $('#profileActiveServices').textContent=fa(activeCards.length);
  $('#activeAccountServices').innerHTML=allCards.length?allCards.map(x=>activeServiceMarkup(x.item,x.delivery)).join(''):'<div class="home-guest-card"><span><b>اطلاعات اتصال در حال آماده‌سازی است</b><small>پس از ثبت کانفیگ توسط مدیریت، حجم، زمان و پینگ در این بخش نمایش داده می‌شود.</small></span></div>';
  $('#activeAccountServices').addEventListener('click',async e=>{
   const detailButton=e.target.closest('[data-open-subscription]');
