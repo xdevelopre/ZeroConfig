@@ -146,6 +146,15 @@ jobs:
               await page.locator('.seller-apply-panel .status').waitFor({state:'visible'});
               if(!(await page.locator('.seller-apply-panel').textContent()).includes('در انتظار بررسی'))failures.push(label+' seller request confirmation missing');
               await page.screenshot({path:'seller-'+label+'.png',fullPage:true});
+              sellerApproved=true;
+              await page.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
+              await page.locator('#sellerProductForm').waitFor({state:'visible'});
+              await page.locator('#sellerProductTitle').fill('محصول آزمایشی');
+              await page.locator('#sellerProductSlug').fill('browser-test-product');
+              await page.locator('#sellerProductPrice').fill('120000');
+              await page.locator('#sellerProductSubmit').click();
+              await page.locator('.seller-products-panel').waitFor({state:'visible'});
+
               await page.close();
             }
             const adminUser={...user,email:'xdeveloper.com@gmail.com'};
