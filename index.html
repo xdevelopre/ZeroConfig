@@ -308,7 +308,7 @@ const header=document.querySelector('[data-shell-header]');
 if(header)header.innerHTML='<header class="site-header"><div class="container header-main"><a class="brand" href="index.html" aria-label="ZERO Config - خانه"><img class="brand-logo-full" src="./zero-config-logo.webp" alt="ZERO Config؛ اتصال بدون مرز"></a><label class="searchbar" aria-label="جست‌وجو">'+icons.search+'<input id="globalSearch" placeholder="جست‌وجو در کانفیگ‌ها، تحریم‌شکن و پروکسی" autocomplete="off"></label><div class="header-actions"><a class="help-header-link" href="index.html?page=help" aria-label="راهنمای کامل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg><span>راهنما</span></a><a class="icon-btn cart-link" href="index.html?page=cart" aria-label="سبد خرید">'+icons.cart+'<span class="cart-count" data-cart-count>0</span></a><a class="icon-btn notifications-link" href="index.html?page=account-notifications" aria-label="اعلان‌ها">'+icons.bell+'</a><a class="icon-btn settings-link" href="index.html?page=settings" aria-label="تنظیمات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8.2l-.2.1h-3.2l-.1-.2a1.7 1.7 0 0 0-1.4-1l-.2 0-1.6-2.8.1-.2a1.7 1.7 0 0 0-.3-1.7l-.1-.2v-3.2l.2-.1a1.7 1.7 0 0 0 1-1.4l0-.2 2.8-1.6.2.1a1.7 1.7 0 0 0 1.7-.3l.2-.1h3.2l.1.2a1.7 1.7 0 0 0 1.4 1l.2 0 1.6 2.8-.1.2a1.7 1.7 0 0 0 .3 1.7l.1.2v3.2z" transform="translate(-1 -1) scale(.96)"/></svg></a></div></div><nav class="main-nav"><div class="container nav-inner"><a href="index.html" data-nav="home">'+icons.home+'<span>خانه</span></a><a href="index.html?page=categories" data-nav="categories">'+icons.grid+'<span>دسته‌بندی‌ها</span></a><a href="index.html?page=cart" data-nav="cart">'+icons.cart+'<span>سبد خرید</span></a><a href="index.html?page=account" data-nav="profile">'+icons.user+'<span>پروفایل</span></a><a href="index.html?page=builder">'+icons.sliders+'<span>ساخت کانفیگ</span></a></div></nav></header><nav class="mobile-nav" aria-label="ناوبری اصلی"><a href="index.html" data-nav="home"><span class="nav-icon">'+icons.home+'</span><small>خانه</small></a><a href="index.html?page=categories" data-nav="categories"><span class="nav-icon">'+icons.grid+'</span><small>دسته‌بندی</small></a><a href="index.html?page=cart" data-nav="cart"><span class="nav-icon">'+icons.cart+'</span><small>سبد خرید</small></a><a href="index.html?page=account" data-nav="profile"><span class="nav-icon">'+icons.user+'</span><small>پروفایل</small></a></nav>';
 saveCart(cart());
 const currentPage=new URLSearchParams(location.search).get('page')||'index';
-const activeNav=currentPage==='categories'||currentPage==='catalog'||currentPage==='product'||currentPage==='builder'?'categories':currentPage==='cart'?'cart':currentPage==='account'||currentPage.startsWith('account-')?'profile':'home';
+const activeNav=currentPage==='categories'||currentPage==='catalog'||currentPage==='product'||currentPage==='builder'?'categories':currentPage==='cart'?'cart':currentPage==='account'||currentPage.startsWith('account-')||currentPage==='settings'?'profile':'home';
 document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===activeNav));
 const gs=$('#globalSearch');
 if(gs)gs.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='index.html?page=catalog&q='+encodeURIComponent(gs.value)});
@@ -615,7 +615,7 @@ $('#message').textContent='در حال آماده‌سازی سرویس ورود
 try{
  const supabase=await getSupabase();
  const next=new URLSearchParams(location.search).get('next')||'checkout';
- const allowedNext=new Set(['checkout','account','account-orders','account-subscriptions','account-profile','account-seller','account-lists','account-reviews','account-addresses','account-gifts','account-messages','account-recent','catalog','index','cart','builder','product']);
+ const allowedNext=new Set(['checkout','account','account-orders','account-subscriptions','account-profile','account-seller','account-lists','account-reviews','account-addresses','account-gifts','account-messages','account-notifications','account-recent','catalog','index','cart','builder','product']);
  let authMode='login';
  const message=t=>{$('#message').textContent=t||''};
  const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value||'').trim());
@@ -1010,6 +1010,7 @@ function installRouteTransitions(){
   const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download'))return;
   let url;try{url=new URL(link.href,location.href)}catch{return}
   if(url.origin!==location.origin||url.pathname!==location.pathname||url.href===location.href)return;
+  if(url.hash&&url.search===location.search)return;
   event.preventDefault();
   const go=()=>{history.pushState({},'',url.pathname+url.search+url.hash);renderPage();window.scrollTo({top:0,left:0,behavior:'instant'})};
   if(document.startViewTransition)document.startViewTransition(go);
