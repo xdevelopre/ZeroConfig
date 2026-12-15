@@ -308,6 +308,7 @@ jobs:
               await page.goto('http://127.0.0.1:4173/index.html?page=cart',{waitUntil:'networkidle'});
               await page.locator('.empty-with-art img').waitFor({state:'visible'});
               if(!(await page.locator('.empty-with-art img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' empty basket illustration failed to load');
+              await page.goto('http://127.0.0.1:4173/index.html?page=account',{waitUntil:'networkidle'});
               await page.locator('a[href="index.html?page=account-seller"]').click();
               await page.locator('#sellerApplyForm').waitFor({state:'visible'});
               await page.locator('#sellerStoreName').fill('فروشگاه آزمایشی');
