@@ -153,7 +153,9 @@ jobs:
             await account.locator('#accountPhone').fill('09121112233');
             await account.locator('#accountPassword').fill('NewSecurePass123');
             await account.locator('#saveAccountProfile').click();
-            await account.waitForFunction(() => document.querySelector('#accountProfileMessage')?.textContent.includes('تغییر ایمیل'));
+            await account.waitForFunction(() => { const t=document.querySelector('#accountProfileMessage')?.textContent||''; return t.includes('تغییرات ذخیره شد') || t.includes('ذخیره تغییرات انجام نشد'); });
+            const accountMessage=await account.locator('#accountProfileMessage').textContent();
+            if(!accountMessage.includes('تغییرات ذخیره شد')) failures.push('Account profile update failed: '+accountMessage);
             if (!authPatch || authPatch.data?.display_name !== 'نام جدید آزمایشی' || authPatch.data?.phone !== '09121112233' || authPatch.email !== 'new@example.test' || authPatch.password !== 'NewSecurePass123') {
               failures.push('Account profile form did not send the expected Supabase auth update payload: ' + JSON.stringify(authPatch));
             }
