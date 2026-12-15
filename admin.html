@@ -603,6 +603,38 @@ async function loadAdsTab(){
  }).join(''):'<div class="empty">هنوز تبلیغی ثبت نشده است.</div>';
  msg('#storeAdMsg',fa(storeAds.length)+' تبلیغ ثبت شده است.',true);
 }
+const adRowsElement=$('#storeAdRows');
+adRowsElement?.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-ad-edit],button[data-ad-toggle],button[data-ad-delete]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ if(button.dataset.adEdit){
+  const ad=storeAds.find(x=>x.id===button.dataset.adEdit);
+  if(ad){
+   $('#storeAdId').value=ad.id;$('#storeAdTitle').value=ad.title;$('#storeAdTarget').value=ad.target_url;
+   $('#storeAdImagePath').value=ad.image_path;$('#storeAdAlt').value=ad.alt_text||'';
+   $('#storeAdSort').value=ad.sort_order||0;$('#storeAdActive').checked=!!ad.is_active;
+   $('#storeAdCurrentImage').textContent='تصویر فعلی: '+ad.image_path;
+   $('#storeAdForm').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  return;
+ }
+ if(button.dataset.adToggle){
+  button.disabled=true;
+  const result=await supabase.rpc('admin_set_store_ad_active',{p_id:button.dataset.adToggle,p_active:button.dataset.active==='true'});
+  if(result.error){msg('#storeAdMsg','تغییر وضعیت ناموفق بود: '+result.error.message);button.disabled=false;return}
+  await loadAdsTab();return;
+ }
+ if(button.dataset.adDelete){
+  if(!confirm('این تبلیغ حذف شود؟'))return;
+  button.disabled=true;
+  const ad=storeAds.find(x=>x.id===button.dataset.adDelete);
+  const result=await supabase.from('store_ads').delete().eq('id',button.dataset.adDelete);
+  if(result.error){msg('#storeAdMsg','حذف تبلیغ ناموفق بود: '+result.error.message);button.disabled=false;return}
+  if(ad?.image_path)await supabase.storage.from('store-ads').remove([ad.image_path]);
+  await loadAdsTab();
+ }
+});
 $('#refreshAds')?.addEventListener('click',loadAdsTab);
 $('#storeAdReset')?.addEventListener('click',resetStoreAdForm);
 $('#storeAdForm')?.addEventListener('submit',async e=>{
@@ -653,6 +685,32 @@ async function loadSellerQueue(){
  msg('#sellerProductsMsg',fa(products.length)+' محصول در صف تأیید.',true);
 }
 
+$('#sellerRequestRows')?.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-seller-request-approve],button[data-seller-request-reject]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ const id=button.dataset.sellerRequestApprove||button.dataset.sellerRequestReject;
+ const decision=button.dataset.sellerRequestApprove?'approved':'rejected';
+ if(!confirm(decision==='approved'?'درخواست فروشندگی تأیید و دسترسی فروشنده فعال شود؟':'درخواست فروشندگی رد شود؟'))return;
+ const note=prompt('یادداشت مدیر (اختیاری):','')||'';
+ button.disabled=true;
+ const result=await supabase.rpc('admin_review_seller_upgrade',{p_request_id:id,p_decision:decision,p_admin_note:note});
+ if(result.error){msg('#sellerRequestsMsg','ثبت تصمیم ناموفق بود: '+result.error.message);button.disabled=false;return}
+ msg('#sellerRequestsMsg','تصمیم مدیر ثبت شد.',true);await loadSellerQueue();
+});
+$('#sellerProductRows')?.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-seller-product-approve],button[data-seller-product-reject]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ const id=button.dataset.sellerProductApprove||button.dataset.sellerProductReject;
+ const decision=button.dataset.sellerProductApprove?'approved':'rejected';
+ if(!confirm(decision==='approved'?'محصول تأیید و در فروشگاه منتشر شود؟':'محصول رد شود؟'))return;
+ const note=prompt('یادداشت مدیر (اختیاری):','')||'';
+ button.disabled=true;
+ const result=await supabase.rpc('admin_review_seller_product',{p_product_id:id,p_decision:decision,p_admin_note:note});
+ if(result.error){msg('#sellerProductsMsg','ثبت تصمیم ناموفق بود: '+result.error.message);button.disabled=false;return}
+ msg('#sellerProductsMsg','تصمیم مدیر ثبت شد.',true);await loadSellerQueue();await loadAll();
+});
 async function loadUsers(){msg('#usersMsg','در حال دریافت فهرست کاربران…');const{data,error}=await supabase.rpc('admin_list_users',{p_search:$('#userSearch').value.trim()||null,p_limit:200});if(error){adminUsers=[];$('#userRows').innerHTML='<tr><td colspan="5">دریافت کاربران ناموفق بود.</td></tr>';msg('#usersMsg','خطا: '+error.message);return}adminUsers=data||[];renderUsers();msg('#usersMsg',fa(adminUsers.length)+' حساب در فهرست نمایش داده شد.',true)}
 function renderUsers(){const rows=adminUsers.map(u=>{const suspended=!!u.banned_until&&new Date(u.banned_until).getTime()>Date.now();const status=u.is_admin?'<span class="status green">مدیر</span>':suspended?'<span class="status red">تعلیق‌شده</span>':'<span class="status green">فعال</span>';const action=u.is_admin?'<span class="muted">محافظت‌شده</span>':suspended?'<button class="btn btn-light btn-sm" data-user-restore="'+u.user_id+'">رفع تعلیق</button>':'<button class="btn btn-light btn-sm" data-user-suspend="'+u.user_id+'">تعلیق حساب</button>';return '<tr><td><b>'+esc(u.email||'بدون ایمیل')+'</b><br><small>'+esc(u.display_name||'بدون نام نمایشی')+'</small></td><td>'+new Date(u.created_at).toLocaleDateString('fa-IR')+'</td><td>'+(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString('fa-IR'):'—')+'</td><td>'+status+'</td><td>'+action+'</td></tr>'}).join('');$('#userRows').innerHTML=rows||'<tr><td colspan="5">حسابی پیدا نشد.</td></tr>'}
 async function loadAuditLogs(){msg('#auditMsg','در حال دریافت گزارش…');const{data,error}=await supabase.from('admin_audit_logs').select('id,actor_id,action,entity,entity_id,details,created_at').order('created_at',{ascending:false}).limit(100);if(error){$('#auditRows').innerHTML='<tr><td colspan="5">گزارش در دسترس نیست.</td></tr>';msg('#auditMsg','خطا: '+error.message);return}$('#auditRows').innerHTML=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString('fa-IR')+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.entity)+'</td><td><code>'+esc(x.entity_id||'—')+'</code></td><td>'+esc(JSON.stringify(x.details||{}))+'</td></tr>').join('')||'<tr><td colspan="5">هنوز عملیاتی ثبت نشده است.</td></tr>';msg('#auditMsg',fa((data||[]).length)+' گزارش اخیر بارگیری شد.',true)}
