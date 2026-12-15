@@ -3,7 +3,7 @@ name: Test account and seller flows
 
 on:
   push:
-    branches: [feature/account-seller-dashboard]
+    branches: [feature/account-seller-dashboard, feature/account-seller-dashboard-final]
   pull_request:
     branches: [main]
     paths:
