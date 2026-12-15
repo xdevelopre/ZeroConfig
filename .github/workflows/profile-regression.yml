@@ -1,0 +1,166 @@
+name: ZERO Config profile and navigation regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "storefront-reference.css"
+      - ".github/workflows/profile-regression.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start static site
+        run: |
+          python3 -m http.server 4173 --directory . >/tmp/zero-config-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/index.html >/dev/null && exit 0; sleep 1; done
+          cat /tmp/zero-config-http.log
+          exit 1
+      - name: Test mobile and desktop navigation, account panels, and profile editing
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          const reports = [];
+          const base = 'http://127.0.0.1:4173/';
+          const testUser = (email, metadata = {}) => {
+            const now = Math.floor(Date.now() / 1000);
+            const user = {
+              id: '00000000-0000-4000-8000-000000000123',
+              aud: 'authenticated', role: 'authenticated', email,
+              email_confirmed_at: new Date().toISOString(),
+              app_metadata: { provider: 'email', providers: ['email'] },
+              user_metadata: metadata, identities: [],
+              created_at: new Date().toISOString(), updated_at: new Date().toISOString()
+            };
+            const b64 = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+            const access_token = b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({
+              iss: 'supabase', sub: user.id, aud: 'authenticated', exp: now + 3600,
+              iat: now, role: 'authenticated', email, app_metadata: user.app_metadata,
+              user_metadata: metadata, aal: 'aal1', session_id: 'profile-regression-session'
+            }) + '.test-signature';
+            return { access_token, token_type: 'bearer', expires_in: 3600,
+              expires_at: now + 3600, refresh_token: 'profile-regression-refresh', user };
+          };
+          const cors = req => ({
+            'access-control-allow-origin': '*',
+            'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+            'access-control-allow-headers': req.headers()['access-control-request-headers'] ||
+              'apikey,authorization,content-type,x-client-info,x-supabase-api-version'
+          });
+          try {
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            page.on('pageerror', e => failures.push('pageerror: ' + e.message));
+            page.on('console', m => { if (m.type() === 'error') failures.push('console: ' + m.text()); });
+            for (const [route, active] of [
+              ['index.html', 'home'],
+              ['index.html?page=categories', 'categories'],
+              ['index.html?page=cart', 'cart'],
+              ['index.html?page=account', 'profile']
+            ]) {
+              await page.goto(base + route, { waitUntil: 'domcontentloaded' });
+              const dock = page.locator('.mobile-nav');
+              await dock.waitFor({ state: 'visible', timeout: 10000 });
+              if (await dock.locator('a').count() !== 4) failures.push(route + ': dock must have exactly four destinations');
+              if (await dock.locator('a.active').getAttribute('data-nav') !== active) failures.push(route + ': wrong active destination');
+              const metrics = await page.evaluate(() => ({
+                width: document.documentElement.clientWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                dockPosition: getComputedStyle(document.querySelector('.mobile-nav')).position,
+                dockColumns: getComputedStyle(document.querySelector('.mobile-nav')).gridTemplateColumns
+              }));
+              if (metrics.scrollWidth > metrics.width + 2) failures.push(route + ': horizontal overflow ' + JSON.stringify(metrics));
+              if (metrics.dockPosition !== 'fixed') failures.push(route + ': dock is not fixed');
+            }
+            await page.setViewportSize({ width: 1365, height: 900 });
+            const desktopDock = await page.locator('.mobile-nav').evaluate(el => ({
+              visible: !!(el.getBoundingClientRect().width && el.getBoundingClientRect().height),
+              fixed: getComputedStyle(el).position === 'fixed',
+              center: Math.abs((el.getBoundingClientRect().left + el.getBoundingClientRect().right)/2 - innerWidth/2) < 3
+            }));
+            if (!desktopDock.visible || !desktopDock.fixed || !desktopDock.center) failures.push('desktop dock layout failed: ' + JSON.stringify(desktopDock));
+            await page.screenshot({ path: '/tmp/zero-config-dock-desktop.png', fullPage: true });
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            await page.locator('.profile-menu-section').waitFor();
+            if (await page.locator('#ordersSection').count() || await page.locator('#activeAccountServicesSection').count()) failures.push('Legacy standalone order/subscription sections still exist');
+            for (const id of ['accountSubscriptionsPanel', 'accountOrdersPanel', 'accountProfilePanel']) {
+              const trigger = page.locator('[data-panel="' + id + '"]').first();
+              await trigger.click();
+              if (!(await page.locator('#' + id).isVisible())) failures.push(id + ' did not open');
+              if (await page.locator('#' + id).evaluate(el => !el.closest('.profile-menu-section'))) failures.push(id + ' is outside menu list');
+            }
+            await page.screenshot({ path: '/tmp/zero-config-profile-guest.png', fullPage: true });
+            await page.close();
+
+            const account = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            account.on('pageerror', e => failures.push('authenticated pageerror: ' + e.message));
+            const fixture = testUser('old@example.test', { display_name: 'کاربر آزمایشی', phone: '09120000000' });
+            await account.addInitScript(session => localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token', JSON.stringify(session)), fixture);
+            let authPatch = null;
+            await account.route('**/auth/v1/**', async route => {
+              const req = route.request(), url = new URL(req.url()), headers = { ...cors(req), 'content-type': 'application/json' };
+              if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors(req) });
+              if (url.pathname.endsWith('/user') && req.method() === 'GET') return route.fulfill({ status: 200, headers, body: JSON.stringify(fixture.user) });
+              if (url.pathname.endsWith('/user') && req.method() === 'PUT') {
+                authPatch = req.postDataJSON();
+                return route.fulfill({ status: 200, headers, body: JSON.stringify({ ...fixture.user, email: authPatch.email || fixture.user.email, user_metadata: authPatch.data || fixture.user.user_metadata }) });
+              }
+              return route.fulfill({ status: 200, headers, body: JSON.stringify({}) });
+            });
+            await account.route('**/rest/v1/**', async route => {
+              const req = route.request(), url = new URL(req.url()), headers = { ...cors(req), 'content-type': 'application/json' };
+              if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors(req) });
+              if (url.pathname.endsWith('/store_orders')) return route.fulfill({ status: 200, headers, body: '[]' });
+              if (url.pathname.endsWith('/profiles')) return route.fulfill({ status: 200, headers, body: JSON.stringify([{ id: fixture.user.id }]) });
+              return route.fulfill({ status: 200, headers, body: '[]' });
+            });
+            await account.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            await account.locator('#accountProfileForm').waitFor({ state: 'visible', timeout: 20000 });
+            await account.locator('[data-panel="accountProfilePanel"]').click();
+            await account.locator('#accountDisplayName').fill('نام جدید آزمایشی');
+            await account.locator('#accountEmail').fill('new@example.test');
+            await account.locator('#accountPhone').fill('09121112233');
+            await account.locator('#accountPassword').fill('NewSecurePass123');
+            await account.locator('#saveAccountProfile').click();
+            await account.waitForFunction(() => document.querySelector('#accountProfileMessage')?.textContent.includes('تغییر ایمیل'));
+            if (!authPatch || authPatch.data?.display_name !== 'نام جدید آزمایشی' || authPatch.data?.phone !== '09121112233' || authPatch.email !== 'new@example.test' || authPatch.password !== 'NewSecurePass123') {
+              failures.push('Account profile form did not send the expected Supabase auth update payload: ' + JSON.stringify(authPatch));
+            }
+            if (await account.locator('#accountProfileMessage').textContent() === '') failures.push('Account profile update gave no feedback');
+            await account.screenshot({ path: '/tmp/zero-config-profile-authenticated.png', fullPage: true });
+            reports.push('mobile 390px: four-route dock navigation, fixed desktop/mobile dock, expandable in-menu panels, authenticated profile edit request');
+            await account.close();
+
+            const desktop = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+            await desktop.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            const overflow = await desktop.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
+            if (overflow.scroll > overflow.width + 2) failures.push('desktop profile overflow: ' + JSON.stringify(overflow));
+            await desktop.close();
+            const { execSync } = await import('node:child_process');
+            execSync('ls -l /tmp/zero-config-*.png');
+            console.log(JSON.stringify({ reports, failures }, null, 2));
+            if (failures.length) process.exitCode = 1;
+          } finally {
+            await browser.close();
+          }
+          NODE
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zero-config-profile-regression-screenshots
+          path: /tmp/zero-config-*.png
+          if-no-files-found: ignore
