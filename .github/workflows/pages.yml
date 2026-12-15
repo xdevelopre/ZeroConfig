@@ -246,34 +246,88 @@ jobs:
                   display_name: 'Test customer', created_at: new Date().toISOString(),
                   last_sign_in_at: null, email_confirmed_at: new Date().toISOString(), banned_until: null, is_admin: false }
               ]) });
+              if (path.endsWith('/product_reviews')) return route.fulfill({ status: 200, headers, body: JSON.stringify([
+                { id: 'browser-review-1', rating: 5, title: 'Browser test review', body: 'A long sample review to verify that customer feedback wraps inside the card and never pushes the mobile page wider than the screen.',
+                  status: 'pending', admin_reply: '', created_at: new Date().toISOString(), products: { title: 'Test product' } }
+              ]) });
               return route.fulfill({ status: 200, headers, body: '[]' });
             });
+            await admin.setViewportSize({ width: 390, height: 844 });
             await admin.locator('#adminPassword').fill('Test-password-123!');
             await admin.locator('#adminLogin').click();
             await admin.locator('#adminApp').waitFor({ state: 'visible', timeout: 20000 });
             if (adminAuthCalls.length !== 1 || adminAuthCalls[0]?.password !== 'Test-password-123!') failures.push('Admin password login did not call Supabase Auth');
+
+            // Mobile drawer: the same control must open and close; backdrop and Escape must also close it.
+            const menuToggle = admin.locator('#menuToggle');
+            if (!(await menuToggle.isVisible())) failures.push('Mobile admin menu toggle is not visible at 390px');
+            await menuToggle.click();
+            await admin.locator('#adminMenu.open').waitFor({ state: 'attached', timeout: 3000 });
+            if (await menuToggle.getAttribute('aria-expanded') !== 'true') failures.push('Menu button did not expose expanded state when opened');
+            await menuToggle.click();
+            if (await admin.locator('#adminMenu.open').count()) failures.push('Tapping menu toggle again did not close the drawer');
+            if (await menuToggle.getAttribute('aria-expanded') !== 'false') failures.push('Menu button aria-expanded was not reset after closing');
+            await menuToggle.click();
+            await admin.locator('#drawerBackdrop.open').waitFor({ state: 'attached', timeout: 3000 });
+            await admin.locator('#drawerBackdrop').click({ position: { x: 5, y: 400 } });
+            if (await admin.locator('#adminMenu.open').count()) failures.push('Tapping outside the drawer did not close it');
+            await menuToggle.click();
+            await admin.keyboard.press('Escape');
+            if (await admin.locator('#adminMenu.open').count()) failures.push('Escape did not close the mobile drawer');
+
+            // Review cards are populated with a safe fixture to exercise the exact mobile layout.
+            const reviewsLink = admin.locator('[data-tab="reviews"]');
+            await menuToggle.click();
+            await reviewsLink.click();
+            await admin.waitForURL(/admin\.html\?page=reviews/, { timeout: 15000, waitUntil: 'commit' });
+            await admin.locator('.review-card').first().waitFor({ state: 'visible', timeout: 15000 });
+            if (await admin.locator('.review-card').count() !== 1) failures.push('Review moderation card did not render the test review');
+            if (!(await admin.locator('.review-card').first().getByText('Browser test review').isVisible())) failures.push('Review title is missing on mobile');
+            if (!(await admin.locator('.review-card').first().locator('textarea').isVisible())) failures.push('Review reply field is missing on mobile');
+            if (await admin.locator('#adminMenu.open').count()) failures.push('Selecting a review page did not close the drawer');
+            for (const width of [360, 390, 430]) {
+              await admin.setViewportSize({ width, height: 844 });
+              const metrics = await admin.evaluate(() => {
+                const card = document.querySelector('.review-card');
+                const reply = card?.querySelector('textarea');
+                const box = el => {
+                  if (!el) return null;
+                  const rect = el.getBoundingClientRect();
+                  return { left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width),
+                    scroll: el.scrollWidth, client: el.clientWidth };
+                };
+                return { viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth,
+                  card: box(card), reply: box(reply),
+                  columns: getComputedStyle(document.querySelector('.review-list')).gridTemplateColumns };
+              });
+              if (metrics.page > metrics.viewport + 2) failures.push('Reviews page overflows horizontally at ' + width + 'px: ' + JSON.stringify(metrics));
+              if (metrics.card && (metrics.card.left < -1 || metrics.card.right > width + 1 || metrics.card.scroll > metrics.card.client + 2))
+                failures.push('Review card content does not fit at ' + width + 'px: ' + JSON.stringify(metrics));
+              if (metrics.reply && metrics.reply.width > metrics.card.width + 2) failures.push('Review reply field exceeds its card at ' + width + 'px');
+            }
+
+            // Navigation from the open drawer must close it and load the destination section.
+            await menuToggle.click();
             await admin.locator('[data-tab="users"]').click();
-            await admin.waitForURL(/admin\.html\?page=users/, { timeout: 15000, waitUntil: 'domcontentloaded' });
+            await admin.waitForURL(/admin\.html\?page=users/, { timeout: 15000, waitUntil: 'commit' });
             await admin.locator('#userRows').getByText('customer@example.test').waitFor({ state: 'visible', timeout: 15000 });
-            if (await admin.locator('body').getAttribute('data-admin-page') !== 'users') failures.push('Admin users page route did not activate');
-            if (await admin.locator('.admin-menu').isVisible()) failures.push('Admin navigation cards should not occupy every inner page');
-            await admin.locator('#adminBack').click();
-            await admin.waitForURL(/admin\.html\?page=overview/, { timeout: 15000, waitUntil: 'domcontentloaded' });
-            if (!(await admin.locator('.admin-menu').isVisible())) failures.push('Admin overview page navigation cards are missing');
+            if (await admin.locator('body').getAttribute('data-admin-page') !== 'users') failures.push('Admin users route did not activate');
+            if (await admin.locator('#adminMenu.open').count()) failures.push('Selecting users did not close the drawer');
+
+            await menuToggle.click();
             await admin.locator('[data-tab="security"]').click();
-            await admin.waitForURL(/admin\.html\?page=security/, { timeout: 15000, waitUntil: 'domcontentloaded' });
+            await admin.waitForURL(/admin\.html\?page=security/, { timeout: 15000, waitUntil: 'commit' });
             await admin.locator('#auditRows').waitFor({ state: 'attached', timeout: 10000 });
             await admin.goto(new URL('admin.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await admin.locator('#categoryForm').waitFor({ state: 'visible', timeout: 10000 });
             await admin.goto(new URL('admin.html?page=products', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await admin.setViewportSize({ width: 390, height: 844 });
             await admin.locator('#productRows').waitFor({ state: 'attached', timeout: 15000 });
-            if (await admin.locator('.admin-menu').isVisible()) failures.push('Inner product page unexpectedly shows the overview navigation');
-            const adminWidth = await admin.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
-            if (adminWidth.content > adminWidth.viewport + 2) failures.push('Mobile admin page has horizontal overflow: ' + JSON.stringify(adminWidth));
+            const productWidth = await admin.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+            if (productWidth.content > productWidth.viewport + 2) failures.push('Mobile products page has horizontal overflow: ' + JSON.stringify(productWidth));
             if (await admin.locator('#productEditorDetails').isOpen()) failures.push('Product editor should start collapsed on its own page');
-            if (failures.length) throw new Error(failures.join('\n'));
-            console.log('PASS: storefront home/categories/catalog/cart/profile/builder screens, mobile layout and cart controls, customer password signup/login, admin password login, protected user listing, audit view, category editor.');
+            if (failures.length) throw new Error(failures.join('\\n'));
+            console.log('PASS: storefront flows, customer auth, admin auth, mobile drawer open/close/backdrop/Escape/navigation, responsive review cards at 360/390/430px, users/audit/categories/products.');
             console.log('PERFORMANCE:', JSON.stringify(reports));
           } finally {
             await browser.close();
