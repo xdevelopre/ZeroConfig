@@ -124,6 +124,9 @@ jobs:
               if(!(await dock.isVisible()))failures.push(label+' bottom dock is not visible');
               const dockBox=await dock.boundingBox();
               if(!dockBox||dockBox.y+ dockBox.height < viewport.height-90)failures.push(label+' bottom dock is not positioned at the bottom');
+              if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock horizontal bounds '+JSON.stringify(dockBox));
+              if(await dock.locator('a').count()!==4)failures.push(label+' dock item count mismatch');
+              if(!(await dock.locator('a small').first().isVisible()))failures.push(label+' dock labels hidden');
               if(await page.locator('.profile-menu a').count()<9)failures.push(label+' account menu items missing');
               await page.screenshot({path:'account-'+label+'.png',fullPage:true});
               reports.push({viewport:label,dockBox,menuItems:await page.locator('.profile-menu a').count()});
