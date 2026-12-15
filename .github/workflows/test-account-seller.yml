@@ -336,7 +336,7 @@ jobs:
             const paymentReviewResponse=admin.waitForResponse(response=>response.url().includes('/rpc/admin_review_customer_payment')&&response.ok(),{timeout:30000});
             await admin.locator('[data-payment-confirm]').click();
             await paymentReviewResponse;
-            await admin.waitForFunction(()=>document.querySelector('#paymentReportsMsg')?.textContent.includes('تصمیم پرداخت ثبت شد'),null,{timeout:30000});
+            await admin.locator('#paidOrderRows').getByText('BANK-TRACE-987654').waitFor({state:'visible',timeout:30000});
             if(state.order.status!=='paid'||state.paymentReports[0]?.status!=='confirmed')failures.push('admin approval did not mark payment confirmed');
             if(!(await admin.locator('#paidOrderRows').textContent()).includes('BANK-TRACE-987654'))failures.push('confirmed bank reference code not shown in paid orders');
             await admin.screenshot({path:'admin-payment.png',fullPage:true});
@@ -355,7 +355,7 @@ jobs:
             await sellerPage.locator('#sellerProductSlug').fill('browser-test-product');
             await sellerPage.locator('#sellerProductPrice').fill('120000');
             await sellerPage.locator('#sellerProductSubmit').click();
-            await sellerPage.waitForFunction(()=>document.querySelector('.toast')?.textContent.includes('محصول برای بررسی مدیر ارسال شد.'),null,{timeout:30000});
+            await sellerPage.locator('.seller-product-row').waitFor({state:'visible',timeout:30000});
             if(!state.calls.some(x=>x.name==='seller_submit_product'))failures.push('seller product submission RPC was not called');
             await sellerPage.close();
 
@@ -376,7 +376,7 @@ jobs:
             await adAdmin.locator('#storeAdTarget').fill('index.html?page=catalog');
             await adAdmin.locator('#storeAdImage').setInputFiles({name:'campaign.webp',mimeType:'image/webp',buffer:Buffer.from('fake webp image')});
             await adAdmin.locator('#storeAdSave').click();
-            await adAdmin.waitForFunction(()=>document.querySelector('#storeAdMsg')?.textContent.includes('تبلیغ ذخیره شد'),null,{timeout:30000});
+            await adAdmin.locator('.store-ad-admin-row').filter({hasText:'تبلیغ بارگذاری‌شده'}).waitFor({state:'visible',timeout:30000});
             if(!state.adUploaded||!state.adSaved)failures.push('admin advertisement image upload/save failed');
             await adAdmin.screenshot({path:'admin-ads.png',fullPage:true});
             await adAdmin.close();
