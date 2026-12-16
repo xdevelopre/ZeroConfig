@@ -397,10 +397,10 @@ jobs:
             await sellerProductAdmin.locator('[data-seller-product-approve]').waitFor({state:'visible',timeout:30000});
             sellerProductAdmin.on('dialog',dialog=>dialog.accept('Reviewed'));
             const productApproveButton=sellerProductAdmin.locator('[data-seller-product-approve]');
-            if(await productApproveButton.evaluate(el=>typeof el.onclick)!=='function')failures.push('Seller product review click handler was not attached');
-            const productReviewResponse=sellerProductAdmin.waitForResponse(response=>response.url().includes('/rpc/admin_review_seller_product')&&response.ok(),{timeout:30000});
-            await sellerProductAdmin.locator('[data-seller-product-approve]').click();
-            await productReviewResponse;
+            const productReviewResponse=sellerProductAdmin.waitForResponse(response=>response.url().includes('/rpc/admin_review_seller_product'),{timeout:30000});
+            await productApproveButton.click();
+            const reviewResponse=await productReviewResponse;
+            if(!reviewResponse.ok())throw new Error('Seller product moderation RPC failed: '+reviewResponse.status()+' '+await reviewResponse.text());
             if(state.sellerProducts[0]?.review_status!=='approved')failures.push('admin did not approve seller product');
             await sellerProductAdmin.close();
 
