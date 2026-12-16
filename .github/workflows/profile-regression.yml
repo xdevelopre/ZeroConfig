@@ -183,7 +183,10 @@ jobs:
             // Authenticated profile: the three text-only status buttons must route to real order filters.
             const filterPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
             const filterUser = testUser('orders@example.test', { display_name: 'آزمایش وضعیت سفارش‌ها', phone: '09120000000' });
-            await filterPage.addInitScript(session => localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token', JSON.stringify(session)), filterUser);
+            await filterPage.addInitScript(session => {
+              localStorage.setItem('sb-dutxglpthjdpyurycbuj-auth-token', JSON.stringify(session));
+              localStorage.setItem('zc_welcome_accepted_v1', 'yes');
+            }, filterUser);
             const baseTime = new Date().toISOString();
             const statusOrders = [
               { id: '00000000-0000-4000-8000-000000000401', tracking_code: 'CURRENT-TEST', user_id: filterUser.user.id, total_minor: 120000, currency: 'IRR', status: 'awaiting_payment', created_at: baseTime, updated_at: baseTime },
