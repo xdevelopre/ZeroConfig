@@ -98,6 +98,9 @@ jobs:
             await page.waitForURL(/page=cart/);
             await page.locator('.mobile-nav [data-nav="profile"]').click();
             await page.waitForURL(/page=account/);
+            await page.locator('.profile-menu-section').waitFor({ state: 'visible', timeout: 15000 });
+            await page.locator('.mobile-nav [data-nav="profile"].active').waitFor({ state: 'visible', timeout: 15000 });
+            await page.waitForTimeout(500);
             reports.push('bottom navigation click-through');
             await page.setViewportSize({ width: 1365, height: 900 });
             await page.locator('.mobile-nav').waitFor({ state: 'visible', timeout: 15000 });
