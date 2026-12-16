@@ -1330,7 +1330,7 @@ function renderPage(){
 }
 let zcRouteTransitionPending=false;
 function zcCommitRoute(){
- const update=()=>{renderPage();window.scrollTo({top:0,left:0,behavior:'instant'})};
+ const update=()=>{renderPage();window.scrollTo(0,0)};
  if(document.startViewTransition&&!zcRouteTransitionPending&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.zcMotion!=='reduced'){
   try{
    zcRouteTransitionPending=true;
