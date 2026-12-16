@@ -315,9 +315,35 @@ const testWalletWebp=Buffer.from(fs.readFileSync('assets/account/wallet-illustra
               if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
               if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock outside viewport');
               if(await dock.locator('a').count()!==4)failures.push(label+' dock should have four items');
-              const profileImages=await page.locator('.profile-avatar-illustration,.profile-shortcut-icon img,.profile-state-icon img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0})));
-              if(profileImages.length<3||profileImages.some(x=>!x.loaded))failures.push(label+' account illustrations did not load: '+JSON.stringify(profileImages));
+              const legacySummaryCount=await page.locator('.profile-shortcuts,.profile-shortcut-icon,.profile-state-icon,.profile-order-summary').count();
+              if(legacySummaryCount!==0)failures.push(label+' old statistic/icon tiles are still rendered: '+legacySummaryCount);
+              const statusButtons=page.locator('.profile-status-actions .profile-status-action');
+              if(await statusButtons.count()!==3)failures.push(label+' profile must show exactly three order-status buttons');
+              const statusLabels=(await statusButtons.locator('span').allTextContents()).map(x=>x.trim());
+              if(statusLabels.join('|')!=='جاری|تحویل‌شده|ردشده')failures.push(label+' profile status button labels mismatch: '+statusLabels.join('|'));
+              if(await statusButtons.locator('svg,img').count()!==0)failures.push(label+' status buttons must not contain decorative icons');
               await page.screenshot({path:'account-profile-'+label+'.png',fullPage:true});
+
+              // Verify each profile status button opens the dedicated orders page with its own filter.
+              state.paymentMode=true;
+              state.order.status='awaiting_payment';
+              await page.locator('.profile-status-action.status-current').click();
+              await page.waitForURL(url=>url.searchParams.get('page')==='account-orders'&&url.searchParams.get('status')==='current',{timeout:20000});
+              await page.locator('.account-order-filters a.active').waitFor({state:'visible',timeout:20000});
+              if(!(await page.locator('.account-order-filters a.active').textContent()).includes('جاری'))failures.push(label+' current orders filter did not activate');
+              if(await page.locator('.account-order-card').count()!==1)failures.push(label+' current orders filter did not show the current order');
+
+              state.order.status='fulfilled';
+              await page.goto('http://127.0.0.1:4173/index.html?page=account-orders&status=delivered',{waitUntil:'networkidle'});
+              if(!(await page.locator('.account-order-filters a.active').textContent()).includes('تحویل‌شده'))failures.push(label+' delivered orders filter did not activate');
+              if(await page.locator('.account-order-card').count()!==1)failures.push(label+' delivered orders filter did not show the delivered order');
+
+              state.order.status='rejected';
+              await page.goto('http://127.0.0.1:4173/index.html?page=account-orders&status=rejected',{waitUntil:'networkidle'});
+              if(!(await page.locator('.account-order-filters a.active').textContent()).includes('ردشده'))failures.push(label+' rejected orders filter did not activate');
+              if(await page.locator('.account-order-card').count()!==1)failures.push(label+' rejected orders filter did not show the rejected order');
+
+              state.paymentMode=false;
               await page.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle'});
               await page.locator('.empty-with-art img').waitFor({state:'visible'});
               if(!(await page.locator('.empty-with-art img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' empty order illustration failed to load');
