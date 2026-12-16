@@ -470,15 +470,22 @@ function categoryHomeIcon(category){
  return homeIcon('layers');
 }
 async function init_index(){
+ const pageRoot=document.querySelector('.page-home');
+ if(!pageRoot)return;
+ const bannerNode=pageRoot.querySelector('#homeBanner');
+ const quickCategoriesNode=pageRoot.querySelector('#homeQuickCategories');
+ const featuredNode=pageRoot.querySelector('#featured');
+ const homeCategoriesNode=pageRoot.querySelector('#homeCategories');
  const supabase=await getSupabase();
+ if(!pageRoot.isConnected)return;
  try{
   const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(1).maybeSingle()]);
+  if(!pageRoot.isConnected)return;
   if(c.error)throw c.error;
   if(ads.error)console.warn('Advertisement unavailable:',ads.error.message);
   const categories=c.data||[];
   const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
   const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
-  const banner=chosen[0],bannerNode=document.querySelector('#homeBanner');
   if(ads.data&&bannerNode){
    const image=supabase.storage.from('store-ads').getPublicUrl(ads.data.image_path).data.publicUrl;
    const target=String(ads.data.target_url||'index.html?page=catalog');
@@ -496,13 +503,19 @@ async function init_index(){
    {label:'اقتصادی',sub:'قیمت مناسب',icon:'wallet',href:'index.html?page=catalog'},
    {label:'کانفیگ ویژه',sub:'اشتراک پرسرعت',icon:'rocket',href:categoryBySlug['internet-config']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['internet-config'].id):'index.html?page=categories'}
   ];
-  document.querySelector('#homeQuickCategories').innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><span class="quick-category-icon">'+homeIcon(x.icon)+'</span><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
-  document.querySelector('#featured').innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="offer-product-art offer-art-'+i+'"><img src="./zero-config-logo.webp" alt="ZERO Config"></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
+  if(!pageRoot.isConnected)return;
+  if(quickCategoriesNode)quickCategoriesNode.innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><span class="quick-category-icon">'+homeIcon(x.icon)+'</span><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
+  if(featuredNode)featuredNode.innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="offer-product-art offer-art-'+i+'"><img src="./zero-config-logo.webp" alt="ZERO Config"></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
   const categoryImages={'internet-config':'./3c159d18-c143-45dd-b1ba-f4df96b6051c.webp','filter-breaker':'./3cb3b7c7-83e4-476d-9620-84bae46edba4.webp','proxy':'./b961983c-a359-4044-b2f1-f02d0044a7d5.webp'};
-  document.querySelector('#homeCategories').innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'">'+(categoryImages[x.slug]?'<img loading="lazy" src="'+categoryImages[x.slug]+'" alt="">':categoryHomeIcon(x))+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
- }catch(e){console.error('Home catalog failed:',e);document.querySelector('#featured').innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد.</div>';document.querySelector('#homeCategories').innerHTML='<div class="empty">دریافت دسته‌ها ممکن نیست.</div>'}
-
+  if(homeCategoriesNode)homeCategoriesNode.innerHTML=categories.slice(0,4).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'">'+(categoryImages[x.slug]?'<img loading="lazy" src="'+categoryImages[x.slug]+'" alt="">':categoryHomeIcon(x))+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
+ }catch(e){
+  if(!pageRoot.isConnected)return;
+  console.error('Home catalog failed:',e);
+  if(featuredNode)featuredNode.innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد.</div>';
+  if(homeCategoriesNode)homeCategoriesNode.innerHTML='<div class="empty">دریافت دسته‌ها ممکن نیست.</div>';
+ }
 }
+
 async function init_categories(){
  const supabase=await getSupabase(),root=document.querySelector('#categoryList');
  try{
