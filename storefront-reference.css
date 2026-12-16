@@ -1847,3 +1847,44 @@ html[data-zc-accent] textarea:focus-visible{
 }
 
 /* Build marker: supplied account illustrations and route-render safety update, 2026-12-16 */
+
+/* Final profile shortcut override: keep the three metrics as icon-only links, not cards. */
+.profile-dk .profile-shortcuts{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;
+ margin:14px 0 18px!important;padding:4px 2px!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+.profile-dk .profile-shortcuts>a,
+.profile-dk .profile-shortcuts>a:visited{
+ min-height:0!important;height:auto!important;padding:5px 3px!important;gap:5px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important;
+}
+.profile-dk .profile-shortcuts>a:not(:last-child):after{display:none!important;content:none!important}
+.profile-dk .profile-shortcut-icon{
+ width:48px!important;height:48px!important;min-width:48px!important;
+ margin:0 0 3px!important;border:0!important;border-radius:16px!important;
+ display:grid!important;place-items:center!important;
+ background:linear-gradient(145deg,#fff0f2,#ffe0e5)!important;
+ color:var(--zc-red)!important;box-shadow:0 5px 14px rgba(30,40,55,.08)!important;
+}
+.profile-dk .profile-shortcuts>a:nth-child(2) .profile-shortcut-icon{background:linear-gradient(145deg,#fff6e8,#ffebc9)!important;color:#d98a22!important}
+.profile-dk .profile-shortcuts>a:nth-child(3) .profile-shortcut-icon{background:linear-gradient(145deg,#edf6ff,#dcecff)!important;color:#347db7!important}
+.profile-dk .profile-shortcut-icon svg{width:26px!important;height:26px!important;stroke:currentColor!important;fill:none!important}
+.profile-dk .profile-shortcut-icon img{width:32px!important;height:32px!important;object-fit:contain}
+.profile-dk .profile-shortcuts>a b{display:block!important;font-size:13px!important;line-height:1.35!important;font-weight:900!important;color:var(--zc-text,#242a33)!important}
+.profile-dk .profile-shortcuts>a>span:last-child{display:block!important;font-size:10px!important;line-height:1.5!important;font-weight:650!important;color:var(--zc-muted,#777f89)!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts{background:transparent!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a b{color:#e9edf4!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a>span:last-child{color:#aab5c5!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcut-icon{background:#252f3d!important;color:#ff8797!important;box-shadow:0 5px 16px rgba(0,0,0,.2)!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a:nth-child(2) .profile-shortcut-icon{color:#f3bd72!important}
+html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a:nth-child(3) .profile-shortcut-icon{color:#8fc5fa!important}
+@media(max-width:720px){
+ .profile-dk .profile-shortcuts{gap:7px!important;margin:11px 0 16px!important}
+ .profile-dk .profile-shortcuts>a{min-height:0!important;padding:4px 2px!important}
+ .profile-dk .profile-shortcut-icon{width:45px!important;height:45px!important;min-width:45px!important;border-radius:15px!important}
+ .profile-dk .profile-shortcuts>a b{font-size:12px!important}
+ .profile-dk .profile-shortcuts>a>span:last-child{font-size:9px!important}
+}
