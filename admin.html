@@ -714,32 +714,7 @@ async function loadSellerQueue(){
  $('#sellerProductRows').innerHTML=products.length?products.map(p=>'<tr><td>'+esc(emailFor(p.seller_id))+'</td><td><b>'+esc(p.title)+'</b><br><small>'+esc(p.slug)+'</small></td><td>'+money(p.price_minor,p.currency)+'</td><td>'+esc(p.seller_review_note||'—')+'</td><td><div class="actions"><button class="btn btn-red btn-sm" data-seller-product-approve="'+p.id+'">تأیید و انتشار</button><button class="btn btn-light btn-sm" data-seller-product-reject="'+p.id+'">رد محصول</button></div></td></tr>').join(''):'<tr><td colspan="5">محصولی در انتظار تأیید نیست.</td></tr>';
  msg('#sellerRequestsMsg',fa(requests.filter(x=>x.status==='pending').length)+' درخواست در انتظار بررسی.',true);
  msg('#sellerProductsMsg',fa(products.length)+' محصول در صف تأیید.',true);
- $('#sellerRequestRows')?.querySelectorAll('button[data-seller-request-approve],button[data-seller-request-reject]').forEach(button=>{
-  button.onclick=async event=>{
-   event.preventDefault();event.stopPropagation();
-   const id=button.dataset.sellerRequestApprove||button.dataset.sellerRequestReject;
-   const decision=button.dataset.sellerRequestApprove?'approved':'rejected';
-   if(!confirm(decision==='approved'?'درخواست فروشندگی تأیید و دسترسی فروشنده فعال شود؟':'درخواست فروشندگی رد شود؟'))return;
-   const note=prompt('یادداشت مدیر (اختیاری):','')||'';
-   button.disabled=true;
-   const result=await supabase.rpc('admin_review_seller_upgrade',{p_request_id:id,p_decision:decision,p_admin_note:note});
-   if(result.error){msg('#sellerRequestsMsg','ثبت تصمیم ناموفق بود: '+result.error.message);button.disabled=false;return}
-   msg('#sellerRequestsMsg','تصمیم مدیر ثبت شد.',true);await loadSellerQueue();
-  };
- });
- $('#sellerProductRows')?.querySelectorAll('button[data-seller-product-approve],button[data-seller-product-reject]').forEach(button=>{
-  button.onclick=async event=>{
-   event.preventDefault();event.stopPropagation();
-   const id=button.dataset.sellerProductApprove||button.dataset.sellerProductReject;
-   const decision=button.dataset.sellerProductApprove?'approved':'rejected';
-   if(!confirm(decision==='approved'?'محصول تأیید و در فروشگاه منتشر شود؟':'محصول رد شود؟'))return;
-   const note=prompt('یادداشت مدیر (اختیاری):','')||'';
-   button.disabled=true;
-   const result=await supabase.rpc('admin_review_seller_product',{p_product_id:id,p_decision:decision,p_admin_note:note});
-   if(result.error){msg('#sellerProductsMsg','ثبت تصمیم ناموفق بود: '+result.error.message);button.disabled=false;return}
-   msg('#sellerProductsMsg','تصمیم مدیر ثبت شد.',true);await loadSellerQueue();await loadAll();
-  };
- });
+
 }
 
 $('#sellerRequestRows')?.addEventListener('click',async event=>{
