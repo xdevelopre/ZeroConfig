@@ -181,6 +181,8 @@ jobs:
                   state.ads=state.ads.filter(x=>!url.searchParams.get('id')?.includes(x.id));
                   return json(route,[]);
                 }
+                const accept=req.headers()['accept']||'';
+                if(accept.includes('application/vnd.pgrst.object+json'))return json(route,state.ads.find(x=>x.is_active)||null);
                 return json(route,state.ads);
               }
               if(path.startsWith('/storage/v1/object/public/store-ads/'))return route.fulfill({status:200,contentType:'image/webp',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync('assets/account/wallet-illustration.webp')});
