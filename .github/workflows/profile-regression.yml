@@ -262,10 +262,10 @@ jobs:
             await emptyCartArt.waitFor({ state: 'visible', timeout: 20000 });
             if (await emptyCartArt.count() !== 1) failures.push('Empty cart illustration missing');
             const artState = await emptyCartArt.evaluate(svg => ({ width: svg.getBoundingClientRect().width, height: svg.getBoundingClientRect().height, viewBox: svg.getAttribute('viewBox') }));
-            if (artState.width < 60 || artState.height < 60 || artState.viewBox !== '0 0 160 128') failures.push('Empty cart illustration has invalid dimensions: ' + JSON.stringify(artState));
+            if (artState.width < 60 || artState.height < 60 || artState.viewBox !== '0 0 160 140') failures.push('Empty cart illustration has invalid dimensions: ' + JSON.stringify(artState));
             if (!(await cartPage.locator('.empty-with-art').textContent()).includes('سبد خرید شما خالی است')) failures.push('Empty cart message missing');
             await cartPage.screenshot({ path: '/tmp/zero-config-cart-empty.png', fullPage: true });
-            reports.push('empty cart: self-contained inline SVG illustration visible on mobile without external image dependencies');
+            reports.push('empty cart: gray shopping basket illustration visible on mobile; no external image dependencies');
             await cartPage.close();
 
             const { execSync } = await import('node:child_process');
