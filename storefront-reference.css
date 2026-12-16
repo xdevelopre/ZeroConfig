@@ -761,26 +761,6 @@ body{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;line-height:1.7}
 .zc-usage-empty svg{width:100%;height:130px}
 .zc-usage-empty p{font-size:10px;line-height:2;margin:0 auto;max-width:460px}
 .zc-subscription-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
-.zc-welcome-backdrop{z-index:10000;overflow:auto;align-items:center}
-.zc-welcome-card{position:relative;width:min(660px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px;border:1px solid rgba(255,255,255,.7);border-radius:26px;background:linear-gradient(145deg,#fff,#f7f8fb);color:#171b26;box-shadow:0 28px 100px rgba(0,0,0,.3)}
-.zc-welcome-tools{display:flex;gap:8px;align-items:center}
-.zc-welcome-tools button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e8eaf0;border-radius:11px;background:#fff;color:#454d59;font-size:10px}
-.zc-welcome-tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
-.zc-welcome-logo{display:block;width:86px;height:86px;object-fit:contain;margin:14px auto 5px}
-.zc-welcome-eyebrow{display:block;text-align:center;color:#e51d39;font-size:9px;font-weight:900;letter-spacing:1.3px}
-.zc-welcome-card h1{text-align:center;font-size:clamp(19px,4vw,27px);line-height:1.6;margin:8px 0}
-.zc-welcome-desc{text-align:center;color:#727987;font-size:11px;line-height:2;max-width:500px;margin:0 auto 18px}
-.zc-welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.zc-welcome-grid article{padding:14px;border:1px solid #eceef2;border-radius:15px;background:#fff}
-.zc-welcome-grid article>b{font-size:12px}
-.zc-welcome-grid ul{margin:8px 0 0;padding-inline-start:18px;color:#68717f;font-size:10px;line-height:2.2}
-.zc-welcome-grid p{font-size:10px;line-height:2.2;color:#68717f;margin:8px 0 0}
-.zc-welcome-consent{display:flex;align-items:flex-start;gap:9px;margin:17px 0;padding:12px;border-radius:12px;background:#f3f4f7;color:#596170;font-size:10px;line-height:1.9}
-.zc-welcome-consent input{margin-top:4px;accent-color:#e51d39}
-.zc-welcome-continue{width:100%;min-height:48px;border:0;border-radius:13px;background:#e51d39;color:#fff;font-size:12px;font-weight:900}
-.zc-welcome-continue:disabled{opacity:.42;cursor:not-allowed}
-.zc-welcome-continue span{margin-inline-start:8px}
-.zc-welcome-foot{display:block;text-align:center;color:#a0a6b0;font-size:8px;letter-spacing:1px;margin-top:13px}
 html[data-zc-theme="dark"]{--zc-bg:#10131a;--zc-ink:#edf0f5;--zc-muted:#a1a8b4;--zc-line:#303641;--zc-white:#1a1f29;--zc-shadow:0 7px 22px rgba(0,0,0,.24)}
 html[data-zc-theme="dark"] body{background:#10131a;color:#edf0f5}
 html[data-zc-theme="dark"] .site-header,html[data-zc-theme="dark"] .panel,html[data-zc-theme="dark"] .profile-overview,html[data-zc-theme="dark"] .profile-section,html[data-zc-theme="dark"] .profile-balance,html[data-zc-theme="dark"] .order-card,html[data-zc-theme="dark"] .order-product-card,html[data-zc-theme="dark"] .cart-item-card,html[data-zc-theme="dark"] .cart-bill,html[data-zc-theme="dark"] .coupon-card,html[data-zc-theme="dark"] .product-card,html[data-zc-theme="dark"] .category-card-large{background:#1a1f29!important;color:#edf0f5;border-color:#303641!important}
@@ -790,7 +770,7 @@ html[data-zc-theme="dark"] .quantity-stepper{background:#242a35;border-color:#39
 html[data-zc-theme="dark"] .quantity-stepper button,html[data-zc-theme="dark"] .cart-quantity .cart-remove{background:#303846;color:#f0f2f6;border-color:#414b5b}
 html[data-zc-theme="dark"] .quantity-stepper b{color:#f0f2f6}
 html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions .icon-btn{background:#242a35;color:#e9edf4;border-color:#394150}
-@media(max-width:600px){.zc-subscription-modal{padding:15px;border-radius:18px}.zc-subscription-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.zc-welcome-card{padding:18px;border-radius:20px}.zc-welcome-grid{grid-template-columns:1fr}.quantity-stepper button{width:31px;height:31px}}
+@media(max-width:600px){.zc-subscription-modal{padding:15px;border-radius:18px}.zc-subscription-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.quantity-stepper button{width:31px;height:31px}}
 
 /* Category artwork uploaded on 2026-12-15 */
 .home-category-card .category-art{overflow:hidden}
@@ -1780,10 +1760,8 @@ html[data-zc-theme="dark"] .empty,
 html[data-zc-theme="dark"] .notice{
  color:var(--zc-text)!important;
 }
-html[data-zc-theme="dark"] .zc-modal-backdrop,
-html[data-zc-theme="dark"] .zc-welcome-backdrop{background:var(--zc-overlay)!important}
+html[data-zc-theme="dark"] .zc-modal-backdrop{background:var(--zc-overlay)!important}
 html[data-zc-theme="dark"] .zc-subscription-modal,
-html[data-zc-theme="dark"] .zc-welcome-card,
 html[data-zc-theme="dark"] .delivery-dialog,
 html[data-zc-theme="dark"] .modal-card{
  background:var(--zc-surface)!important;color:var(--zc-text)!important;border-color:var(--zc-border)!important;
