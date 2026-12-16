@@ -1797,6 +1797,8 @@ html[data-zc-accent] .mobile-nav a.active,
 html[data-zc-accent] .profile-menu a:focus-visible{
  color:var(--zc-accent)!important;
 }
+html[data-zc-accent] .mobile-nav a.active{background:var(--zc-accent-soft)!important}
+html[data-zc-accent] .mobile-nav a.active .nav-icon{background:var(--zc-accent-soft)!important;color:var(--zc-accent)!important}
 html[data-zc-accent] .profile-menu a:focus-visible,
 html[data-zc-accent] input:focus-visible,
 html[data-zc-accent] select:focus-visible,
