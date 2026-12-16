@@ -1613,3 +1613,225 @@ html[data-zc-theme="dark"] .admin-content .admin-table td{
 html[data-zc-theme="dark"] .admin-content .admin-table tbody tr:nth-child(even) td{
  background:#1b2634!important;
 }
+
+
+/* ZERO Config: consistent theme tokens across every storefront route */
+:root{
+ --zc-accent:#ef4056;
+ --zc-accent-soft:rgba(239,64,86,.10);
+ --zc-page:#f5f6f8;
+ --zc-surface:#fff;
+ --zc-surface-raised:#fff;
+ --zc-text:#252b36;
+ --zc-muted:#7d8592;
+ --zc-border:#e7eaf0;
+ --zc-field:#fff;
+ --zc-overlay:rgba(10,15,25,.54);
+ --zc-elevation:0 10px 30px rgba(25,34,48,.07);
+}
+html[data-zc-theme="dark"]{
+ color-scheme:dark;
+ --zc-page:#0e131b;
+ --zc-surface:#151c27;
+ --zc-surface-raised:#1b2431;
+ --zc-text:#e8edf5;
+ --zc-muted:#a5afbe;
+ --zc-border:#2b3544;
+ --zc-field:#101722;
+ --zc-overlay:rgba(0,0,0,.72);
+ --zc-elevation:0 12px 32px rgba(0,0,0,.28);
+}
+html[data-zc-theme="dark"] body,
+html[data-zc-theme="dark"] #app,
+html[data-zc-theme="dark"] .page{
+ background-color:var(--zc-page)!important;
+ color:var(--zc-text)!important;
+}
+html[data-zc-theme="dark"] .site-header,
+html[data-zc-theme="dark"] .mobile-nav,
+html[data-zc-theme="dark"] .panel,
+html[data-zc-theme="dark"] .settings-card,
+html[data-zc-theme="dark"] .profile-toolbar,
+html[data-zc-theme="dark"] .profile-identity,
+html[data-zc-theme="dark"] .profile-shortcuts,
+html[data-zc-theme="dark"] .profile-section,
+html[data-zc-theme="dark"] .profile-menu-section,
+html[data-zc-theme="dark"] .profile-menu a,
+html[data-zc-theme="dark"] .profile-order-state,
+html[data-zc-theme="dark"] .profile-verification,
+html[data-zc-theme="dark"] .account-subpage-head,
+html[data-zc-theme="dark"] .account-form-panel,
+html[data-zc-theme="dark"] .account-empty-panel,
+html[data-zc-theme="dark"] .account-order-card,
+html[data-zc-theme="dark"] .seller-welcome,
+html[data-zc-theme="dark"] .seller-apply-panel,
+html[data-zc-theme="dark"] .seller-products-panel,
+html[data-zc-theme="dark"] .account-notification-card,
+html[data-zc-theme="dark"] .order-card,
+html[data-zc-theme="dark"] .order-product-card,
+html[data-zc-theme="dark"] .cart-item-card,
+html[data-zc-theme="dark"] .cart-bill,
+html[data-zc-theme="dark"] .coupon-card,
+html[data-zc-theme="dark"] .product-card,
+html[data-zc-theme="dark"] .category-card-large,
+html[data-zc-theme="dark"] .searchbar,
+html[data-zc-theme="dark"] .config-delivery,
+html[data-zc-theme="dark"] .help-progress,
+html[data-zc-theme="dark"] .help-step,
+html[data-zc-theme="dark"] .help-wizard-controls,
+html[data-zc-theme="dark"] .settings-choice,
+html[data-zc-theme="dark"] .settings-link-row,
+html[data-zc-theme="dark"] .bank-transfer-panel,
+html[data-zc-theme="dark"] .payment-report-state,
+html[data-zc-theme="dark"] .summary-card,
+html[data-zc-theme="dark"] .subscription-card,
+html[data-zc-theme="dark"] .review-card,
+html[data-zc-theme="dark"] .store-ad-admin-row{
+ background:var(--zc-surface)!important;
+ color:var(--zc-text)!important;
+ border-color:var(--zc-border)!important;
+ box-shadow:var(--zc-elevation);
+}
+html[data-zc-theme="dark"] .profile-menu a,
+html[data-zc-theme="dark"] .settings-link-row,
+html[data-zc-theme="dark"] .account-notification-card{
+ background:var(--zc-surface-raised)!important;
+}
+html[data-zc-theme="dark"] h1,
+html[data-zc-theme="dark"] h2,
+html[data-zc-theme="dark"] h3,
+html[data-zc-theme="dark"] h4,
+html[data-zc-theme="dark"] b,
+html[data-zc-theme="dark"] strong,
+html[data-zc-theme="dark"] label,
+html[data-zc-theme="dark"] .profile-user b,
+html[data-zc-theme="dark"] .settings-card-title h2,
+html[data-zc-theme="dark"] .settings-hero h1,
+html[data-zc-theme="dark"] .account-subpage-head h1,
+html[data-zc-theme="dark"] .account-order-card>header b,
+html[data-zc-theme="dark"] .seller-product-row b{
+ color:var(--zc-text)!important;
+}
+html[data-zc-theme="dark"] p,
+html[data-zc-theme="dark"] small,
+html[data-zc-theme="dark"] .muted,
+html[data-zc-theme="dark"] .product-desc,
+html[data-zc-theme="dark"] .settings-card-title p,
+html[data-zc-theme="dark"] .settings-footnote,
+html[data-zc-theme="dark"] .account-subpage-head p,
+html[data-zc-theme="dark"] .seller-welcome p,
+html[data-zc-theme="dark"] .seller-apply-panel>p,
+html[data-zc-theme="dark"] .seller-product-row small{
+ color:var(--zc-muted)!important;
+}
+html[data-zc-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-zc-theme="dark"] select,
+html[data-zc-theme="dark"] textarea,
+html[data-zc-theme="dark"] .searchbar input{
+ background:var(--zc-field)!important;
+ color:var(--zc-text)!important;
+ border-color:var(--zc-border)!important;
+}
+html[data-zc-theme="dark"] input::placeholder,
+html[data-zc-theme="dark"] textarea::placeholder{
+ color:#8793a4!important;opacity:1;
+}
+html[data-zc-theme="dark"] input:disabled{
+ background:#202a38!important;color:#9da8b7!important;
+}
+html[data-zc-theme="dark"] hr,
+html[data-zc-theme="dark"] .account-order-items,
+html[data-zc-theme="dark"] .seller-product-row,
+html[data-zc-theme="dark"] .profile-order-states{
+ border-color:var(--zc-border)!important;
+}
+html[data-zc-theme="dark"] .service-metrics>div,
+html[data-zc-theme="dark"] .seller-metrics>div,
+html[data-zc-theme="dark"] .metric-track,
+html[data-zc-theme="dark"] .profile-shortcuts>a,
+html[data-zc-theme="dark"] .profile-order-state{
+ background:var(--zc-surface-raised)!important;color:var(--zc-text)!important;
+}
+html[data-zc-theme="dark"] .btn-light,
+html[data-zc-theme="dark"] .btn-outline,
+html[data-zc-theme="dark"] .icon-btn,
+html[data-zc-theme="dark"] .settings-choice{
+ background:var(--zc-surface-raised)!important;color:var(--zc-text)!important;
+ border-color:var(--zc-border)!important;
+}
+html[data-zc-theme="dark"] .mobile-nav a{color:#aab4c3}
+html[data-zc-theme="dark"] .mobile-nav a.active{background:rgba(239,64,86,.15)!important;color:#ff8292!important}
+html[data-zc-theme="dark"] .mobile-nav a.active .nav-icon{background:rgba(239,64,86,.2)!important;color:#ff8292!important}
+html[data-zc-theme="dark"] table,
+html[data-zc-theme="dark"] th,
+html[data-zc-theme="dark"] td{
+ color:var(--zc-text)!important;border-color:var(--zc-border)!important;
+}
+html[data-zc-theme="dark"] th{background:#202a38!important}
+html[data-zc-theme="dark"] .empty,
+html[data-zc-theme="dark"] .notice{
+ color:var(--zc-text)!important;
+}
+html[data-zc-theme="dark"] .zc-modal-backdrop,
+html[data-zc-theme="dark"] .zc-welcome-backdrop{background:var(--zc-overlay)!important}
+html[data-zc-theme="dark"] .zc-subscription-modal,
+html[data-zc-theme="dark"] .zc-welcome-card,
+html[data-zc-theme="dark"] .delivery-dialog,
+html[data-zc-theme="dark"] .modal-card{
+ background:var(--zc-surface)!important;color:var(--zc-text)!important;border-color:var(--zc-border)!important;
+}
+html[data-zc-theme="dark"] .zc-subscription-modal pre,
+html[data-zc-theme="dark"] .config-delivery pre{
+ background:#0b111a!important;color:#dfe7f2!important;border-color:var(--zc-border)!important;
+}
+html[data-zc-accent="rose"]{--zc-accent:#ef4056;--zc-accent-soft:rgba(239,64,86,.12)}
+html[data-zc-accent="violet"]{--zc-accent:#8255d6;--zc-accent-soft:rgba(130,85,214,.12)}
+html[data-zc-accent="blue"]{--zc-accent:#3478d4;--zc-accent-soft:rgba(52,120,212,.12)}
+html[data-zc-accent="green"]{--zc-accent:#21966b;--zc-accent-soft:rgba(33,150,107,.12)}
+html[data-zc-accent="amber"]{--zc-accent:#c88719;--zc-accent-soft:rgba(200,135,25,.12)}
+html[data-zc-accent] .btn-red,
+html[data-zc-accent] .settings-choice.active{
+ background:var(--zc-accent)!important;border-color:var(--zc-accent)!important;
+}
+html[data-zc-accent] .mobile-nav a.active,
+html[data-zc-accent] .profile-menu a:focus-visible{
+ color:var(--zc-accent)!important;
+}
+html[data-zc-accent] .profile-menu a:focus-visible,
+html[data-zc-accent] input:focus-visible,
+html[data-zc-accent] select:focus-visible,
+html[data-zc-accent] textarea:focus-visible{
+ outline-color:var(--zc-accent)!important;
+}
+.settings-motion-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--zc-border);border-radius:14px;background:var(--zc-surface)}
+.settings-motion-row input{width:20px;height:20px;accent-color:var(--zc-accent);flex:none}
+.settings-motion-row span{display:grid;gap:4px}
+.settings-motion-row b{font-size:13px}
+.settings-motion-row small{font-size:10px;color:var(--zc-muted)}
+.settings-choice.active{box-shadow:0 0 0 2px var(--zc-accent) inset}
+#app>.page{animation:zcPageEnter .26s cubic-bezier(.2,.72,.24,1) both}
+@keyframes zcPageEnter{
+ from{opacity:0;transform:translate3d(0,10px,0);filter:blur(2px)}
+ to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+::view-transition-old(root){animation:zcViewOld .16s ease both}
+::view-transition-new(root){animation:zcViewNew .24s cubic-bezier(.2,.72,.24,1) both}
+@keyframes zcViewOld{to{opacity:0;transform:translateY(-4px)}}
+@keyframes zcViewNew{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.home-banner-ad{overflow:hidden;border-radius:20px}
+.home-ad-link{display:block;position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:16/9;background:#f0f1f3}
+.home-ad-image{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center}
+.home-ad-caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.66));color:#fff}
+.home-ad-caption small,.home-ad-caption b,.home-ad-caption i{color:#fff}
+.empty-with-art img,.account-empty-art-panel img{display:block;width:min(100%,240px);max-height:210px;object-fit:contain;margin:0 auto 12px}
+.profile-avatar-illustration{object-fit:contain}
+@media(max-width:600px){
+ .home-banner-ad{border-radius:15px}
+ .home-ad-caption{padding:7px 10px;gap:7px}
+ .home-ad-caption b{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce),html[data-zc-motion="reduced"]{
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ #app>.page{animation:none!important}
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
