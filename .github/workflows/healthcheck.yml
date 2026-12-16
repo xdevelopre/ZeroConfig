@@ -35,7 +35,9 @@ jobs:
             const home = await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 60000 });
             if (!home || home.status() >= 400) failures.push('Storefront HTTP status: ' + (home?.status() ?? 'no response'));
             await page.waitForSelector('#app', { timeout: 20000 });
+            if (await page.locator('#zcWelcome').count()) failures.push('Welcome overlay must not be shown');
             await page.goto(base + 'index.html?page=auth', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            if (await page.locator('#zcWelcome').count()) failures.push('Welcome overlay must not block authentication');
             await page.waitForSelector('#authForm', { timeout: 20000 });
             await page.waitForSelector('#authForm[data-auth-ready="true"]', { timeout: 30000 });
             const fields = await page.evaluate(() => ({
