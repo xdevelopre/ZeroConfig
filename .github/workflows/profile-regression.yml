@@ -253,6 +253,21 @@ jobs:
             const overflow = await desktop.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
             if (overflow.scroll > overflow.width + 2) failures.push('desktop profile overflow: ' + JSON.stringify(overflow));
             await desktop.close();
+
+            const cartPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            await cartPage.addInitScript(() => localStorage.setItem('zc_cart', '[]'));
+            cartPage.on('pageerror', e => failures.push('empty cart pageerror: ' + e.message));
+            await cartPage.goto(base + 'index.html?page=cart', { waitUntil: 'domcontentloaded' });
+            const emptyCartArt = cartPage.locator('.empty-with-art .cart-empty-illustration');
+            await emptyCartArt.waitFor({ state: 'visible', timeout: 20000 });
+            if (await emptyCartArt.count() !== 1) failures.push('Empty cart illustration missing');
+            const artState = await emptyCartArt.evaluate(svg => ({ width: svg.getBoundingClientRect().width, height: svg.getBoundingClientRect().height, viewBox: svg.getAttribute('viewBox') }));
+            if (artState.width < 60 || artState.height < 60 || artState.viewBox !== '0 0 160 128') failures.push('Empty cart illustration has invalid dimensions: ' + JSON.stringify(artState));
+            if (!(await cartPage.locator('.empty-with-art').textContent()).includes('سبد خرید شما خالی است')) failures.push('Empty cart message missing');
+            await cartPage.screenshot({ path: '/tmp/zero-config-cart-empty.png', fullPage: true });
+            reports.push('empty cart: self-contained inline SVG illustration visible on mobile without external image dependencies');
+            await cartPage.close();
+
             const { execSync } = await import('node:child_process');
             execSync('ls -l /tmp/zero-config-*.png');
             console.log(JSON.stringify({ reports, failures }, null, 2));

@@ -2039,3 +2039,14 @@ html[data-zc-theme="dark"] .profile-dk .profile-status-action img{
 @media(prefers-reduced-motion:reduce){
  .profile-dk .profile-status-action{transition:none!important}
 }
+/* Cart empty-state artwork is inline SVG: no external image decoding or broken-image placeholder. */
+.empty-with-art .cart-empty-illustration{
+ display:block;width:min(144px,52%);height:116px;flex:none;
+ margin:0 auto 2px;overflow:visible;
+}
+html[data-zc-theme="dark"] .empty-with-art .cart-empty-illustration{
+ filter:drop-shadow(0 8px 18px rgba(0,0,0,.22));
+}
+@media(prefers-reduced-motion:reduce){
+ .empty-with-art .cart-empty-illustration{transition:none!important}
+}
