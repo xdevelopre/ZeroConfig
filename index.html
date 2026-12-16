@@ -1328,6 +1328,19 @@ function renderPage(){
  const runner=runners[page]||(accountKinds[page]?()=>init_account_subpage(accountKinds[page]):null);
  Promise.resolve().then(()=>runner?runner():init_index()).catch(e=>{console.error(e);const root=document.querySelector('.page');if(root){const n=document.createElement('p');n.className='notice';n.setAttribute('role','alert');n.textContent='بارگذاری این بخش با خطا روبه‌رو شد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';root.prepend(n)}});
 }
+let zcRouteTransitionPending=false;
+function zcCommitRoute(){
+ const update=()=>{renderPage();window.scrollTo({top:0,left:0,behavior:'instant'})};
+ if(document.startViewTransition&&!zcRouteTransitionPending&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.zcMotion!=='reduced'){
+  try{
+   zcRouteTransitionPending=true;
+   const transition=document.startViewTransition(update);
+   Promise.resolve(transition.finished).catch(()=>{}).finally(()=>{zcRouteTransitionPending=false});
+   return;
+  }catch(error){zcRouteTransitionPending=false;console.debug('View transition fallback:',error?.message||error)}
+ }
+ update();
+}
 function installRouteTransitions(){
  document.addEventListener('click',event=>{
   const target=event.target instanceof Element?event.target:null;
@@ -1341,13 +1354,9 @@ function installRouteTransitions(){
   event.preventDefault();
   try{history.pushState({},'',url.pathname+url.search+url.hash)}
   catch{location.assign(url.href);return}
-  const update=()=>{renderPage();window.scrollTo(0,0)};
-  if(document.startViewTransition&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(update)}else{update()}
+  zcCommitRoute();
  },true);
- window.addEventListener('popstate',()=>{
-  const update=()=>{renderPage();window.scrollTo(0,0)};
-  if(document.startViewTransition&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(update)}else{update()}
- });
+ window.addEventListener('popstate',zcCommitRoute);
 }
 zcInstallInteractions();
 installRouteTransitions();
