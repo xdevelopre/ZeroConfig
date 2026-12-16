@@ -495,7 +495,7 @@ async function init_index(){
     const label='تبلیغ '+(index+1)+' از '+activeAds.length+': '+String(ad.title||'');
     return '<a class="home-ad-link home-ad-slide'+(index===0?' is-active':'')+'" data-home-ad-slide href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+escapeHtml(label)+'" aria-hidden="'+(index===0?'false':'true')+'" tabindex="'+(index===0?'0':'-1')+'"><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ad.alt_text||ad.title)+'" loading="'+(index===0?'eager':'lazy')+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ad.title)+'</b><i>مشاهده ←</i></span></a>';
    }).join('');
-   const dotMarkup=activeAds.length>1?'<div class="home-ad-dots" role="tablist" aria-label="انتخاب تبلیغ">'+activeAds.map((ad,index)=>'<button class="home-ad-dot'+(index===0?' is-active':'')+'" type="button" role="tab" data-home-ad-index="'+index+'" aria-label="نمایش تبلیغ '+(index+1)+'" aria-selected="'+(index===0?'true':'false')+'"></button>').join('')+'</div>':'';
+   const dotMarkup=activeAds.length>1?'<div class="home-ad-dots" role="group" aria-label="انتخاب تبلیغ">'+activeAds.map((ad,index)=>'<button class="home-ad-dot'+(index===0?' is-active':'')+'" type="button" data-home-ad-index="'+index+'" aria-label="نمایش تبلیغ '+(index+1)+'" aria-pressed="'+(index===0?'true':'false')+'"></button>').join('')+'</div>':'';
    bannerNode.classList.add('home-banner-ad');
    bannerNode.classList.remove('home-banner-ad-empty');
    bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+dotMarkup+'</div>';
@@ -515,7 +515,7 @@ async function init_index(){
     dotNodes.forEach((dot,index)=>{
      const active=index===activeIndex;
      dot.classList.toggle('is-active',active);
-     dot.setAttribute('aria-selected',String(active));
+     dot.setAttribute('aria-pressed',String(active));
     });
    };
    const restartRotation=()=>{
