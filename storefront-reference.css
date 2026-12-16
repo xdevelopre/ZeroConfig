@@ -1840,3 +1840,5 @@ html[data-zc-accent] textarea:focus-visible{
  #app>.page{animation:none!important}
  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* Build marker: supplied account illustrations and route-render safety update, 2026-12-16 */
