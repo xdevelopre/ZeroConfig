@@ -1686,7 +1686,10 @@ html[data-zc-theme="dark"] .payment-report-state,
 html[data-zc-theme="dark"] .summary-card,
 html[data-zc-theme="dark"] .subscription-card,
 html[data-zc-theme="dark"] .review-card,
-html[data-zc-theme="dark"] .store-ad-admin-row{
+html[data-zc-theme="dark"] .store-ad-admin-row,
+html[data-zc-theme="dark"] .home-banner-ad,
+html[data-zc-theme="dark"] .home-ad-placeholder,
+html[data-zc-theme="dark"] .home-ad-link{
  background:var(--zc-surface)!important;
  color:var(--zc-text)!important;
  border-color:var(--zc-border)!important;
