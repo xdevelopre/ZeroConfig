@@ -903,13 +903,18 @@ html[data-zc-theme="dark"] .icon-btn,html[data-zc-theme="dark"] .header-actions 
 .profile-identity .profile-phone{color:#626b78}
 .profile-identity .profile-vip{background:#eaf7ef;color:#198553}
 .profile-edit-link{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f4f5f7;color:#4f5967;font-size:16px}
-.profile-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
-.profile-shortcuts>a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 5px;background:#fff;border:1px solid #eceef1;border-radius:13px;text-align:center}
-.profile-shortcut-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fff0f2;color:var(--zc-red);font-size:19px;margin-bottom:3px}
-.profile-shortcuts>a:nth-child(2) .profile-shortcut-icon{background:#fff5e7;color:#d98a22}
-.profile-shortcuts>a:nth-child(3) .profile-shortcut-icon{background:#eaf5ff;color:#347db7}
-.profile-shortcuts b{font-size:10px;font-weight:900}
-.profile-shortcuts small{font-size:8px;color:var(--zc-muted)}
+/* Compact profile quick actions: three icon shortcuts, without the old summary cards. */
+.profile-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 17px;padding:4px 2px}
+.profile-shortcuts>a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 3px;background:transparent;border:0;border-radius:12px;text-align:center;transition:transform .2s ease,opacity .2s ease}
+.profile-shortcuts>a:active{transform:scale(.96)}
+.profile-shortcut-icon{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0f2,#ffe0e5);color:var(--zc-red);font-size:19px;margin-bottom:2px;box-shadow:0 5px 14px rgba(30,40,55,.07)}
+.profile-shortcut-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile-shortcut-icon img{width:31px;height:31px;object-fit:contain}
+.profile-shortcuts>a:nth-child(2) .profile-shortcut-icon{background:linear-gradient(145deg,#fff6e8,#ffebc9);color:#d98a22}
+.profile-shortcuts>a:nth-child(3) .profile-shortcut-icon{background:linear-gradient(145deg,#edf6ff,#dcecff);color:#347db7}
+.profile-shortcuts b{font-size:12px;font-weight:900;line-height:1.4;color:var(--zc-text)}
+.profile-shortcuts>a>span:last-child{font-size:10px;color:var(--zc-muted);line-height:1.5}
+@media(prefers-reduced-motion:reduce){.profile-shortcuts>a{transition:none}}
 .profile-verification{display:flex;align-items:center;gap:11px;padding:13px 14px;margin:12px 0 19px;background:#fff5e8;border:1px solid #f5e1c4;border-radius:13px;color:#684a23}
 .profile-verification-mark{width:35px;height:35px;display:grid;place-items:center;flex:none;border-radius:50%;background:#ffe5bd;color:#b8791b;font-weight:900}
 .profile-verification span:nth-child(2){min-width:0;flex:1}
