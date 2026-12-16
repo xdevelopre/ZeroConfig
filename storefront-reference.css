@@ -1807,8 +1807,8 @@ html[data-zc-accent] textarea:focus-visible{
 @keyframes zcViewOld{to{opacity:0;transform:translateY(-4px)}}
 @keyframes zcViewNew{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .home-banner-ad{overflow:hidden;border-radius:20px}
-.home-ad-link{display:block;position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:16/9;background:#f0f1f3}
-.home-ad-image{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center}
+.home-ad-link{display:block;position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:16/6;background:#f0f1f3}
+.home-ad-image{display:block;width:100%;height:100%;aspect-ratio:16/6;object-fit:contain;object-position:center}
 .home-ad-caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.66));color:#fff}
 .home-ad-caption small,.home-ad-caption b,.home-ad-caption i{color:#fff}
 .empty-with-art img,.account-empty-art-panel img{display:block;width:min(100%,240px);max-height:210px;object-fit:contain;margin:0 auto 12px}
