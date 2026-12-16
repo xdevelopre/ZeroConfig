@@ -198,7 +198,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  .config-delivery pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 }
 @media(max-width:360px){.category-grid,.product-grid{grid-template-columns:1fr}.category-card-large{min-height:100px;flex-direction:row;align-items:center}.category-card-large .category-icon{width:46px;height:46px;flex-basis:46px}}
-.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=11"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
+.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=12"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <section class="home-banner" id="homeBanner"><div class="home-banner-copy"><span class="home-banner-kicker">ZERO CONFIG</span><h1>اتصال سریع و پایدار</h1><p>سرویس مورد نیازت را انتخاب کن و جزئیات آن را ببین.</p><a class="btn" href="index.html?page=categories">مشاهده و خرید ←</a></div><span class="home-banner-art home-banner-illustration" aria-hidden="true"></span></section>
 <section class="home-section quick-section"><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
@@ -479,19 +479,63 @@ async function init_index(){
  const supabase=await getSupabase();
  if(!pageRoot.isConnected)return;
  try{
-  const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(1).maybeSingle()]);
+  const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text,sort_order').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(10)]);
   if(!pageRoot.isConnected)return;
   if(c.error)throw c.error;
   if(ads.error)console.warn('Advertisement unavailable:',ads.error.message);
   const categories=c.data||[];
   const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
   const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
-  if(ads.data&&bannerNode){
-   const image=supabase.storage.from('store-ads').getPublicUrl(ads.data.image_path).data.publicUrl;
-   const target=String(ads.data.target_url||'index.html?page=catalog');
-   const external=/^https:\/\//i.test(target);
+  const activeAds=ads.data||[];
+  if(activeAds.length&&bannerNode){
+   const slideMarkup=activeAds.map((ad,index)=>{
+    const image=supabase.storage.from('store-ads').getPublicUrl(ad.image_path).data.publicUrl;
+    const target=String(ad.target_url||'index.html?page=catalog');
+    const external=/^https:\/\//i.test(target);
+    const label='تبلیغ '+(index+1)+' از '+activeAds.length+': '+String(ad.title||'');
+    return '<a class="home-ad-link home-ad-slide'+(index===0?' is-active':'')+'" data-home-ad-slide href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+escapeHtml(label)+'" aria-hidden="'+(index===0?'false':'true')+'" tabindex="'+(index===0?'0':'-1')+'"><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ad.alt_text||ad.title)+'" loading="'+(index===0?'eager':'lazy')+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ad.title)+'</b><i>مشاهده ←</i></span></a>';
+   }).join('');
+   const dotMarkup=activeAds.length>1?'<div class="home-ad-dots" role="tablist" aria-label="انتخاب تبلیغ">'+activeAds.map((ad,index)=>'<button class="home-ad-dot'+(index===0?' is-active':'')+'" type="button" role="tab" data-home-ad-index="'+index+'" aria-label="نمایش تبلیغ '+(index+1)+'" aria-selected="'+(index===0?'true':'false')+'"></button>').join('')+'</div>':'';
    bannerNode.classList.add('home-banner-ad');
-   bannerNode.innerHTML='<a class="home-ad-link" href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ads.data.alt_text||ads.data.title)+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ads.data.title)+'</b><i>مشاهده ←</i></span></a>';
+   bannerNode.classList.remove('home-banner-ad-empty');
+   bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+dotMarkup+'</div>';
+   const slideNodes=[...bannerNode.querySelectorAll('[data-home-ad-slide]')];
+   const dotNodes=[...bannerNode.querySelectorAll('[data-home-ad-index]')];
+   let activeIndex=0;
+   let rotationTimer=null;
+   const activateAd=(nextIndex)=>{
+    if(!bannerNode.isConnected||!slideNodes.length)return;
+    activeIndex=(nextIndex+slideNodes.length)%slideNodes.length;
+    slideNodes.forEach((slide,index)=>{
+     const active=index===activeIndex;
+     slide.classList.toggle('is-active',active);
+     slide.setAttribute('aria-hidden',String(!active));
+     slide.tabIndex=active?0:-1;
+    });
+    dotNodes.forEach((dot,index)=>{
+     const active=index===activeIndex;
+     dot.classList.toggle('is-active',active);
+     dot.setAttribute('aria-selected',String(active));
+    });
+   };
+   const restartRotation=()=>{
+    if(rotationTimer!==null)window.clearInterval(rotationTimer);
+    rotationTimer=null;
+    if(slideNodes.length<2)return;
+    rotationTimer=window.setInterval(()=>{
+     if(!bannerNode.isConnected){
+      window.clearInterval(rotationTimer);
+      rotationTimer=null;
+      return;
+     }
+     activateAd(activeIndex+1);
+    },5000);
+   };
+   dotNodes.forEach((dot,index)=>dot.addEventListener('click',()=>{
+    activateAd(index);
+    restartRotation();
+   }));
+   restartRotation();
   }else if(bannerNode){
    bannerNode.classList.add('home-banner-ad','home-banner-ad-empty');
    bannerNode.innerHTML='<div class="home-ad-placeholder"><img src="./zero-config-logo.webp" alt="" loading="lazy"><div><small>جایگاه تبلیغاتی</small><h2>تبلیغ منتخب در این بخش نمایش داده می‌شود</h2><p>پس از فعال‌سازی تبلیغ توسط مدیریت، تصویر و پیوند آن اینجا نمایش داده خواهد شد.</p></div></div>';
