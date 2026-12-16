@@ -198,7 +198,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  .config-delivery pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 }
 @media(max-width:360px){.category-grid,.product-grid{grid-template-columns:1fr}.category-card-large{min-height:100px;flex-direction:row;align-items:center}.category-card-large .category-icon{width:46px;height:46px;flex-basis:46px}}
-.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=7"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
+.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=8"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <section class="home-banner" id="homeBanner"><div class="home-banner-copy"><span class="home-banner-kicker">ZERO CONFIG</span><h1>اتصال سریع و پایدار</h1><p>سرویس مورد نیازت را انتخاب کن و جزئیات آن را ببین.</p><a class="btn" href="index.html?page=categories">مشاهده و خرید ←</a></div><span class="home-banner-art home-banner-illustration" aria-hidden="true"></span></section>
 <section class="home-section quick-section"><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
@@ -228,11 +228,17 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <a data-native-navigation href="index.html?page=account-profile" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
 </header>
 <section class="profile-identity" id="account"><div class="empty">در حال بررسی حساب کاربری…</div></section>
+<section class="profile-order-status-section" aria-label="وضعیت سفارش‌ها">
+<header class="profile-status-heading">
+<h2>سفارش‌های من</h2>
+<a data-native-navigation href="index.html?page=account-orders" aria-label="مشاهده همه سفارش‌ها">مشاهده همه <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+</header>
 <nav class="profile-status-actions" aria-label="فیلتر وضعیت سفارش‌ها">
-<a class="profile-status-action status-current" data-native-navigation href="index.html?page=account-orders&status=current"><b id="profileOrderCurrent">۰</b><span>جاری</span></a>
-<a class="profile-status-action status-delivered" data-native-navigation href="index.html?page=account-orders&status=delivered"><b id="profileOrderDone">۰</b><span>تحویل‌شده</span></a>
-<a class="profile-status-action status-rejected" data-native-navigation href="index.html?page=account-orders&status=rejected"><b id="profileOrderRejected">۰</b><span>ردشده</span></a>
+<a class="profile-status-action status-current" data-native-navigation href="index.html?page=account-orders&status=current"><img src="./assets/account/status-processing.svg" alt="" loading="lazy" decoding="async"><span>جاری</span></a>
+<a class="profile-status-action status-delivered" data-native-navigation href="index.html?page=account-orders&status=delivered"><img src="./assets/account/status-delivered.svg" alt="" loading="lazy" decoding="async"><span>تحویل‌شده</span></a>
+<a class="profile-status-action status-rejected" data-native-navigation href="index.html?page=account-orders&status=rejected"><img src="./assets/account/status-returned.svg" alt="" loading="lazy" decoding="async"><span>ردشده</span></a>
 </nav>
+</section>
 <a class="profile-verification" data-native-navigation href="index.html?page=account-profile"><span class="profile-verification-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>اطلاعات حساب کاربری</b><small>با تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.</small></span><strong>ویرایش اطلاعات <i>‹</i></strong></a>
 <section class="profile-section profile-menu-section"><nav class="profile-menu" aria-label="منوی حساب">
 <a data-native-navigation href="index.html?page=account-subscriptions"><span class="profile-menu-label"><span class="profile-menu-icon menu-plus"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/><path d="M19 2v5M16.5 4.5h5"/></svg></span><span>اشتراک‌ها</span></span><b>‹</b></a>
@@ -688,7 +694,6 @@ async function init_account(){
  const menu=document.querySelector('.profile-menu');
  if(!s){
   $('#account').innerHTML='<img class="profile-avatar profile-avatar-illustration" src="./assets/account/avatar-placeholder.svg" alt="تصویر پیش‌فرض حساب"><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
-  ['profileOrderCurrent','profileOrderDone','profileOrderRejected'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='۰'});
   menu?.querySelectorAll('a').forEach(a=>{if(!a.href.includes('account-seller'))a.addEventListener('click',e=>{if(a.href.includes('account-')){e.preventDefault();location.href=a.href}})});
   return;
  }
@@ -697,14 +702,6 @@ async function init_account(){
  const logout=document.createElement('a');logout.href='#';logout.className='profile-logout';logout.innerHTML='<span class="profile-menu-label"><span class="profile-menu-icon">↪</span><span>خروج از حساب</span></span><b>‹</b>';
  menu?.append(logout);
  logout.onclick=async e=>{e.preventDefault();await supabase.auth.signOut();location.href='index.html'};
- try{
-  const {data:orders,error}=await supabase.from('store_orders').select('id,status').order('created_at',{ascending:false});
-  if(error)throw error;
-  const rows=orders||[],current=rows.filter(o=>['pending_review','accepted','awaiting_payment'].includes(o.status)).length;
-  const done=rows.filter(o=>['paid','fulfilled'].includes(o.status)).length;
-  const rejected=rows.filter(o=>o.status==='rejected').length;
-  $('#profileOrderCurrent').textContent=fa(current);$('#profileOrderDone').textContent=fa(done);$('#profileOrderRejected').textContent=fa(rejected);
- }catch(err){console.error('Account summary failed:',err);['profileOrderCurrent','profileOrderDone','profileOrderRejected'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='—'})}
 }
 
 async function init_account_subpage(kind){
