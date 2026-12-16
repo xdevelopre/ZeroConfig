@@ -134,11 +134,27 @@ jobs:
             }
             const oldStatusTiles = await page.locator('.profile-shortcuts,.profile-shortcut-icon,.profile-state-icon,.profile-order-summary').count();
             if (oldStatusTiles !== 0) failures.push('Profile still renders the removed statistic/icon tiles: ' + oldStatusTiles);
+            const statusHeading = page.locator('.profile-status-heading');
+            if ((await statusHeading.locator('h2').textContent())?.trim() !== 'سفارش‌های من') failures.push('Order status heading title mismatch');
+            if (!(await statusHeading.locator('a').textContent()).includes('مشاهده همه')) failures.push('Order status "view all" link missing');
             const statusActions = page.locator('.profile-status-actions .profile-status-action');
-            if (await statusActions.count() !== 3) failures.push('Profile must show exactly three text-only order-status buttons');
+            if (await statusActions.count() !== 3) failures.push('Profile must show exactly three illustrated order-status tabs');
             const statusLabels = (await statusActions.locator('span').allTextContents()).map(x => x.trim());
             if (statusLabels.join('|') !== 'جاری|تحویل‌شده|ردشده') failures.push('Profile order-status labels mismatch: ' + statusLabels.join('|'));
-            if (await statusActions.locator('svg,img').count() !== 0) failures.push('Profile status buttons must not contain any decorative icons');
+            const expectedArtwork = ['status-processing.svg','status-delivered.svg','status-returned.svg'];
+            const actualArtwork = await statusActions.locator('img').evaluateAll(imgs => imgs.map(img => ({
+              src: img.getAttribute('src') || '',
+              fit: getComputedStyle(img).objectFit,
+              width: Math.round(img.getBoundingClientRect().width),
+              loaded: img.complete && img.naturalWidth > 0
+            })));
+            if (actualArtwork.length !== 3) failures.push('Profile status gallery must display three source illustrations');
+            for (let i=0;i<Math.min(3,actualArtwork.length);i++) {
+              if (!actualArtwork[i].src.endsWith(expectedArtwork[i])) failures.push('Wrong status illustration at position '+i+': '+actualArtwork[i].src);
+              if (actualArtwork[i].fit !== 'contain') failures.push('Status illustration should use object-fit: contain at position '+i);
+              if (!actualArtwork[i].loaded) failures.push('Status illustration failed to load at position '+i);
+            }
+            if (await statusActions.locator('b').count() !== 0) failures.push('Status gallery should not display numeric counters');
             await page.screenshot({ path: '/tmp/zero-config-profile-guest.png', fullPage: true });
             await page.close();
 
@@ -216,14 +232,20 @@ jobs:
             await filterPage.waitForURL(url => url.searchParams.get('status') === 'current', { timeout: 20000 });
             await filterPage.locator('.account-order-filters a.active').waitFor({ state: 'visible', timeout: 20000 });
             if (await filterPage.locator('.account-order-card').count() !== 1 || !(await filterPage.locator('.account-order-card').textContent()).includes('CURRENT-TEST')) failures.push('Current order status button did not filter current orders');
-            await filterPage.goto(base + 'index.html?page=account-orders&status=delivered', { waitUntil: 'domcontentloaded' });
+            await filterPage.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            await filterPage.locator('.profile-status-action.status-delivered').waitFor({ state: 'visible', timeout: 20000 });
+            await filterPage.locator('.profile-status-action.status-delivered').click();
+            await filterPage.waitForURL(url => url.searchParams.get('status') === 'delivered', { timeout: 20000 });
             await filterPage.locator('.account-order-filters a.active').waitFor({ state: 'visible', timeout: 20000 });
             if (await filterPage.locator('.account-order-card').count() !== 1 || !(await filterPage.locator('.account-order-card').textContent()).includes('DELIVERED-TEST')) failures.push('Delivered order status button did not filter delivered orders');
-            await filterPage.goto(base + 'index.html?page=account-orders&status=rejected', { waitUntil: 'domcontentloaded' });
+            await filterPage.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            await filterPage.locator('.profile-status-action.status-rejected').waitFor({ state: 'visible', timeout: 20000 });
+            await filterPage.locator('.profile-status-action.status-rejected').click();
+            await filterPage.waitForURL(url => url.searchParams.get('status') === 'rejected', { timeout: 20000 });
             await filterPage.locator('.account-order-filters a.active').waitFor({ state: 'visible', timeout: 20000 });
             if (await filterPage.locator('.account-order-card').count() !== 1 || !(await filterPage.locator('.account-order-card').textContent()).includes('REJECTED-TEST')) failures.push('Rejected order status button did not filter rejected orders');
             await filterPage.screenshot({ path: '/tmp/zero-config-order-filter-rejected.png', fullPage: true });
-            reports.push('profile: removed all old statistic tiles; current/delivered/rejected buttons filter their real order lists');
+            reports.push('profile: exact three SVG artworks shown; current/delivered/rejected illustrated tabs filter their real order lists');
             await filterPage.close();
 
             const desktop = await browser.newPage({ viewport: { width: 1365, height: 900 } });
