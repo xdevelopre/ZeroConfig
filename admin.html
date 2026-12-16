@@ -368,12 +368,57 @@ html[data-zc-theme="dark"] .store-ad-admin-copy small{color:#aab8ca!important}
  <div class="panel"><h2>محصولات منتظر تأیید</h2><p class="overview-hint">محصولات تا زمان تأیید مدیر در فروشگاه عمومی نمایش داده نمی‌شوند.</p><p id="sellerProductsMsg" class="msg" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>فروشنده</th><th>محصول</th><th>قیمت</th><th>جزئیات</th><th>تصمیم مدیر</th></tr></thead><tbody id="sellerProductRows"><tr><td colspan="5">در حال دریافت محصولات…</td></tr></tbody></table></div></div>
 </section>
 </div></div></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script><script type="module">async function getSupabase(){
+<script type="module">let zcAdminSupabasePromise=null;
+const ZC_SUPABASE_URL='https://dutxglpthjdpyurycbuj.supabase.co';
+const ZC_SUPABASE_PUBLIC_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dHhnbHB0aGpkcHl1cnljYnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQzNTMsImV4cCI6MjExMjcwMDM1M30.KANJhU70wJEh1pyVdW5cSqMCOj4a5FZ2lV-x3LxUPMM';
+function createZcSupabaseClient(createClient){
+ const resilientFetch=async(input,init={})=>{
+  const method=String(init.method||'GET').toUpperCase();
+  const canRetry=method==='GET'||method==='HEAD';
+  let lastError=null;
+  for(let attempt=0;attempt<(canRetry?3:1);attempt++){
+   try{
+    const response=await window.fetch(input,init);
+    if(canRetry&&attempt<2&&[408,425,429,500,502,503,504].includes(response.status)){
+     await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));
+     continue;
+    }
+    return response;
+   }catch(error){
+    lastError=error;
+    if(!canRetry||attempt>=2)throw error;
+    await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+   }
+  }
+  throw lastError||new Error('Network request failed');
+ };
+ return createClient(ZC_SUPABASE_URL,ZC_SUPABASE_PUBLIC_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},
+  global:{fetch:resilientFetch}
+ });
+}
+
+async function getSupabase(){
  if(window.__zcSupabase)return window.__zcSupabase;
- const createClient=window.supabase?.createClient;
- if(typeof createClient!=='function')throw new Error('Supabase SDK از CDN بارگذاری نشد؛ اتصال اینترنت یا مسدودکننده اسکریپت را بررسی کنید.');
- window.__zcSupabase=createClient('https://dutxglpthjdpyurycbuj.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dHhnbHB0aGpkcHl1cnljYnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQzNTMsImV4cCI6MjExMjcwMDM1M30.KANJhU70wJEh1pyVdW5cSqMCOj4a5FZ2lV-x3LxUPMM',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- return window.__zcSupabase;
+ if(!zcAdminSupabasePromise){
+  zcAdminSupabasePromise=(async()=>{
+   const cdns=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm',
+    'https://esm.sh/@supabase/supabase-js@2.49.1?bundle'
+   ];
+   let lastError=null;
+   for(const url of cdns){
+    try{
+     const sdk=await import(url);
+     if(typeof sdk.createClient!=='function')throw new Error('Supabase SDK entry point is unavailable');
+     window.__zcSupabase=createZcSupabaseClient(sdk.createClient);
+     return window.__zcSupabase;
+    }catch(error){lastError=error;console.warn('Supabase admin SDK CDN unavailable:',url,error?.message||error)}
+   }
+   throw new Error('کتابخانه اتصال از دو مسیر بارگیری نشد. اینترنت را بررسی و دوباره تلاش کنید.');
+  })().catch(error=>{zcAdminSupabasePromise=null;throw error});
+ }
+ return zcAdminSupabasePromise;
 }
 try{document.documentElement.dataset.zcTheme=localStorage.getItem('zc_theme')==='dark'?'dark':'light'}catch{}
 const adminLocale=(()=>{try{return localStorage.getItem('zc_locale')==='en'?'en':'fa'}catch{return 'fa'}})();
@@ -410,7 +455,9 @@ if(adminLocale==='en'){
  adminObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
  applyAdminLocale();
 }
-const $=s=>document.querySelector(s);const supabase=await getSupabase();const ADMIN_EMAIL='xdeveloper.com@gmail.com';const fa=n=>Number(n||0).toLocaleString('fa-IR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'),money=(n,c)=>c==='IRR'?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Number(n||0)/10)+' تومان':new Intl.NumberFormat('fa-IR',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);let user=null,products=[],orders=[],categories=[],reviews=[],productConfigs=[],builderSettings=null,analytics=null,orderChannel=null,analyticsRefreshTimer=null,adminUsers=[],adminPaymentReports=[],storeAds=[];
+const $=s=>document.querySelector(s);const ADMIN_EMAIL='xdeveloper.com@gmail.com';let supabase=null;
+try{supabase=await getSupabase()}catch(error){console.error('Admin Supabase SDK load failed:',error);msg('#loginMsg','بارگیری سرویس اتصال ناموفق بود. اینترنت را بررسی و دوباره تلاش کنید.')}
+const fa=n=>Number(n||0).toLocaleString('fa-IR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'),money=(n,c)=>c==='IRR'?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Number(n||0)/10)+' تومان':new Intl.NumberFormat('fa-IR',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);let user=null,products=[],orders=[],categories=[],reviews=[],productConfigs=[],builderSettings=null,analytics=null,orderChannel=null,analyticsRefreshTimer=null,adminUsers=[],adminPaymentReports=[],storeAds=[];
 let currentImageUrls=[],onlyFeatured=false;
 
 /* Inline SVG controls: icon-only decoration, never inject user-provided markup. */
@@ -506,6 +553,7 @@ async function loginAdmin(password){
  if(!password){msg('#loginMsg','رمز عبور را وارد کنید.');return}
  $('#adminLogin').disabled=true;msg('#loginMsg','در حال بررسی رمز عبور…');
  try{
+  if(!supabase)supabase=await getSupabase();
   const result=await supabase.auth.signInWithPassword({email:ADMIN_EMAIL,password});
   if(result.error)throw result.error;
   user=result.data?.user||null;
@@ -985,7 +1033,7 @@ function zcInstallNav(){
 }
 zcInstallNav();
 
-try{const {data,error}=await supabase.auth.getSession();if(error)msg('#loginMsg',error.message);else if(data.session){const sessionUser=data.session.user;if(String(sessionUser?.email||'').toLowerCase()===ADMIN_EMAIL){user=sessionUser;await initAdmin()}else{msg('#loginMsg','نشست فعلی متعلق به حساب دیگری است. از حساب مدیر خارج شوید و دوباره وارد شوید.')}}}catch(err){msg('#loginMsg','ارتباط با Supabase برقرار نشد: '+(err?.message||'خطای شبکه'))}
+try{if(!supabase)supabase=await getSupabase();const {data,error}=await supabase.auth.getSession();if(error)msg('#loginMsg',error.message);else if(data.session){const sessionUser=data.session.user;if(String(sessionUser?.email||'').toLowerCase()===ADMIN_EMAIL){user=sessionUser;await initAdmin()}else{msg('#loginMsg','نشست فعلی متعلق به حساب دیگری است. از حساب مدیر خارج شوید و دوباره وارد شوید.')}}}catch(err){console.error('Admin session bootstrap failed:',err);msg('#loginMsg','ارتباط با سرویس برقرار نشد. اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.')}
 const authError=new URLSearchParams(location.hash.replace(/^#/,''));
 if(authError.has('error')){history.replaceState(null,'',location.pathname+location.search);msg('#loginMsg','ورود انجام نشد. رمز عبور حساب مدیر را بررسی کنید.')}
 $('#adminLogin').disabled=false;$('#loginForm').dataset.authReady='true';
