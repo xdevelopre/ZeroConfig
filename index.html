@@ -595,7 +595,7 @@ async function init_cart(){
   $('#cartClear').disabled=!c.length;
   $('#checkout').setAttribute('aria-disabled',String(!c.length));
   if(!c.length){
-   $('#items').innerHTML='<div class="empty empty-with-art"><img src="./assets/account/basket-empty.svg" alt="سبد خرید خالی" loading="lazy"><b>سبد خرید شما خالی است.</b><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';
+   $('#items').innerHTML='<div class="empty empty-with-art"><svg class="cart-empty-illustration" viewBox="0 0 160 128" role="img" aria-label="تصویر سبد خرید خالی" xmlns="http://www.w3.org/2000/svg"><path d="M47 48 59 20c4-9 12-14 21-14s17 5 21 14l12 28" fill="none" stroke="#62b879" stroke-width="8" stroke-linecap="round"/><path d="M35 45h90l-8 66a10 10 0 0 1-10 9H53a10 10 0 0 1-10-9z" fill="#dff4e5"/><path d="M35 45h90l-8 18H43z" fill="#8bd49b"/><path d="m55 77 13 12 27-27" fill="none" stroke="#399d5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="33" r="4" fill="#9bdba8"/><circle cx="139" cy="25" r="5" fill="#9bdba8"/><path d="M20 88h13m-6-6v12m104-7h10m-5-5v10" stroke="#a8dcb2" stroke-width="3" stroke-linecap="round"/></svg><b>سبد خرید شما خالی است.</b><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';
    $('#subtotal').textContent='—';$('#total').textContent='—';$('#checkout').href='index.html?page=categories';return;
   }
   $('#checkout').href='index.html?page=checkout';
