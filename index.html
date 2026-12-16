@@ -198,7 +198,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  .config-delivery pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 }
 @media(max-width:360px){.category-grid,.product-grid{grid-template-columns:1fr}.category-card-large{min-height:100px;flex-direction:row;align-items:center}.category-card-large .category-icon{width:46px;height:46px;flex-basis:46px}}
-.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=10"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
+.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=11"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <section class="home-banner" id="homeBanner"><div class="home-banner-copy"><span class="home-banner-kicker">ZERO CONFIG</span><h1>اتصال سریع و پایدار</h1><p>سرویس مورد نیازت را انتخاب کن و جزئیات آن را ببین.</p><a class="btn" href="index.html?page=categories">مشاهده و خرید ←</a></div><span class="home-banner-art home-banner-illustration" aria-hidden="true"></span></section>
 <section class="home-section quick-section"><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
@@ -609,12 +609,16 @@ async function init_cart(){
   const total=currencies.length===1?money(c.reduce((a,x)=>a+x.price_minor*x.quantity,0),currencies[0]):'ارزهای متفاوت';
   $('#subtotal').textContent=total;$('#total').textContent=total;
  }
- document.addEventListener('click',e=>{
-  const c=cart();
-  for(const [a,f] of [['data-inc',i=>c[i].quantity=Math.min(20,c[i].quantity+1)],['data-dec',i=>c[i].quantity=Math.max(1,c[i].quantity-1)],['data-del',i=>c.splice(i,1)]]){
-   const b=e.target.closest('['+a+']');if(b){f(+b.getAttribute(a));saveCart(c);render();return}
-  }
- });
+ $('#items').onclick=e=>{
+  const button=e.target.closest('button[data-inc],button[data-dec],button[data-del]');
+  if(!button||!$('#items').contains(button))return;
+  const c=cart(),index=Number(button.getAttribute('data-inc')??button.getAttribute('data-dec')??button.getAttribute('data-del'));
+  if(!Number.isInteger(index)||!c[index])return;
+  if(button.hasAttribute('data-inc'))c[index].quantity=Math.min(20,(Number(c[index].quantity)||1)+1);
+  else if(button.hasAttribute('data-dec'))c[index].quantity=Math.max(1,(Number(c[index].quantity)||1)-1);
+  else c.splice(index,1);
+  saveCart(c);render();
+ };
  $('#cartClear').addEventListener('click',()=>{saveCart([]);render();toast('سبد خرید خالی شد')});
  render();
 }

@@ -2050,3 +2050,13 @@ html[data-zc-theme="dark"] .empty-with-art .cart-empty-illustration{
 @media(prefers-reduced-motion:reduce){
  .empty-with-art .cart-empty-illustration{transition:none!important}
 }
+
+
+/* Cart quantity controls: render exactly one native symbol per button. */
+#items .quantity-stepper{direction:ltr;display:inline-flex;align-items:center;gap:0}
+#items .quantity-stepper button{position:relative;appearance:none;-webkit-appearance:none;padding:0;min-width:34px;flex:0 0 34px;font-family:inherit;font-weight:700}
+#items .quantity-stepper button::before,
+#items .quantity-stepper button::after{content:none!important;display:none!important}
+#items .quantity-stepper button:first-child{order:0}
+#items .quantity-stepper b{order:1}
+#items .quantity-stepper button:last-child{order:2}
