@@ -198,10 +198,9 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  .config-delivery pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 }
 @media(max-width:360px){.category-grid,.product-grid{grid-template-columns:1fr}.category-card-large{min-height:100px;flex-direction:row;align-items:center}.category-card-large .category-icon{width:46px;height:46px;flex-basis:46px}}
-.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=7"></head><body><div data-shell-header></div><div id="app"><template id="page-index"><main class="container page page-home">
+.product-image img.product-default-logo{object-fit:contain!important;padding:8px;background:#fff}.brand .brand-logo-full{display:block;object-fit:contain}</style><link rel="stylesheet" href="storefront-reference.css?v=7"></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <section class="home-banner" id="homeBanner"><div class="home-banner-copy"><span class="home-banner-kicker">ZERO CONFIG</span><h1>اتصال سریع و پایدار</h1><p>سرویس مورد نیازت را انتخاب کن و جزئیات آن را ببین.</p><a class="btn" href="index.html?page=categories">مشاهده و خرید ←</a></div><span class="home-banner-art home-banner-illustration" aria-hidden="true"></span></section>
-<section class="home-seller-card" aria-label="فرصت فروشندگی"><div class="home-seller-card-copy"><span>ZERO CONFIG · SELLER</span><h2>محصول خودت را در ZERO Config عرضه کن</h2><p>درخواست فروشندگی بفرست، محصول و قیمت ثبت کن و آمار بازدید را ببین.</p></div><a href="index.html?page=account-seller">درخواست فروشندگی <b>←</b></a></section>
 <section class="home-section quick-section"><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
 
 <section class="home-offer home-section"><div class="offer-heading"><div><b>⚡ پیشنهادهای منتخب</b><small>محصولات منتخب ZERO Config</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال بارگذاری محصولات…</div></div></section>
@@ -217,7 +216,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <template id="page-product"><main class="container page"><p class="crumb"><a href="index.html">خانه</a> / <a href="index.html?page=catalog">فروشگاه</a> / جزئیات</p><div id="detail" class="empty">در حال دریافت اطلاعات…</div></main></template>
 <template id="page-builder"><main class="container page builder-page"><p class="crumb"><a href="index.html">خانه</a> / ساخت کانفیگ</p><header class="builder-intro"><span class="builder-kicker">ZERO CUSTOM</span><h1>کانفیگ سفارشی خودت را بساز</h1><p>فقط حجم و مدت را انتخاب کن؛ قیمت به‌صورت لحظه‌ای از تعرفهٔ مدیر محاسبه می‌شود.</p></header><div class="builder-layout"><section class="panel builder-controls"><div class="builder-control"><label for="duration">مدت اشتراک <strong id="durationLabel">۳۰ روز</strong></label><input id="duration" type="range" min="1" max="365" step="1" value="30"><div class="range-ends"><span id="durationMin">۱ روز</span><span id="durationMax">۳۶۵ روز</span></div></div><div class="builder-control"><label for="traffic">حجم ترافیک <strong id="trafficLabel">۳۰ گیگابایت</strong></label><input id="traffic" type="range" min="1" max="200" step="1" value="30"><div class="range-ends"><span id="trafficMin">۱ گیگابایت</span><span id="trafficMax">۲۰۰ گیگابایت</span></div></div><button class="btn btn-dark builder-calc" id="check">محاسبه قیمت</button><p class="builder-message" id="msg" role="status">در حال دریافت تعرفهٔ فعال…</p></section><aside class="panel builder-summary"><span class="summary-label">مبلغ نهایی</span><div class="detail-price" id="price">—</div><div class="builder-summary-line"><span>مدت</span><b id="summaryDays">۳۰ روز</b></div><div class="builder-summary-line"><span>حجم</span><b id="summaryTraffic">۳۰ گیگابایت</b></div><button class="btn btn-red builder-add" id="add" disabled>افزودن به سبد خرید</button><p class="builder-summary-note">ثبت سفارش پس از ورود به حساب کاربری انجام می‌شود.</p></aside></div></main></template>
 <template id="page-cart"><main class="container page page-cart">
-<header class="cart-page-title"><div class="cart-title-brand"><img class="zc-brand-logo" src="./zero-config-logo.webp" alt="ZERO Config"><div><h1>سبد خرید</h1><small id="cartCount">سبد خرید (۰ آیتم)</small></div></div><button type="button" class="cart-clear" id="cartClear">♧ حذف همه</button></header>
+<header class="cart-page-title"><div class="cart-title-brand"><img class="cart-heading-art" src="./assets/account/hand-basket.svg" alt="" loading="lazy"><div><h1>سبد خرید</h1><small id="cartCount">سبد خرید (۰ آیتم)</small></div></div><button type="button" class="cart-clear" id="cartClear">♧ حذف همه</button></header>
 <section id="items" class="cart-items"><div class="empty">در حال بارگذاری سبد خرید…</div></section>
 <section class="coupon-card"><input id="couponCode" aria-label="کد تخفیف" placeholder="کد تخفیف دارید؟ وارد کنید…" disabled><button type="button" disabled>اعمال کد</button><small id="couponMessage">امکان استفاده از کد تخفیف هنوز فعال نشده است.</small></section>
 <section class="cart-bill"><h2>جزئیات فاکتور</h2><div class="cart-bill-row"><span>قیمت پایه</span><strong id="subtotal">—</strong></div><div class="cart-bill-row cart-bill-total"><span>مبلغ قابل پرداخت</span><strong id="total">—</strong></div><a class="btn btn-red" id="checkout" href="index.html?page=checkout">تأیید و پرداخت نهایی ←</a><div class="cart-security">▣ پرداخت پس از تأیید سفارش از طریق درگاه امن یا کیف پول</div></section>
@@ -225,38 +224,41 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <template id="page-auth"><main class="container page"><section class="auth-box"><a class="brand" href="index.html"><img class="brand-logo-full" src="./zero-config-logo.webp" alt="ZERO Config"><span><strong>ZERO Config</strong><small>SECURE ACCOUNT</small></span></a><h1 style="font-size:19px">ورود یا ساخت حساب کاربری</h1><p class="product-desc">برای ساخت حساب، شماره تلفن همراه را وارد کنید تا در صورت نیاز بتوانیم درباره سفارش‌ها با شما تماس بگیریم و پیگیری سفارش آسان‌تر باشد. شماره تلفن فقط به‌عنوان راه ارتباطی ذخیره می‌شود و در این مرحله پیامک تأیید ارسال نمی‌شود.</p><div class="tabs" id="authModeTabs"><button type="button" class="active" data-auth-mode="login">ورود</button><button type="button" data-auth-mode="signup">ثبت‌نام</button></div><form id="authForm" novalidate><div id="loginFields"><div class="field"><label for="loginEmail">ایمیل</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" required></div><div class="field"><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required></div></div><div id="signupDetails" hidden><div class="field"><label for="signupDisplayName">نام نمایشی</label><input id="signupDisplayName" type="text" autocomplete="name" maxlength="40" minlength="2" required placeholder="مثلاً علی رضایی"></div><div class="field"><label for="signupPhone">شماره تلفن همراه</label><input id="signupPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912xxxxxxx یا +98912xxxxxxx" required></div><div class="field"><label for="signupEmail">آدرس ایمیل</label><input id="signupEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div><div class="field"><label for="newPassword">رمز عبور</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ نویسه" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کنید" required></div><p class="product-desc">شماره همراه شما برای اطلاع‌رسانی و پیگیری سفارش‌ها استفاده می‌شود. در حال حاضر تأیید شماره از طریق پیامک انجام نمی‌شود.</p></div><button class="btn btn-red" type="submit" style="width:100%;margin-top:8px" id="authSubmit">ورود</button></form><p id="message" class="product-desc" role="status" aria-live="polite"></p></section></main></template><template id="page-checkout"><main class="container page"><p class="crumb"><a href="index.html?page=cart">سبد خرید</a> / تکمیل سفارش</p><h1 style="font-size:21px">تکمیل سفارش</h1><div class="detail-layout"><section class="panel"><h2>اطلاعات تماس</h2><form id="form"><div class="field"><label>ایمیل یا شماره تماس</label><input id="contact" required></div><div class="field"><label>توضیحات (اختیاری)</label><textarea id="note"></textarea></div><button class="btn btn-red" id="submit">ثبت سفارش برای بررسی مدیر</button><p class="product-desc" id="msg"></p></form></section><aside class="panel"><h2>خلاصه سفارش</h2><div id="summary"></div><div class="notice">پس از ثبت، کد رهگیری صادر می‌شود. مدیر سفارش را قبول یا رد می‌کند؛ در صورت قبول، لینک پرداخت در حساب کاربری نمایش داده می‌شود.</div></aside></div></main></template>
 <template id="page-account"><main class="container page page-profile profile-dk">
 <header class="profile-toolbar" aria-label="ابزارهای حساب">
-<a href="index.html?page=account-orders" aria-label="سفارش‌های من"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
-<a href="index.html?page=account-profile" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
+<a data-native-navigation href="index.html?page=account-orders" aria-label="سفارش‌های من"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
+<a data-native-navigation href="index.html?page=account-profile" aria-label="تنظیمات حساب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5a8 8 0 0 1-1.7 1l-.5 2.1h-3.6l-.5-2.1a8 8 0 0 1-1.7-1l-2.1.5-1.8-3.1L6 15a8 8 0 0 1 0-2l-1.2-1.9 1.8-3.1 2.1.5a8 8 0 0 1 1.7-1l.5-2.1h3.6l.5 2.1a8 8 0 0 1 1.7 1l2.1-.5 1.8 3.1L19.5 13a8 8 0 0 1-.1 2Z" transform="translate(0 -1) scale(.92)"/></svg></a>
 </header>
 <section class="profile-identity" id="account"><div class="empty">در حال بررسی حساب کاربری…</div></section>
 <div class="profile-shortcuts" aria-label="خلاصه حساب">
-<a href="index.html?page=account-orders"><span class="profile-shortcut-icon shortcut-orders"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M14 20h12M20 14v12"/></svg></span><b id="profileTotalOrders">—</b><span>سفارش ثبت‌شده</span></a>
-<a href="index.html?page=account-subscriptions"><span class="profile-shortcut-icon shortcut-wallet"><svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="20" rx="4"/><path d="M7 16h26M25 22h8"/><circle cx="26" cy="22" r="1"/></svg></span><b id="profileActiveServices">—</b><span>سرویس فعال</span></a>
-<a href="index.html?page=account-orders"><span class="profile-shortcut-icon shortcut-builder"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg></span><b id="profilePendingOrders">—</b><span>در انتظار بررسی</span></a>
+<a data-native-navigation href="index.html?page=account-orders"><span class="profile-shortcut-icon shortcut-orders"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M14 20h12M20 14v12"/></svg></span><b id="profileTotalOrders">—</b><span>سفارش ثبت‌شده</span></a>
+<a data-native-navigation href="index.html?page=account-subscriptions"><span class="profile-shortcut-icon shortcut-wallet"><img src="./assets/account/wallet-illustration.svg" alt="" loading="lazy"></span><b id="profileActiveServices">—</b><span>سرویس فعال</span></a>
+<a data-native-navigation href="index.html?page=account-orders"><span class="profile-shortcut-icon shortcut-builder"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg></span><b id="profilePendingOrders">—</b><span>در انتظار بررسی</span></a>
 </div>
-<a class="profile-verification" href="index.html?page=account-profile"><span class="profile-verification-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>اطلاعات حساب کاربری</b><small>با تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.</small></span><strong>ویرایش اطلاعات <i>‹</i></strong></a>
-<section class="profile-section profile-order-summary"><div class="profile-section-head"><h2>سفارش‌های من</h2><a href="index.html?page=account-orders">مشاهده همه</a></div>
+<a class="profile-verification" data-native-navigation href="index.html?page=account-profile"><span class="profile-verification-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>اطلاعات حساب کاربری</b><small>با تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.</small></span><strong>ویرایش اطلاعات <i>‹</i></strong></a>
+<section class="profile-section profile-order-summary"><div class="profile-section-head"><h2>سفارش‌های من</h2><a data-native-navigation href="index.html?page=account-orders">مشاهده همه</a></div>
 <div class="profile-order-states">
-<a href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-running"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M18 25h12M18 31h8"/></svg></span><b id="profileOrderCurrent">—</b><small>جاری</small></a>
-<a href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-done"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M18 27l4 4 9-10"/></svg></span><b id="profileOrderDone">—</b><small>تحویل‌شده</small></a>
-<a href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-rejected"><svg viewBox="0 0 48 48"><path d="M15 13h18l3 5v21H12V18z"/><path d="M15 13V8h18v5M19 24l10 10M29 24 19 34"/></svg></span><b id="profileOrderRejected">—</b><small>ردشده</small></a>
+<a data-native-navigation href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-running"><img src="./assets/account/status-processing.svg" alt="" loading="lazy"></span><b id="profileOrderCurrent">—</b><small>جاری</small></a>
+<a data-native-navigation href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-done"><img src="./assets/account/status-delivered.svg" alt="" loading="lazy"></span><b id="profileOrderDone">—</b><small>تحویل‌شده</small></a>
+<a data-native-navigation href="index.html?page=account-orders" class="profile-order-state"><span class="profile-state-icon state-rejected"><img src="./assets/account/status-returned.svg" alt="" loading="lazy"></span><b id="profileOrderRejected">—</b><small>ردشده</small></a>
 </div></section>
 <section class="profile-section profile-menu-section"><nav class="profile-menu" aria-label="منوی حساب">
-<a href="index.html?page=account-subscriptions"><span class="profile-menu-label"><span class="profile-menu-icon menu-plus"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/><path d="M19 2v5M16.5 4.5h5"/></svg></span><span>اشتراک‌ها</span></span><b>‹</b></a>
-<a href="index.html?page=account-orders"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>سفارش‌ها</span></span><b>‹</b></a>
-<a href="index.html?page=account-lists"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span><span>لیست‌های من</span></span><b>‹</b></a>
-<a href="index.html?page=account-reviews"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.5-4.2A8.2 8.2 0 1 1 21 11.5Z"/></svg></span><span>دیدگاه‌ها و پرسش‌ها</span></span><b>‹</b></a>
-<a href="index.html?page=account-addresses"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 6h11M17 6h4M3 18h4m4 0h10M14 3l3 3-3 3M10 15l-3 3 3 3"/></svg></span><span>آدرس‌ها</span></span><b>‹</b></a>
-<a href="index.html?page=account-gifts"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5V8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5V8Z"/></svg></span><span>کارت‌های هدیه</span></span><b>‹</b></a>
-<a href="index.html?page=account-messages"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span>پیام‌ها</span></span><b>‹</b></a>
-<a href="index.html?page=account-recent"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>بازدیدهای اخیر</span></span><b>‹</b></a>
-<a href="index.html?page=account-profile"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>اطلاعات حساب کاربری</span></span><b>‹</b></a>
-<a href="index.html?page=account-seller"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM2 10l10-7 10 7M8 20v-6h8v6"/></svg></span><span>پنل فروشندگی</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-subscriptions"><span class="profile-menu-label"><span class="profile-menu-icon menu-plus"><svg viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/><path d="M19 2v5M16.5 4.5h5"/></svg></span><span>اشتراک‌ها</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-orders"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>سفارش‌ها</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-lists"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span><span>لیست‌های من</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-reviews"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.5-4.2A8.2 8.2 0 1 1 21 11.5Z"/></svg></span><span>دیدگاه‌ها و پرسش‌ها</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-addresses"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 6h11M17 6h4M3 18h4m4 0h10M14 3l3 3-3 3M10 15l-3 3 3 3"/></svg></span><span>آدرس‌ها</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-gifts"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5V8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5V8Z"/></svg></span><span>کارت‌های هدیه</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-messages"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span>پیام‌ها</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-recent"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>بازدیدهای اخیر</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-profile"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>اطلاعات حساب کاربری</span></span><b>‹</b></a>
+<a data-native-navigation href="index.html?page=account-seller"><span class="profile-menu-label"><span class="profile-menu-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM2 10l10-7 10 7M8 20v-6h8v6"/></svg></span><span>پنل فروشندگی</span></span><b>‹</b></a>
 </nav>
 </section>
 </main></template>
 
-<template id="page-account-subpage"><main class="container page account-subpage"><a class="account-back-link" href="index.html?page=account">← بازگشت به پروفایل</a><header class="account-subpage-head"><span class="account-subpage-kicker">ZERO CONFIG · ACCOUNT</span><h1 id="accountSubpageTitle">حساب کاربری</h1><p id="accountSubpageDescription">مدیریت اطلاعات و فعالیت‌های حساب</p></header><section id="accountSubpageContent" class="account-subpage-content"><div class="empty">در حال بارگذاری…</div></section></main></template>
+<template id="page-settings"><main class="container page settings-page"><header class="settings-hero"><span class="settings-eyebrow">ZERO CONFIG · PREFERENCES</span><h1>تنظیمات</h1><p>ظاهر، زبان، پیکربندی و رفتار برنامه را مدیریت کن.</p></header><section class="settings-card"><div class="settings-card-title"><span>◐</span><div><h2>تم برنامه</h2><p>حالت روشن یا شب را برای تمام صفحات انتخاب کن.</p></div></div><div class="settings-choice-row"><button type="button" class="settings-choice" data-theme-choice="light"><span>☀</span><b>تم روشن</b><small>پس‌زمینه روشن</small></button><button type="button" class="settings-choice" data-theme-choice="dark"><span>☾</span><b>تم شب</b><small>رنگ‌بندی تیره</small></button></div></section><section class="settings-card"><div class="settings-card-title"><span>◈</span><div><h2>رنگ تأکیدی</h2><p>رنگ اصلی دکمه‌ها و نشانگرهای فعال را انتخاب کن.</p></div></div><div class="field"><label for="settingsAccent">رنگ رابط</label><select id="settingsAccent"><option value="rose">قرمز</option><option value="violet">بنفش</option><option value="blue">آبی</option><option value="green">سبز</option><option value="amber">کهربایی</option></select></div></section><section class="settings-card"><div class="settings-card-title"><span>文</span><div><h2>زبان برنامه</h2><p>زبان رابط را برای تمام بخش‌ها تغییر بده.</p></div></div><div class="field"><label for="settingsLocale">زبان</label><select id="settingsLocale"><option value="fa">فارسی</option><option value="en">English</option></select></div></section><section class="settings-card"><div class="settings-card-title"><span>◌</span><div><h2>حرکت و انیمیشن</h2><p>انتقال نرم بین صفحه‌ها را مدیریت کن.</p></div></div><label class="settings-motion-row"><input id="settingsMotion" type="checkbox" checked><span><b>انیمیشن روان</b><small>حرکت‌های کوتاه و نرم در جابه‌جایی صفحه‌ها</small></span></label></section><section class="settings-card"><div class="settings-card-title"><span>⚙</span><div><h2>پیکربندی و سرویس‌ها</h2><p>دسترسی سریع به ساخت و مدیریت سرویس‌ها.</p></div></div><a class="settings-link-row" href="index.html?page=builder"><span><b>سازنده پیکربندی</b><small>تنظیم حجم، مدت و مشخصات اتصال</small></span><i>‹</i></a><a class="settings-link-row" data-native-navigation href="index.html?page=account-profile"><span><b>اطلاعات حساب</b><small>نام نمایشی و نشانی ایمیل</small></span><i>‹</i></a><a class="settings-link-row" data-native-navigation href="index.html?page=account-seller"><span><b>پنل فروشندگی</b><small>درخواست فروشندگی و مدیریت محصولات</small></span><i>‹</i></a></section><section class="settings-card"><div class="settings-card-title"><span>♧</span><div><h2>اعلان‌ها و پشتیبانی</h2><p>پیگیری وضعیت سفارش‌ها و دسترسی به راهنمای استفاده.</p></div></div><a class="settings-link-row" href="index.html?page=account-notifications" data-native-navigation><span><b>مرکز اعلان‌ها</b><small>وضعیت سفارش‌ها و گزارش پرداخت</small></span><i>‹</i></a><a class="settings-link-row" href="index.html?page=help"><span><b>راهنمای ZERO Config</b><small>آموزش خرید، پرداخت و مدیریت سرویس</small></span><i>‹</i></a></section><p class="settings-footnote">تنظیمات روی همین دستگاه ذخیره می‌شوند و در تمام صفحه‌ها اعمال خواهند شد.</p></main></template>
+
+<template id="page-account-subpage"><main class="container page account-subpage"><a class="account-back-link" data-native-navigation href="index.html?page=account">← بازگشت به پروفایل</a><header class="account-subpage-head"><span class="account-subpage-kicker">ZERO CONFIG · ACCOUNT</span><h1 id="accountSubpageTitle">حساب کاربری</h1><p id="accountSubpageDescription">مدیریت اطلاعات و فعالیت‌های حساب</p></header><section id="accountSubpageContent" class="account-subpage-content"><div class="empty">در حال بارگذاری…</div></section></main></template>
+
 <template id="page-help"><main class="container page help-page">
  <header class="help-hero">
   <div class="help-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg></div>
@@ -303,10 +305,10 @@ async function requireLogin(next=location.pathname+location.search){const s=awai
 function shell(){
 const icons={home:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.5 9 7.5v9a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 19.8z"/><path d="M9 21v-7h6v7"/></svg>',grid:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',cart:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>',user:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>',bell:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>',search:'<svg class="nav-svg search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',sliders:'<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>'};
 const header=document.querySelector('[data-shell-header]');
-if(header)header.innerHTML='<header class="site-header"><div class="container header-main"><a class="brand" href="index.html" aria-label="ZERO Config - خانه"><img class="brand-logo-full" src="./zero-config-logo.webp" alt="ZERO Config؛ اتصال بدون مرز"></a><label class="searchbar" aria-label="جست‌وجو">'+icons.search+'<input id="globalSearch" placeholder="جست‌وجو در کانفیگ‌ها، تحریم‌شکن و پروکسی" autocomplete="off"></label><div class="header-actions"><a class="help-header-link" href="index.html?page=help" aria-label="راهنمای کامل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg><span>راهنما</span></a><a class="icon-btn cart-link" href="index.html?page=cart" aria-label="سبد خرید">'+icons.cart+'<span class="cart-count" data-cart-count>0</span></a><a class="icon-btn notifications-link" href="index.html?page=account#orders" aria-label="پیگیری سفارش‌ها">'+icons.bell+'</a></div></div><nav class="main-nav"><div class="container nav-inner"><a href="index.html" data-nav="home">'+icons.home+'<span>خانه</span></a><a href="index.html?page=categories" data-nav="categories">'+icons.grid+'<span>دسته‌بندی‌ها</span></a><a href="index.html?page=cart" data-nav="cart">'+icons.cart+'<span>سبد خرید</span></a><a href="index.html?page=account" data-nav="profile">'+icons.user+'<span>پروفایل</span></a><a href="index.html?page=builder">'+icons.sliders+'<span>ساخت کانفیگ</span></a></div></nav></header><nav class="mobile-nav" aria-label="ناوبری اصلی"><a href="index.html" data-nav="home"><span class="nav-icon">'+icons.home+'</span><small>خانه</small></a><a href="index.html?page=categories" data-nav="categories"><span class="nav-icon">'+icons.grid+'</span><small>دسته‌بندی</small></a><a href="index.html?page=cart" data-nav="cart"><span class="nav-icon">'+icons.cart+'</span><small>سبد خرید</small></a><a href="index.html?page=account" data-nav="profile"><span class="nav-icon">'+icons.user+'</span><small>پروفایل</small></a></nav>';
+if(header)header.innerHTML='<header class="site-header"><div class="container header-main"><a class="brand" href="index.html" aria-label="ZERO Config - خانه"><img class="brand-logo-full" src="./zero-config-logo.webp" alt="ZERO Config؛ اتصال بدون مرز"></a><label class="searchbar" aria-label="جست‌وجو">'+icons.search+'<input id="globalSearch" placeholder="جست‌وجو در کانفیگ‌ها، تحریم‌شکن و پروکسی" autocomplete="off"></label><div class="header-actions"><a class="help-header-link" data-native-navigation href="index.html?page=help" aria-label="راهنمای کامل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg><span>راهنما</span></a><a class="icon-btn cart-link" href="index.html?page=cart" aria-label="سبد خرید">'+icons.cart+'<span class="cart-count" data-cart-count>0</span></a><a class="icon-btn notifications-link" data-native-navigation href="index.html?page=account-notifications" aria-label="اعلان‌ها">'+icons.bell+'</a><a class="icon-btn settings-link" data-native-navigation href="index.html?page=settings" aria-label="تنظیمات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8.2l-.2.1h-3.2l-.1-.2a1.7 1.7 0 0 0-1.4-1l-.2 0-1.6-2.8.1-.2a1.7 1.7 0 0 0-.3-1.7l-.1-.2v-3.2l.2-.1a1.7 1.7 0 0 0 1-1.4l0-.2 2.8-1.6.2.1a1.7 1.7 0 0 0 1.7-.3l.2-.1h3.2l.1.2a1.7 1.7 0 0 0 1.4 1l.2 0 1.6 2.8-.1.2a1.7 1.7 0 0 0 .3 1.7l.1.2v3.2z" transform="translate(-1 -1) scale(.96)"/></svg></a></div></div><nav class="main-nav"><div class="container nav-inner"><a data-native-navigation href="index.html" data-nav="home">'+icons.home+'<span>خانه</span></a><a data-native-navigation href="index.html?page=categories" data-nav="categories">'+icons.grid+'<span>دسته‌بندی‌ها</span></a><a data-native-navigation href="index.html?page=cart" data-nav="cart">'+icons.cart+'<span>سبد خرید</span></a><a data-native-navigation href="index.html?page=account" data-nav="profile">'+icons.user+'<span>پروفایل</span></a><a href="index.html?page=builder">'+icons.sliders+'<span>ساخت کانفیگ</span></a></div></nav></header><nav class="mobile-nav" aria-label="ناوبری اصلی"><a data-native-navigation href="index.html" data-nav="home"><span class="nav-icon">'+icons.home+'</span><small>خانه</small></a><a data-native-navigation href="index.html?page=categories" data-nav="categories"><span class="nav-icon">'+icons.grid+'</span><small>دسته‌بندی</small></a><a data-native-navigation href="index.html?page=cart" data-nav="cart"><span class="nav-icon">'+icons.cart+'</span><small>سبد خرید</small></a><a data-native-navigation href="index.html?page=account" data-nav="profile"><span class="nav-icon">'+icons.user+'</span><small>پروفایل</small></a></nav>';
 saveCart(cart());
 const currentPage=new URLSearchParams(location.search).get('page')||'index';
-const activeNav=currentPage==='categories'||currentPage==='catalog'||currentPage==='product'||currentPage==='builder'?'categories':currentPage==='cart'?'cart':currentPage==='account'||currentPage.startsWith('account-')?'profile':'home';
+const activeNav=currentPage==='categories'||currentPage==='catalog'||currentPage==='product'||currentPage==='builder'?'categories':currentPage==='cart'?'cart':currentPage==='account'||currentPage.startsWith('account-')||currentPage==='settings'?'profile':'home';
 document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===activeNav));
 const gs=$('#globalSearch');
 if(gs)gs.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='index.html?page=catalog&q='+encodeURIComponent(gs.value)});
@@ -470,16 +472,22 @@ function categoryHomeIcon(category){
 async function init_index(){
  const supabase=await getSupabase();
  try{
-  const [p,c]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order')]);
+  const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(1).maybeSingle()]);
   if(c.error)throw c.error;
+  if(ads.error)console.warn('Advertisement unavailable:',ads.error.message);
   const categories=c.data||[];
   const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
   const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
   const banner=chosen[0],bannerNode=document.querySelector('#homeBanner');
-  if(banner&&bannerNode){
-   bannerNode.querySelector('.home-banner-copy h1').textContent=banner.title;
-   bannerNode.querySelector('.home-banner-copy p').textContent=banner.short_description||'مشخصات سرویس، حجم و مدت اشتراک را بررسی کن.';
-   bannerNode.querySelector('.home-banner-copy .btn').href='index.html?page=product&slug='+encodeURIComponent(banner.slug);
+  if(ads.data&&bannerNode){
+   const image=supabase.storage.from('store-ads').getPublicUrl(ads.data.image_path).data.publicUrl;
+   const target=String(ads.data.target_url||'index.html?page=catalog');
+   const external=/^https:\/\//i.test(target);
+   bannerNode.classList.add('home-banner-ad');
+   bannerNode.innerHTML='<a class="home-ad-link" href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ads.data.alt_text||ads.data.title)+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ads.data.title)+'</b><i>مشاهده ←</i></span></a>';
+  }else if(bannerNode){
+   bannerNode.classList.add('home-banner-ad','home-banner-ad-empty');
+   bannerNode.innerHTML='<div class="home-ad-placeholder"><img src="./zero-config-logo.webp" alt="" loading="lazy"><div><small>جایگاه تبلیغاتی</small><h2>تبلیغ منتخب در این بخش نمایش داده می‌شود</h2><p>پس از فعال‌سازی تبلیغ توسط مدیریت، تصویر و پیوند آن اینجا نمایش داده خواهد شد.</p></div></div>';
   }
   const quick=[
    {label:'پروکسی',sub:'اتصال سریع',icon:'network',href:categoryBySlug['proxy']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['proxy'].id):'index.html?page=categories'},
@@ -574,7 +582,7 @@ async function init_cart(){
   $('#cartClear').disabled=!c.length;
   $('#checkout').setAttribute('aria-disabled',String(!c.length));
   if(!c.length){
-   $('#items').innerHTML='<div class="empty">سبد خرید شما خالی است.<br><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';
+   $('#items').innerHTML='<div class="empty empty-with-art"><img src="./assets/account/basket-empty.svg" alt="سبد خرید خالی" loading="lazy"><b>سبد خرید شما خالی است.</b><a class="text-link" href="index.html?page=categories">مشاهده دسته‌بندی‌ها</a></div>';
    $('#subtotal').textContent='—';$('#total').textContent='—';$('#checkout').href='index.html?page=categories';return;
   }
   $('#checkout').href='index.html?page=checkout';
@@ -606,7 +614,7 @@ $('#message').textContent='در حال آماده‌سازی سرویس ورود
 try{
  const supabase=await getSupabase();
  const next=new URLSearchParams(location.search).get('next')||'checkout';
- const allowedNext=new Set(['checkout','account','account-orders','account-subscriptions','account-profile','account-seller','account-lists','account-reviews','account-addresses','account-gifts','account-messages','account-recent','catalog','index','cart','builder','product']);
+ const allowedNext=new Set(['checkout','account','account-orders','account-subscriptions','account-profile','account-seller','account-lists','account-reviews','account-addresses','account-gifts','account-messages','account-notifications','account-recent','catalog','index','cart','builder','product']);
  let authMode='login';
  const message=t=>{$('#message').textContent=t||''};
  const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value||'').trim());
@@ -672,13 +680,13 @@ async function init_account(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s),s=await session();
  const menu=document.querySelector('.profile-menu');
  if(!s){
-  $('#account').innerHTML='<div class="profile-avatar">◯</div><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
+  $('#account').innerHTML='<img class="profile-avatar profile-avatar-illustration" src="./assets/account/avatar-placeholder.svg" alt="تصویر پیش‌فرض حساب"><div class="profile-user"><b>مهمان ZERO Config</b><small>برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.</small><a class="btn btn-red" style="display:inline-flex;margin-top:8px" href="index.html?page=auth&next=account">ورود / ثبت‌نام</a></div>';
   ['profileTotalOrders','profileActiveServices','profilePendingOrders','profileOrderCurrent','profileOrderDone','profileOrderRejected'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='۰'});
   menu?.querySelectorAll('a').forEach(a=>{if(!a.href.includes('account-seller'))a.addEventListener('click',e=>{if(a.href.includes('account-')){e.preventDefault();location.href=a.href}})});
   return;
  }
  const user=s.user,phone=user.user_metadata?.phone||'ثبت نشده';
- $('#account').innerHTML='<div class="profile-edit-wrap"><a class="profile-edit-link" href="index.html?page=account-profile" aria-label="ویرایش پروفایل"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg></a></div><div class="profile-user"><b>'+escapeHtml(user.user_metadata?.display_name||'کاربر ZERO Config')+'</b><small class="profile-phone">'+escapeHtml(phone)+'</small></div>';
+ $('#account').innerHTML='<img class="profile-avatar profile-avatar-illustration" src="./assets/account/avatar-placeholder.svg" alt="تصویر حساب"><div class="profile-edit-wrap"><a class="profile-edit-link" data-native-navigation href="index.html?page=account-profile" aria-label="ویرایش پروفایل"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg></a></div><div class="profile-user"><b>'+escapeHtml(user.user_metadata?.display_name||'کاربر ZERO Config')+'</b><small class="profile-phone">'+escapeHtml(phone)+'</small></div>';
  const logout=document.createElement('a');logout.href='#';logout.className='profile-logout';logout.innerHTML='<span class="profile-menu-label"><span class="profile-menu-icon">↪</span><span>خروج از حساب</span></span><b>‹</b>';
  menu?.append(logout);
  logout.onclick=async e=>{e.preventDefault();await supabase.auth.signOut();location.href='index.html'};
@@ -725,7 +733,9 @@ async function init_account_subpage(kind){
   addresses:['آدرس‌ها','مدیریت اطلاعات تماس و نشانی‌ها'],
   gifts:['کارت‌های هدیه','وضعیت کارت‌ها و اعتبار هدیه'],
   messages:['پیام‌ها','راهنما و ارتباط با مدیریت'],
-  recent:['بازدیدهای اخیر','محصولاتی که اخیراً مشاهده کرده‌اید']
+  notifications:['اعلان‌ها','وضعیت سفارش‌ها و گزارش‌های پرداخت'],
+  recent:['بازدیدهای اخیر','محصولاتی که اخیراً مشاهده کرده‌اید'],
+  notifications:['مرکز اعلان‌ها','رویدادهای حساب، سفارش‌ها و پرداخت‌ها']
  };
  const info=meta[kind]||['حساب کاربری','مدیریت بخش حساب'];
  title.textContent=info[0];desc.textContent=info[1];
@@ -744,11 +754,61 @@ async function init_account_subpage(kind){
   root.innerHTML='<div id="accountOrdersList" class="orders-list"><div class="empty">در حال دریافت سفارش‌ها…</div></div>';
   const {data:orders,error}=await supabase.from('store_orders').select('*').order('created_at',{ascending:false});
   if(error){root.innerHTML='<div class="empty">دریافت سفارش‌ها ناموفق بود: '+escapeHtml(error.message)+'</div>';return}
-  if(!orders?.length){root.innerHTML='<div class="empty">هنوز سفارشی ثبت نکرده‌ای. <a href="index.html?page=categories">مشاهده سرویس‌ها</a></div>';return}
-  const ids=orders.map(x=>x.id),{data:items,error:itemError}=await supabase.from('store_order_items').select('id,order_id,title_snapshot,quantity,unit_price_minor').in('order_id',ids);
-  if(itemError){root.innerHTML='<div class="empty">دریافت اقلام سفارش ناموفق بود.</div>';return}
+  if(!orders?.length){root.innerHTML='<div class="empty empty-with-art"><img src="./assets/account/order-empty.svg" alt="هنوز سفارشی ثبت نشده است" loading="lazy"><b>هنوز سفارشی ثبت نکرده‌ای.</b><a href="index.html?page=categories">مشاهده سرویس‌ها</a></div>';return}
+  const ids=orders.map(x=>x.id);
+  const [itemsResult,settingsResult,submissionsResult]=await Promise.all([
+   supabase.from('store_order_items').select('id,order_id,title_snapshot,quantity,unit_price_minor').in('order_id',ids),
+   supabase.from('store_payment_settings').select('card_number,card_holder_name,instructions').eq('id',true).maybeSingle(),
+   supabase.from('customer_payment_submissions').select('id,order_id,bank_tracking_code,status,admin_note,created_at').in('order_id',ids).order('created_at',{ascending:false})
+  ]);
+  if(itemsResult.error||settingsResult.error||submissionsResult.error){root.innerHTML='<div class="empty">دریافت جزئیات سفارش یا تنظیمات پرداخت ناموفق بود: '+escapeHtml((itemsResult.error||settingsResult.error||submissionsResult.error).message)+'</div>';return}
+  const items=itemsResult.data||[],settings=settingsResult.data||{},reports=submissionsResult.data||[];
   const labels={pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'};
-  root.innerHTML=orders.map(o=>'<article class="account-order-card"><header><b>'+escapeHtml(o.tracking_code||'سفارش')+'</b><span class="status '+(['paid','fulfilled'].includes(o.status)?'green':o.status==='rejected'?'red':'')+'">'+(labels[o.status]||escapeHtml(o.status))+'</span></header><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small><div class="account-order-items">'+(items||[]).filter(i=>i.order_id===o.id).map(i=>'<div><span>'+escapeHtml(i.title_snapshot)+' × '+fa(i.quantity)+'</span><b>'+moneyToman(i.unit_price_minor)+'</b></div>').join('')+'</div><footer><b>مبلغ کل: '+moneyToman(o.total_minor)+'</b>'+(o.payment_url&&['accepted','awaiting_payment'].includes(o.status)?'<a class="btn btn-red" href="'+escapeHtml(o.payment_url)+'" target="_blank" rel="noopener noreferrer">پرداخت سفارش</a>':'')+'</footer>'+(o.admin_note?'<p class="notice">'+escapeHtml(o.admin_note)+'</p>':'')+'</article>').join('');
+  const cardNumber=String(settings.card_number||'').replace(/\D/g,'');
+  const bankReady=cardNumber.length===16&&String(settings.card_holder_name||'').trim().length>0;
+  const moneyToman=minor=>money(minor,'IRR');
+  root.innerHTML=orders.map(o=>{
+   const latest=reports.find(r=>r.order_id===o.id);
+   const waiting=['accepted','awaiting_payment'].includes(o.status);
+   const reportState=latest?.status==='pending_review'?'<div class="payment-report-state pending"><b>کد رهگیری ثبت شده و در انتظار بررسی مدیر است</b><small>کد رهگیری: '+escapeHtml(latest.bank_tracking_code)+'</small></div>':latest?.status==='confirmed'?'<div class="payment-report-state confirmed"><b>پرداخت توسط مدیریت تأیید شد</b><small>کد رهگیری پرداخت: '+escapeHtml(latest.bank_tracking_code)+'</small></div>':latest?.status==='rejected'?'<div class="payment-report-state rejected"><b>گزارش پرداخت تأیید نشد</b><small>کد ثبت‌شده: '+escapeHtml(latest.bank_tracking_code)+'</small>'+(latest.admin_note?'<small>توضیح مدیر: '+escapeHtml(latest.admin_note)+'</small>':'')+'</div>':'';
+   let transfer='';
+   if(waiting){
+    if(!bankReady){
+     transfer='<div class="notice">اطلاعات کارت برای پرداخت هنوز توسط مدیریت ثبت نشده است. سفارش شما محفوظ است؛ لطفاً بعداً دوباره بررسی کنید.</div>';
+    }else{
+     const reportPanel=latest?.status==='pending_review'
+      ? '<div class="payment-report-state pending"><b>کد رهگیری ثبت شده و در انتظار بررسی مدیر است</b><small>کد رهگیری: '+escapeHtml(latest.bank_tracking_code)+'</small></div>'
+      : '<form class="customer-payment-form" data-payment-order="'+o.id+'"><div class="field"><label for="paymentCode-'+o.id+'">کد رهگیری بانکی</label><input id="paymentCode-'+o.id+'" name="trackingCode" minlength="3" maxlength="80" required placeholder="کد رهگیری رسید بانکی" autocomplete="off"></div><button class="btn btn-red" type="submit">پرداخت کردم</button><small>با ارسال این کد، گزارش پرداخت برای تأیید مدیر ثبت می‌شود.</small><p class="payment-form-message" role="status"></p></form>';
+     transfer='<section class="bank-transfer-panel"><div class="bank-transfer-heading"><img src="./assets/account/wallet-illustration.svg" alt="" loading="lazy"><h3>پرداخت کارت‌به‌کارت</h3></div><div class="bank-transfer-number"><span>شماره کارت</span><b dir="ltr">'+escapeHtml(cardNumber.replace(/(\\d{4})(?=\\d)/g,'$1 '))+'</b><button type="button" data-copy-card="'+escapeHtml(cardNumber)+'">کپی</button></div><div class="bank-transfer-holder"><span>به نام</span><b>'+escapeHtml(settings.card_holder_name)+'</b></div><p>'+escapeHtml(settings.instructions||'پس از انتقال وجه، کد رهگیری بانکی را وارد کنید.')+'</p>'+reportPanel+'</section>';
+    }
+   }
+   return '<article class="account-order-card"><header><b>'+escapeHtml(o.tracking_code||'سفارش')+'</b><span class="status '+(['paid','fulfilled'].includes(o.status)?'green':o.status==='rejected'?'red':'')+'">'+(labels[o.status]||escapeHtml(o.status))+'</span></header><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small><div class="account-order-items">'+items.filter(i=>i.order_id===o.id).map(i=>'<div><span>'+escapeHtml(i.title_snapshot)+' × '+fa(i.quantity)+'</span><b>'+moneyToman(i.unit_price_minor)+'</b></div>').join('')+'</div><footer><b>مبلغ کل: '+moneyToman(o.total_minor)+'</b>'+(o.payment_url&&waiting?'<a class="btn btn-outline" href="'+escapeHtml(o.payment_url)+'" target="_blank" rel="noopener noreferrer">پرداخت از درگاه</a>':'')+'</footer>'+reportState+transfer+(o.admin_note?'<p class="notice">'+escapeHtml(o.admin_note)+'</p>':'')+'</article>';
+  }).join('');
+  root.addEventListener('submit',async e=>{
+   const form=e.target.closest('.customer-payment-form');if(!form)return;
+   e.preventDefault();const button=form.querySelector('button[type="submit"]'),input=form.querySelector('[name="trackingCode"]'),message=form.querySelector('.payment-form-message');
+   const code=input.value.trim();if(code.length<3||code.length>80){message.textContent='کد رهگیری باید بین ۳ تا ۸۰ نویسه باشد.';return}
+   button.disabled=true;message.textContent='در حال ثبت گزارش پرداخت…';
+   try{const result=await supabase.rpc('submit_customer_payment',{p_order_id:form.dataset.paymentOrder,p_bank_tracking_code:code});if(result.error)throw result.error;toast('گزارش پرداخت برای بررسی مدیر ارسال شد.');await init_account_subpage('orders')}
+   catch(err){message.textContent='ثبت گزارش پرداخت انجام نشد: '+(err.message||'خطای ارتباطی')}
+   finally{button.disabled=false}
+  });
+  root.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-card]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copyCard);toast('شماره کارت کپی شد')}catch{toast('کپی شماره کارت در این مرورگر در دسترس نیست')}});
+  return;
+ }
+ if(kind==='notifications'){
+  root.innerHTML='<div class="empty">در حال دریافت اعلان‌ها…</div>';
+  const [ordersResult,paymentsResult]=await Promise.all([
+   supabase.from('store_orders').select('id,tracking_code,status,admin_note,created_at,updated_at').order('updated_at',{ascending:false}).limit(80),
+   supabase.from('customer_payment_submissions').select('id,order_id,bank_tracking_code,status,admin_note,created_at,updated_at').order('updated_at',{ascending:false}).limit(80)
+  ]);
+  if(ordersResult.error||paymentsResult.error){root.innerHTML='<div class="empty">دریافت اعلان‌ها ناموفق بود: '+escapeHtml((ordersResult.error||paymentsResult.error).message)+'</div>';return}
+  const statusText={pending_review:'سفارش شما ثبت و برای بررسی ارسال شد.',accepted:'سفارش تأیید شده و آماده پرداخت است.',awaiting_payment:'سفارش در انتظار پرداخت است.',paid:'پرداخت سفارش تأیید شد.',fulfilled:'سفارش تحویل شد.',rejected:'سفارش رد شد.'};
+  const items=[
+   ...(ordersResult.data||[]).map(o=>({id:'order-'+o.id,time:o.updated_at||o.created_at,title:'وضعیت سفارش '+(o.tracking_code||''),body:statusText[o.status]||o.status,note:o.admin_note,link:'index.html?page=account-orders'})),
+   ...(paymentsResult.data||[]).map(p=>({id:'payment-'+p.id,time:p.updated_at||p.created_at,title:p.status==='confirmed'?'پرداخت تأیید شد':p.status==='rejected'?'گزارش پرداخت رد شد':'گزارش پرداخت در انتظار بررسی',body:'کد رهگیری: '+p.bank_tracking_code,note:p.admin_note,link:'index.html?page=account-orders'}))
+  ].sort((a,b)=>new Date(b.time)-new Date(a.time));
+  root.innerHTML=items.length?items.map(x=>'<a class="account-notification-card" href="'+x.link+'"><span class="account-notification-icon">◈</span><span class="account-notification-copy"><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.body)+'</small>'+(x.note?'<small>'+escapeHtml(x.note)+'</small>':'')+'<time>'+new Date(x.time).toLocaleString('fa-IR')+'</time></span><i>‹</i></a>').join(''):'<div class="empty">هنوز اعلانی برای این حساب ثبت نشده است.</div>';
   return;
  }
  if(kind==='subscriptions'){
@@ -795,6 +855,38 @@ async function init_account_subpage(kind){
   const apply=document.getElementById('sellerApplyForm');if(apply)apply.onsubmit=async e=>{e.preventDefault();const button=document.getElementById('sellerApplySubmit');button.disabled=true;try{const result=await supabase.rpc('seller_request_upgrade',{p_store_name:document.getElementById('sellerStoreName').value.trim(),p_description:document.getElementById('sellerStoreDescription').value.trim()});if(result.error)throw result.error;toast('درخواست فروشندگی برای مدیر ارسال شد.');await init_account_subpage('seller')}catch(err){msg('sellerApplyMsg','ارسال درخواست ناموفق بود: '+(err.message||'خطا'))}finally{button.disabled=false}};
   return;
  }
+ if(kind==='notifications'){
+  root.innerHTML='<div class="account-notifications-list"><div class="empty">در حال دریافت اعلان‌ها…</div></div>';
+  const [ordersResult,paymentsResult,sellerResult]=await Promise.all([
+   supabase.from('store_orders').select('id,tracking_code,status,admin_note,created_at,payment_url').order('created_at',{ascending:false}).limit(100),
+   supabase.from('customer_payment_submissions').select('id,order_id,bank_tracking_code,status,admin_note,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),
+   supabase.from('seller_upgrade_requests').select('id,store_name,status,admin_note,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20)
+  ]);
+  const failed=ordersResult.error||paymentsResult.error||sellerResult.error;
+  if(failed){root.innerHTML='<div class="notice">دریافت اعلان‌ها ناموفق بود: '+escapeHtml(failed.message)+'</div>';return}
+  const orderLabels={pending_review:'در انتظار بررسی',accepted:'سفارش تأیید شد',rejected:'سفارش رد شد',awaiting_payment:'در انتظار پرداخت',paid:'پرداخت ثبت شد',fulfilled:'سفارش تحویل شد'};
+  const paymentLabels={pending_review:'گزارش پرداخت در انتظار بررسی',confirmed:'پرداخت تأیید شد',rejected:'گزارش پرداخت رد شد'};
+  const sellerLabels={pending:'درخواست فروشندگی در انتظار بررسی',approved:'درخواست فروشندگی تأیید شد',rejected:'درخواست فروشندگی رد شد'};
+  const events=[];
+  (ordersResult.data||[]).forEach(o=>events.push({
+   type:'order',date:o.created_at,title:orderLabels[o.status]||'به‌روزرسانی سفارش',
+   detail:'سفارش '+(o.tracking_code||'بدون کد رهگیری')+(o.admin_note?' · '+o.admin_note:''),
+   href:'index.html?page=account-orders'
+  }));
+  (paymentsResult.data||[]).forEach(p=>events.push({
+   type:'payment',date:p.updated_at||p.created_at,title:paymentLabels[p.status]||'وضعیت گزارش پرداخت',
+   detail:'کد رهگیری بانکی: '+(p.bank_tracking_code||'ثبت نشده')+(p.admin_note?' · '+p.admin_note:''),
+   href:'index.html?page=account-orders'
+  }));
+  (sellerResult.data||[]).forEach(r=>events.push({
+   type:'seller',date:r.updated_at||r.created_at,title:sellerLabels[r.status]||'به‌روزرسانی درخواست فروشندگی',
+   detail:'فروشگاه: '+r.store_name+(r.admin_note?' · '+r.admin_note:''),
+   href:'index.html?page=account-seller'
+  }));
+  events.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  root.innerHTML=events.length?'<div class="account-notifications-list">'+events.map(n=>'<a class="account-notification-card" href="'+n.href+'"><span class="account-notification-icon '+n.type+'">'+(n.type==='payment'?'↗':n.type==='seller'?'▣':'▤')+'</span><span class="account-notification-copy"><b>'+escapeHtml(n.title)+'</b><small>'+escapeHtml(n.detail)+'</small><time>'+new Date(n.date).toLocaleString('fa-IR')+'</time></span><i>‹</i></a>').join('')+'</div>':'<div class="panel account-empty-panel"><h2>هنوز اعلانی نداری</h2><p>پس از ثبت سفارش، گزارش پرداخت یا درخواست فروشندگی، به‌روزرسانی‌های آن در همین بخش نمایش داده می‌شود.</p><a class="btn btn-light" href="index.html?page=categories">مشاهده محصولات</a></div>';
+  return;
+ }
  if(kind==='reviews'){
   const {data,error}=await supabase.from('product_reviews').select('id,rating,title,body,status,created_at,products(title)').order('created_at',{ascending:false}).limit(100);
   if(error){root.innerHTML='<div class="empty">دریافت دیدگاه‌ها ناموفق بود.</div>';return}
@@ -804,7 +896,7 @@ async function init_account_subpage(kind){
  if(kind==='messages'){root.innerHTML='<div class="panel"><h2>راهنما و پیام‌ها</h2><p>برای مشاهده راهنمای استفاده و مسیرهای پشتیبانی از صفحه راهنما استفاده کن.</p><a class="btn btn-red" href="index.html?page=help">باز کردن راهنما</a></div>';return}
  const messages={lists:['لیست‌های ذخیره‌شده','در حال حاضر قابلیت ذخیره فهرست محصولات در حساب فعال نشده است.'],addresses:['نشانی‌ها','در حال حاضر سفارش‌های ZERO Config با اطلاعات تماس ثبت می‌شوند و دفترچه نشانی در حساب فعال نیست.'],gifts:['کارت‌های هدیه','هنوز کارت هدیه‌ای برای این حساب ثبت نشده است.'],recent:['بازدیدهای اخیر','تاریخچه بازدیدهای حساب هنوز فعال نشده است.']};
  const fallback=messages[kind]||['این بخش','اطلاعاتی برای نمایش وجود ندارد.'];
- root.innerHTML='<div class="panel account-empty-panel"><h2>'+fallback[0]+'</h2><p>'+fallback[1]+'</p><a class="btn btn-light" href="index.html?page=categories">مشاهده محصولات</a></div>';
+ const illustration=kind==='lists'?'favorites-list-empty.svg':kind==='gifts'?'profileDigiplusCashback.svg':null;root.innerHTML='<div class="panel account-empty-panel account-empty-art-panel">'+(illustration?'<img src="./assets/account/'+illustration+'" alt="" loading="lazy">':'')+'<h2>'+fallback[0]+'</h2><p>'+fallback[1]+'</p><a class="btn btn-light" href="index.html?page=categories">مشاهده محصولات</a></div>';
 }
 
 function init_help(){
@@ -871,15 +963,344 @@ function init_help(){
 }
 
 
+function init_settings(){
+ const currentTheme=document.documentElement.dataset.zcTheme||'light';
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.themeChoice===currentTheme);
+  button.addEventListener('click',()=>{applyZcTheme(button.dataset.themeChoice);document.querySelectorAll('[data-theme-choice]').forEach(x=>x.classList.toggle('active',x===button));});
+ });
+ const locale=document.getElementById('settingsLocale');
+ if(locale){locale.value=localStorage.getItem('zc_locale')==='en'?'en':'fa';locale.onchange=()=>zcApplyLocale(locale.value);}
+ const accent=document.getElementById('settingsAccent');
+ if(accent){accent.value=localStorage.getItem('zc_accent')||'rose';accent.onchange=()=>applyZcAccent(accent.value);}
+ const motion=document.getElementById('settingsMotion');
+ if(motion){motion.checked=localStorage.getItem('zc_motion')!=='reduced';motion.onchange=()=>applyZcMotion(motion.checked?'full':'reduced');}
+}
+const zcTextTranslations=[
+ ['درخواست فعال‌سازی فروشندگی','Seller application'],['درخواست‌های فروشندگی','Seller applications'],['پنل فروشندگی','Seller dashboard'],['اطلاعات حساب کاربری','Account information'],['دیدگاه‌ها و پرسش‌ها','Reviews & questions'],['بازدیدهای اخیر','Recently viewed'],['اشتراک‌های فعال من','My active subscriptions'],['اشتراک‌های من','My subscriptions'],['سفارش‌های من','My orders'],['سفارش ثبت‌شده','Orders placed'],['در انتظار بررسی','Pending review'],['در انتظار تأیید','Pending approval'],['در انتظار پرداخت','Awaiting payment'],['پرداخت‌شده','Paid'],['تحویل‌شده','Delivered'],['ردشده','Rejected'],['تأییدشده','Approved'],['تأیید و انتشار','Approve & publish'],['تأیید فروشنده','Approve seller'],['رد درخواست','Reject request'],['رد محصول','Reject product'],['اطلاعات شخصی','Personal information'],['نام نمایشی','Display name'],['ذخیره نام','Save name'],['ایمیل فعلی','Current email'],['ایمیل جدید','New email'],['درخواست تغییر ایمیل','Request email change'],['شماره کارت','Card number'],['به نام','Account holder'],['کد رهگیری بانکی','Bank tracking code'],['پرداخت کردم','I have paid'],['گزارش پرداخت','Payment report'],['اعلان‌ها','Notifications'],['تنظیمات','Settings'],['تم برنامه','App theme'],['تم روشن','Light theme'],['تم شب','Dark theme'],['زبان برنامه','App language'],['پیکربندی و سرویس‌ها','Configuration & services'],['سازنده پیکربندی','Configuration builder'],['خانه','Home'],['دسته‌بندی‌ها','Categories'],['دسته‌بندی','Categories'],['سبد خرید','Cart'],['پروفایل','Profile'],['راهنما','Help'],['خروج از حساب','Sign out'],['ورود / ثبت‌نام','Sign in / Sign up'],['ورود با ایمیل و رمز عبور','Sign in with email and password'],['ساخت حساب کاربری','Create account'],['مشاهده سرویس‌ها','Browse services'],['مشاهده همه','View all'],['مشاهده و خرید','Browse & buy'],['افزودن محصول','Add product'],['نام محصول','Product title'],['قیمت (تومان)','Price (Toman)'],['مدت (روز)','Duration (days)'],['حجم (GB)','Traffic (GB)'],['پروتکل','Protocol'],['توضیحات','Description'],['ذخیره','Save'],['ارسال درخواست به مدیریت','Submit to admin'],['ارسال محصول برای تأیید','Submit product for review'],['بازدید','Views'],['بازدیدکننده یکتا','Unique visitors'],['کپی','Copy'],['خرید سرویس','Buy a service'],['مبلغ کل','Order total'],['مبلغ','Amount'],['سرویس فعال','Active services'],['سفارش‌ها','Orders'],['لیست‌های من','My lists'],['آدرس‌ها','Addresses'],['کارت‌های هدیه','Gift cards'],['پیام‌ها','Messages'],['تکمیل سفارش','Checkout'],['پرداخت از درگاه','Pay online'],['مشاهده محصول','View product'],['پیشنهادهای منتخب','Featured offers'],['محصولات منتخب ZERO Config','Featured ZERO Config products'],['برترین دسته‌ها','Top categories'],['جست‌وجو','Search'],['جست‌وجو در کانفیگ‌ها، تحریم‌شکن و پروکسی','Search configs, filters and proxies'],['محصولات ZERO Config','ZERO Config products'],['مشاهده پلن‌ها','View plans'],['اتصال سریع و پایدار','Fast and stable connectivity'],['در حال بارگذاری…','Loading…'],['اطلاعات تماس','Contact information'],['توضیحات (اختیاری)','Notes (optional)'],['ثبت سفارش برای بررسی مدیر','Submit order for review'],['سبد خرید شما خالی است.','Your cart is empty.'],['هنوز سفارشی ثبت نکرده‌ای.','You have not placed any orders yet.'],['بازگشت به پروفایل','Back to profile'],['ویرایش اطلاعات','Edit information'],['نام فروشگاه','Store name'],['معرفی کوتاه فروشگاه','Short store description'],['محصولات و آمار بازدید','Products & view statistics'],['کارت‌به‌کارت','Bank transfer'],['پرداخت کارت‌به‌کارت','Bank transfer'],['وضعیت سفارش‌ها و گزارش‌های پرداخت','Order status and payment reports'],['مشاهده و خرید ←','Browse & buy ←']
+
+,['ظاهر، زبان و مسیرهای اصلی برنامه را مدیریت کن.','Manage app appearance, language and main shortcuts.']
+,['حالت روشن یا شب را برای تمام صفحات انتخاب کن.','Choose light or dark mode for every page.']
+,['زبان رابط را برای تمام بخش‌ها تغییر بده.','Change the interface language across the app.']
+,['تنظیمات تم و زبان روی همین دستگاه ذخیره می‌شوند.','Theme and language preferences are saved on this device.']
+,['تنظیم حجم، مدت و مشخصات اتصال','Configure traffic, duration and connection details']
+,['شماره کارت عمومی برای مشتریان','Public card number for customers']
+,['شماره کارت ۱۶ رقمی','16-digit card number']
+,['نام صاحب کارت','Cardholder name']
+,['توضیحات پرداخت','Payment instructions']
+,['ذخیره اطلاعات کارت','Save card details']
+,['گزارش‌های پرداخت مشتریان','Customer payment reports']
+,['کد رهگیری ثبت شده و در انتظار بررسی مدیر است','Bank reference code submitted and awaiting admin review']
+,['پرداخت توسط مدیریت تأیید شد','Payment confirmed by admin']
+,['گزارش پرداخت تأیید نشد','Payment report was not approved']
+,['اطلاعات کارت برای پرداخت هنوز توسط مدیریت ثبت نشده است. سفارش شما محفوظ است؛ لطفاً بعداً دوباره بررسی کنید.','Card payment details have not been configured by the administrator yet. Your order is safe; please check again later.']
+,['پس از انتقال وجه، کد رهگیری بانکی را وارد کنید.','After transferring the payment, enter the bank reference code.']
+,['کد رهگیری رسید بانکی','Bank receipt reference code']
+,['با ارسال این کد، گزارش پرداخت برای تأیید مدیر ثبت می‌شود.','Submitting this code sends a payment report to the administrator for review.']
+,['گزارش پرداخت برای بررسی مدیر ارسال شد.','Your payment report was sent to the administrator for review.']
+,['در حال ثبت گزارش پرداخت…','Submitting payment report…']
+,['اطلاعات کارت با موفقیت ذخیره شد.','Card details were saved successfully.']
+,['در حال دریافت اطلاعات کارت…','Loading card details…']
+,['هنوز اعلانی برای این حساب ثبت نشده است.','There are no notifications for this account yet.']
+,['وضعیت سفارش‌ها و گزارش‌های پرداخت','Order statuses and payment reports']
+,['سفارش شما ثبت و برای بررسی ارسال شد.','Your order has been submitted for review.']
+,['سفارش تأیید شده و آماده پرداخت است.','Your order has been approved and is ready for payment.']
+,['سفارش در انتظار پرداخت است.','Your order is awaiting payment.']
+,['پرداخت سفارش تأیید شد.','Your payment has been confirmed.']
+,['سفارش تحویل شد.','Your order has been delivered.']
+,['سفارش رد شد.','Your order was rejected.']
+,['اتصال هوشمند، ساده و مطمئن','Smart, simple and reliable connectivity']
+,['به ZERO Config خوش آمدید؛ جایی برای انتخاب و مدیریت سرویس‌های اتصال دیجیتال.','Welcome to ZERO Config — choose and manage digital connectivity services in one place.']
+,['انتخاب سرویس و مشاهده مشخصات پیش از خرید','Compare service details before purchase']
+,['مدیریت اشتراک، وضعیت و اطلاعات تحویل در یک حساب','Manage subscriptions, status and delivery details in one account']
+,['پیگیری سفارش و دسترسی امن به کانفیگ','Track orders and access your configuration securely']
+,['شرایط استفاده و سیاست حفظ حریم خصوصی را مطالعه کرده‌ام و می‌پذیرم.','I have read and accept the Terms of Use and Privacy Policy.']
+,['موافقت و ادامه','Agree and continue']
+,['سرویس‌های منتخب این دسته را بررسی کنید.','Explore featured services in this category.']
+,['پلن‌های فعال این دسته','Active plans in this category']
+,['همه سرویس‌های فعال، بدون فیلترهای اضافی','All active services, with no extra filters']
+,['محصولات مرتبط با بازی و تأخیر کمتر','Products for gaming and lower latency']
+,['دسترسی سریع به سرویس‌ها','Quick access to services']
+,['قیمت مناسب','Affordable price']
+,['اتصال پایدار','Reliable connection']
+,['در حال بارگذاری محصولات…','Loading products…']
+,['دریافت فهرست محصولات با خطا روبه‌رو شد.','Could not load products.']
+,['دریافت دسته‌بندی‌ها با خطا روبه‌رو شد.','Could not load categories.']
+,['تکمیل مشخصات، مدیریت حساب و پیگیری سفارش‌ها آسان‌تر می‌شود.','Complete your details to manage your account and orders more easily.']
+,['برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.','Sign in to view your account information and orders.']
+,['برای مشاهده سفارش‌ها ابتدا وارد حساب کاربری شوید.','Sign in to view your orders.']
+,['هنوز اشتراک فعالی نداری.','You do not have an active subscription yet.']
+,['اطلاعات اتصال در حال آماده‌سازی است','Connection details are being prepared']
+,['پس از ثبت کانفیگ توسط مدیریت، حجم، زمان و پینگ در این بخش نمایش داده می‌شود.','Traffic, duration and ping will appear here after the administrator adds your configuration.']
+,['درخواست فروشندگی برای مدیر ارسال شد.','Your seller application was sent to the administrator.']
+,['درخواستت برای مدیر ارسال می‌شود. پس از تأیید، امکان افزودن محصول و مشاهده آمار بازدید فعال خواهد شد.','Your application will be sent to the administrator. Product submission and view statistics become available after approval.']
+,['محصول پس از ثبت برای بررسی مدیر ارسال می‌شود و تا تأیید منتشر نخواهد شد.','After submission, the product is sent for admin review and will not be published until approved.']
+,['محصول برای بررسی مدیر ارسال شد.','Product submitted for administrator review.']
+,['در حال بررسی وضعیت فروشندگی…','Checking seller account status…']
+,['فروشنده تأییدشده','Approved seller']
+,['محصول ثبت‌شده','Products submitted']
+,['محصول در صف تأیید','Products awaiting approval']
+,['محصولی در انتظار تأیید نیست.','No products are waiting for approval.']
+,['هنوز محصولی ثبت نکرده‌ای.','You have not submitted any products yet.']
+,['درخواست فروشندگی جدیدی ثبت نشده است.','There are no seller applications yet.']
+,['گزارش پرداختی ثبت نشده است.','No payment reports have been submitted.']
+,['در انتظار بررسی','Pending review']
+,['توضیح مدیر:','Administrator note:']
+,['اطلاعات فروشگاه شما','Your store information']
+,['بازدید کل','Total views']
+,['بازدیدکننده یکتا','Unique visitors']
+,['ویرایش تبلیغ','Edit advertisement']
+,['تبلیغات','Advertisements']
+,['نمایش همه','View all']
+
+,['اتصال و وضعیت سرویس‌ها','Connectivity status']
+,['وضعیت سفارش‌ها قابل پیگیری است','Order status is available to track']
+,['سرویس مورد نیازت را انتخاب کن و جزئیات آن را ببین.','Choose a service and review its details.']
+,['همه دسته‌ها','All categories']
+,['انتخاب سرویس مورد نظر','Choose a service']
+,['سرویس مورد نظرت را انتخاب کن.','Choose your service.']
+,['ساخت کانفیگ سفارشی','Build a custom configuration']
+,['محصولات','Products']
+,['فروشگاه','Store']
+,['جزئیات','Details']
+,['در حال دریافت اطلاعات…','Loading details…']
+,['کانفیگ سفارشی خودت را بساز','Build your own custom configuration']
+,['فقط حجم و مدت را انتخاب کن؛ قیمت به‌صورت لحظه‌ای از تعرفهٔ مدیر محاسبه می‌شود.','Choose traffic and duration; the price is calculated from the administrator’s current pricing.']
+,['مدت اشتراک','Subscription duration']
+,['۳۰ روز','30 days']
+,['۱ روز','1 day']
+,['۳۶۵ روز','365 days']
+,['حجم ترافیک','Traffic volume']
+,['۳۰ گیگابایت','30 GB']
+,['۱ گیگابایت','1 GB']
+,['۲۰۰ گیگابایت','200 GB']
+,['محاسبه قیمت','Calculate price']
+,['در حال دریافت تعرفهٔ فعال…','Loading current pricing…']
+,['مدت','Duration']
+,['حجم','Traffic']
+,['ثبت سفارش پس از ورود به حساب کاربری انجام می‌شود.','You must sign in to place an order.']
+,['حذف همه','Clear all']
+,['اعمال کد','Apply code']
+,['امکان استفاده از کد تخفیف هنوز فعال نشده است.','Discount codes are not available yet.']
+,['جزئیات فاکتور','Order summary']
+,['قیمت پایه','Subtotal']
+,['تأیید و پرداخت نهایی','Confirm and proceed to payment']
+,['پرداخت پس از تأیید سفارش از طریق درگاه امن یا کیف پول','Payment is completed through the secure gateway or wallet after order approval.']
+,['ورود','Sign in']
+,['ثبت‌نام','Sign up']
+,['ایمیل','Email']
+,['رمز عبور','Password']
+,['شماره تلفن همراه','Mobile phone number']
+,['آدرس ایمیل','Email address']
+,['تکرار رمز عبور','Confirm password']
+,['ایمیل یا شماره تماس','Email or phone number']
+,['خلاصه سفارش','Order summary']
+,['پس از ثبت، کد رهگیری صادر می‌شود. مدیر سفارش را قبول یا رد می‌کند؛ در صورت قبول، لینک پرداخت در حساب کاربری نمایش داده می‌شود.','After submission, a tracking code is issued. The administrator reviews the order and, if approved, adds a payment link to your account.']
+,['در حال بررسی حساب کاربری…','Checking your account…']
+,['جاری','In progress']
+,['پس‌زمینه روشن','Light background']
+,['رنگ‌بندی تیره','Dark color palette']
+,['زبان','Language']
+,['فارسی','Persian']
+,['دسترسی سریع به ساخت و مدیریت سرویس‌ها.','Quick access to building and managing services.']
+,['اطلاعات حساب','Account information']
+,['آموزش خرید، پرداخت و مدیریت سرویس','Guides for purchasing, payment and service management']
+,['حساب کاربری','Account']
+,['مدیریت اطلاعات و فعالیت‌های حساب','Manage your account information and activity']
+,['از ساخت حساب تا دریافت و مدیریت اشتراک؛ قدم‌به‌قدم همراهت هستیم.','From account creation to receiving and managing subscriptions, step by step.']
+,['۰ از ۷ مرحله تکمیل شده','0 of 7 steps completed']
+,['۱. حساب','1. Account']
+,['۲. انتخاب','2. Choose']
+,['۳. سفارشی','3. Custom']
+,['۴. سبد','4. Cart']
+,['۵. سفارش','5. Order']
+,['۶. پرداخت','6. Payment']
+,['۷. تحویل','7. Delivery']
+,['شروع کار','Getting started']
+,['ساخت حساب یا ورود','Create an account or sign in']
+,['برای ثبت سفارش و دیدن وضعیت خرید، ابتدا وارد حساب کاربری شو.','Sign in first to place an order and view its status.']
+,['اگر حساب داری، ایمیل و رمز عبور را در بخش ورود وارد کن.','If you already have an account, enter your email and password on the sign-in tab.']
+,['برای حساب جدید، گزینه ثبت‌نام را انتخاب و اطلاعات خواسته‌شده را کامل کن.','To create an account, select Sign up and complete the requested information.']
+,['ورود یا ساخت حساب','Sign in or create an account']
+,['این مرحله را انجام دادم','I completed this step']
+,['انتخاب سرویس','Choose a service']
+,['بررسی دسته‌ها و محصولات آماده','Browse categories and available products']
+,['مشخصات حجم و مدت از اطلاعات خود محصول می‌آید. اگر مشخصه‌ای در صفحه ثبت نشده باشد، پیش از خرید از پشتیبانی یا مدیر سؤال کن.','Traffic and duration details are taken from the product record. Ask the administrator before buying if a specification is missing.']
+,['خرید اختصاصی','Custom purchase']
+,['اگر سازنده سفارشی توسط مدیر فعال شده باشد، می‌توانی حجم و مدت مورد نیازت را خودت انتخاب کنی.','If the custom builder is enabled by the administrator, you can choose your own traffic volume and duration.']
+,['با دو لغزنده، مدت اشتراک بر حسب روز و حجم ترافیک بر حسب گیگابایت را تنظیم کن.','Use the two sliders to set subscription duration in days and traffic volume in gigabytes.']
+,['اگر پیام غیرفعال‌بودن سازنده یا تعرفه را دیدی، این قابلیت فعلاً از سمت مدیر فعال نشده است؛ از محصولات آماده استفاده کن.','If the builder or pricing is unavailable, the administrator has not enabled it yet. Choose an available product instead.']
+,['رفتن به سازنده کانفیگ','Open configuration builder']
+,['بازبینی خرید','Review your purchase']
+,['پیش از ثبت سفارش، اقلام و تعداد آن‌ها را یک بار دیگر کنترل کن.','Review the items and quantities before submitting your order.']
+,['با دکمه + تعداد را زیاد و با دکمه − تعداد را کم کن؛ برای حذف کامل یک قلم، گزینه حذف همان قلم را بزن.','Use + to increase quantity and − to decrease it. Select Remove to delete an item.']
+,['روی «تأیید و پرداخت نهایی» بزن. برای ادامه باید وارد حساب شده باشی.','Select Confirm and proceed to payment. You must be signed in to continue.']
+,['در حال حاضر بخش کد تخفیف در فروشگاه غیرفعال است؛ اگر کادر آن را دیدی، به معنی فعال‌بودن تخفیف نیست.','Discount codes are currently disabled in the store; seeing the field does not mean a discount is available.']
+,['ثبت سفارش','Place your order']
+,['ثبت اطلاعات و دریافت کد رهگیری','Submit details and receive a tracking code']
+,['وضعیت اولیه','Initial status']
+,['تکمیل خرید','Complete your purchase']
+,['پرداخت و پیگیری نتیجه','Payment and tracking']
+,['پس از تأیید سفارش توسط مدیر، لینک پرداخت در حساب کاربری و جزئیات سفارش نمایش داده می‌شود.','After the administrator approves the order, the payment link appears in your account and order details.']
+,['پس از پرداخت، به فروشگاه برگرد و وضعیت سفارش را دوباره بررسی کن. اگر وضعیت به‌روز نشد، کد رهگیری و رسید را برای پشتیبانی نگه دار.','After paying, return to the store and check the order status again. Keep your tracking code and receipt if the status does not update.']
+,['تأیید بانکی خودکار از طریق وب‌هوک درگاه در این نسخه هنوز تضمین‌شده نیست؛ ممکن است ثبت نهایی پرداخت و تحویل توسط مدیر تأیید شود. رسید پرداخت را تا نهایی‌شدن سفارش نگه دار.','Automatic bank confirmation through a gateway webhook is not guaranteed in this version. The administrator may need to confirm payment and delivery manually. Keep your receipt until the order is finalized.']
+,['پس از خرید','After purchase']
+,['دریافت کانفیگ و مدیریت اشتراک','Receive your configuration and manage your subscription']
+,['وضعیت، حجم کل، حجم باقی‌مانده و تاریخ انقضا را بررسی کن؛ این مقادیر بر اساس مشخصات سرویس ثبت‌شده نمایش داده می‌شوند.','Review status, total traffic, remaining traffic and expiry date. Values are based on the recorded service details.']
+,['اگر برای یک سفارش چند اشتراک تحویل شده باشد، اشتراک فعال و اشتراک‌های بعدی با وضعیت «آماده جایگزینی» مشخص می‌شوند.','If an order contains multiple subscriptions, the active subscription and upcoming replacements are shown separately.']
+,['امنیت کانفیگ','Configuration security']
+,['URI، فایل یا متن کانفیگ را در گروه عمومی، شبکه اجتماعی یا برای افراد ناشناس ارسال نکن. هرکس به اطلاعات اتصال دسترسی داشته باشد ممکن است بتواند از سرویس استفاده کند. از کانفیگ نسخه پشتیبان خصوصی نگه دار.','Do not share configuration links, files or text in public groups or with unknown people. Anyone with the connection details may be able to use the service. Keep a private backup.']
+,['پرسش‌های متداول','Frequently asked questions']
+,['اگر مشکلی پیش آمد چه کنم؟','What should I do if something goes wrong?']
+,['سفارشم ثبت شده ولی لینک پرداخت نمی‌بینم.','My order was submitted, but I cannot see a payment link.']
+,['رسید پرداخت و کد رهگیری را نگه دار و از راه پشتیبانی پیگیری کن. تأیید خودکار بانکی در نسخه فعلی تضمین نشده است.','Keep your receipt and tracking code, then contact support. Automatic bank confirmation is not guaranteed in this version.']
+,['اشتراک یا کانفیگ من نمایش داده نمی‌شود.','My subscription or configuration is not displayed.']
+,['سازنده کانفیگ سفارشی کار نمی‌کند.','The custom configuration builder is not working.']
+,['رمز عبور یا ورودم مشکل دارد.','I have trouble signing in or with my password.']
+,['ایمیل و رمز را دوباره بررسی کن و مطمئن شو با همان ایمیلی وارد می‌شوی که سفارش را با آن ثبت کرده‌ای. هرگز رمز عبورت را برای پشتیبانی ارسال نکن.','Check your email and password, and make sure you use the same email you used for the order. Never send your password to support.']
+,['هنوز پاسخ سؤالت را پیدا نکردی؟','Still need help?']
+,['کد رهگیری سفارش و شرح کوتاه مشکل را آماده کن تا پشتیبانی بتواند دقیق‌تر بررسی کند.','Prepare your order tracking code and a short description so support can investigate.']
+,['بررسی همه سفارش‌ها','View all orders']
+,['سفارش‌های در انتظار پرداخت','Orders awaiting payment']
+,['سفارش‌های پرداخت‌شده','Paid orders']
+,['شماره کارت عمومی برای مشتریان','Public card number for customers']
+,['تصویر تبلیغ','Advertisement image']
+,['مدیریت تبلیغات','Advertisement management']
+,['بازدیدهای اخیر','Recently viewed']
+,['به‌روزرسانی','Refresh']
+,['در انتظار','Pending']
+,['در صف بررسی','In review queue']
+,['اطلاعات کارت برای پرداخت هنوز توسط مدیریت ثبت نشده است. سفارش شما محفوظ است؛ لطفاً بعداً دوباره بررسی کنید.','The administrator has not configured card details yet. Your order is safe; please check again later.']
+,['پس از انتقال وجه، کد رهگیری بانکی را وارد کنید.','After transferring the payment, enter the bank reference code.']
+,['برای ادامه وارد حساب کاربری شوید.','Sign in to continue.']
+,['برای مشاهده اطلاعات حساب و سفارش‌ها وارد شوید.','Sign in to view your account and orders.']
+,['برای مشاهده سفارش‌ها ابتدا وارد حساب کاربری شوید.','Sign in to view your orders.']
+,['هنوز سفارشی ثبت نکرده‌ای.','You have not placed an order yet.']
+,['هنوز اشتراکی نداری.','You do not have a subscription yet.']
+,['اشتراک فعالی برای نمایش وجود ندارد.','There are no active subscriptions to display.']
+,['هنوز دیدگاهی ثبت نکرده‌ای.','You have not posted a review yet.']
+,['هنوز فهرستی ذخیره نکرده‌ای.','You have not saved a list yet.']
+,['اطلاعاتی برای نمایش وجود ندارد.','There is no information to display.']
+,['پنل فروشندگی','Seller dashboard']
+,['درخواست فروشندگی برای مدیر ارسال شد.','Your seller application has been sent to the administrator.']
+,['محصول برای بررسی مدیر ارسال شد.','Your product has been submitted for administrator review.']
+,['تأییدشده','Approved']
+,['ردشده','Rejected']
+,['منتظر پرداخت','Awaiting payment']
+,['در انتظار بررسی','Pending review']
+,['در انتظار تأیید','Pending approval']
+,['پرداخت‌شده','Paid']
+,['تحویل‌شده','Delivered']
+,['مشاهده محصول','View product']
+,['مشاهده و خرید','Browse and buy']
+,['کالا','Product']
+,['پروتکل','Protocol']
+,['دسته‌بندی فروشگاه','Store category']
+,['نوع اشتراک','Subscription type']
+,['سرعت','Speed']
+,['کاربرد','Use case']
+,['موجودی','Stock']
+,['ویژه','Featured']
+,['فعال','Active']
+,['غیرفعال','Inactive']
+,['تاریخ ثبت','Date created']
+,['درخواست تغییر ایمیل ثبت شد. صندوق ورودی ایمیل جدید را برای تأیید بررسی کن.','Email change requested. Check the new email inbox to confirm the change.']
+,['درخواست تغییر ایمیل','Request email change']
+,['برای امنیت حساب، تغییر ایمیل پس از تأیید پیام ارسالی از Supabase نهایی می‌شود.','For account security, the email change is completed only after confirmation through Supabase.']
+,['ذخیره نام نمایشی','Save display name']
+,['در حال ذخیره نام نمایشی…','Saving display name…']
+,['نام نمایشی با موفقیت ذخیره شد.','Display name saved successfully.']
+,['در حال دریافت اطلاعات کارت…','Loading card details…']
+,['شماره کارت ۱۶ رقمی','16-digit card number']
+,['نام صاحب کارت','Cardholder name']
+,['توضیحات پرداخت','Payment instructions']
+,['ذخیره اطلاعات کارت','Save card details']
+,['گزارش‌های پرداخت مشتریان','Customer payment reports']
+,['بررسی پرداخت','Review payment']
+,['تبلیغات ثبت‌شده','Saved advertisements']
+,['فعال‌سازی تبلیغ روی صفحه خانه','Show advertisement on the home page']
+,['عنوان تبلیغ','Advertisement title']
+,['پیوند مقصد','Destination link']
+,['متن جایگزین تصویر','Image alternative text']
+,['در انتظار تأیید','Pending approval']
+
+,['در حال بارگذاری دسته‌ها…','Loading categories…']
+,['مرکز اعلان‌ها','Notifications center']
+,['رویدادهای حساب، سفارش‌ها و پرداخت‌ها','Account, order and payment activity']
+,['هنوز اعلانی نداری','You have no notifications yet.']
+,['پس از ثبت سفارش، گزارش پرداخت یا درخواست فروشندگی، به‌روزرسانی‌های آن در همین بخش نمایش داده می‌شود.','Updates about your orders, payment reports and seller applications will appear here.']
+,['/ ساخت کانفیگ','/ Configuration builder']
+,['اشتراک‌ها','Subscriptions']
+,['نکته:','Tip:']
+,['وارد «ساخت کانفیگ» شو.','Open the configuration builder.']
+,['توجه:','Note:']
+,['مشاهده سفارش و پرداخت','View order and payment']
+].sort((a,b)=>b[0].length-a[0].length);
+const zcOriginalText=new WeakMap(),zcOriginalAttrs=new WeakMap(),zcTranslatedNodes=new WeakSet();
+
+/* Expanded English UI vocabulary for dynamically rendered store screens. */
+zcTextTranslations.push(
+ ['تنظیمات','Settings'],['ظاهر، زبان، پیکربندی و رفتار برنامه را مدیریت کن.','Manage app appearance, language, configuration and behavior.'],['زبان برنامه','App language'],['زبان','Language'],['پیکربندی و سرویس‌ها','Configuration and services'],['اعلان‌ها و پشتیبانی','Notifications and support'],['تنظیمات روی همین دستگاه ذخیره می‌شوند و در تمام صفحه‌ها اعمال خواهند شد.','Preferences are saved on this device and apply across all pages.'],
+ ['درخواست فعال‌سازی فروشندگی','Apply to become a seller'],['ارسال درخواست به مدیریت','Submit application'],['پنل فروشندگی','Seller dashboard'],['ثبت‌نام فروشندگان','Seller registration'],['ثبت نام فروشندگان','Seller registration'],
+ ['مرکز اعلان‌ها','Notifications center'],['وضعیت سفارش‌ها و گزارش‌های پرداخت','Order status and payment reports'],['اطلاعات شخصی','Personal details'],['مدیریت حساب','Account management'],['حساب کاربری','Account'],['بازگشت به پروفایل','Back to profile'],['بازگشت','Back'],
+ ['هنوز سفارشی ثبت نکرده‌ای.','You have not placed an order yet.'],['هنوز محصولی ثبت نکرده‌ای.','You have not added a product yet.'],['هنوز درخواستی ثبت نکرده‌ای.','You have not submitted a request yet.'],
+ ['شماره کارت','Card number'],['شماره کارت ۱۶ رقمی','16-digit card number'],['نام صاحب کارت','Cardholder name'],['به نام','Account holder'],['کد رهگیری بانکی','Bank tracking code'],['پرداخت کارت‌به‌کارت','Card-to-card payment'],['پرداخت کردم','I have paid'],['گزارش پرداخت','Payment report'],['کد رهگیری پرداخت','Payment reference'],['گزارش پرداخت ثبت شد','Payment report submitted'],['پرداخت توسط مدیریت تأیید شد','Payment confirmed by admin'],['در انتظار بررسی مدیر','Awaiting admin review'],
+ ['تبلیغات','Advertisement'],['جایگاه تبلیغاتی','Advertisement space'],['تبلیغ منتخب در این بخش نمایش داده می‌شود','Featured ads appear here'],['مشاهده ←','View →'],
+ ['تم برنامه','App theme'],['تم روشن','Light theme'],['تم شب','Dark theme'],['رنگ تأکیدی','Accent color'],['رنگ رابط','Interface color'],['قرمز','Red'],['بنفش','Purple'],['آبی','Blue'],['سبز','Green'],['کهربایی','Amber'],['حرکت و انیمیشن','Motion and animation'],['انیمیشن روان','Smooth animations'],['حرکت‌های کوتاه و نرم در جابه‌جایی صفحه‌ها','Short, smooth page transitions'],['پیکربندی و سرویس‌ها','Configuration and services'],['سازنده پیکربندی','Configuration builder'],['تنظیم حجم، مدت و مشخصات اتصال','Configure traffic, duration and connection details'],['پنل فروشندگی','Seller dashboard'],['درخواست فروشندگی و مدیریت محصولات','Seller application and product management'],
+ ['سفارش‌های من','My orders'],['اشتراک‌های من','My subscriptions'],['اشتراک‌ها','Subscriptions'],['لیست‌های من','My lists'],['دیدگاه‌ها و پرسش‌ها','Reviews and questions'],['آدرس‌ها','Addresses'],['کارت‌های هدیه','Gift cards'],['پیام‌ها','Messages'],['بازدیدهای اخیر','Recently viewed'],['سفارش ثبت‌شده','Orders placed'],['سرویس فعال','Active services'],['در انتظار بررسی','Pending review'],['تحویل‌شده','Delivered'],['ردشده','Rejected'],['تأییدشده','Approved'],['در انتظار پرداخت','Awaiting payment'],
+ ['افزودن محصول','Add product'],['ارسال محصول برای تأیید','Submit product for review'],['محصولات و آمار بازدید','Products and view analytics'],['بازدیدکننده یکتا','Unique visitors'],['نام فروشگاه','Store name'],['معرفی کوتاه فروشگاه','Short store description'],['توضیحات','Description'],['قیمت (تومان)','Price (Toman)'],['مدت (روز)','Duration (days)'],['حجم (GB)','Traffic (GB)'],['شناسه انگلیسی محصول (URL)','Product URL slug'],['دسته‌بندی','Category'],['پروتکل','Protocol'],['فروشنده تأییدشده','Verified seller'],['تأیید فروشنده','Approve seller'],['رد درخواست','Reject request'],['تأیید و انتشار','Approve and publish'],['رد محصول','Reject product']
+);
+function zcTranslateText(value){let result=String(value??'');for(const [fa,en] of zcTextTranslations)result=result.split(fa).join(en);return result;}
+function zcApplyLocale(locale){
+ const safe=locale==='en'?'en':'fa';try{localStorage.setItem('zc_locale',safe)}catch{}
+ document.documentElement.lang=safe;document.documentElement.dir=safe==='en'?'ltr':'rtl';document.documentElement.dataset.zcLocale=safe;document.body.dataset.zcLocale=safe;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){
+  const parent=node.parentElement;if(!parent||parent.closest('script,style,textarea,pre,code,[data-i18n-ignore]'))continue;
+  if(!zcOriginalText.has(node)&&!zcTranslatedNodes.has(node))zcOriginalText.set(node,node.data);
+  const original=zcOriginalText.get(node)??node.data,next=safe==='en'?zcTranslateText(original):original;
+  if(node.data!==next){node.data=next;if(next!==original)zcTranslatedNodes.add(node);else zcTranslatedNodes.delete(node)}
+ }
+ const names=['placeholder','title','aria-label','alt'];
+ document.querySelectorAll('*').forEach(el=>names.forEach(name=>{
+  if(!el.hasAttribute(name))return;let record=zcOriginalAttrs.get(el);if(!record){record={};zcOriginalAttrs.set(el,record)}
+  if(!(name in record))record[name]=el.getAttribute(name);
+  const original=record[name],next=safe==='en'?zcTranslateText(original):original;if(el.getAttribute(name)!==next)el.setAttribute(name,next);
+ }));
+}
+let zcLocaleObserverInstalled=false;
+function zcInstallLocaleObserver(){
+ if(zcLocaleObserverInstalled)return;zcLocaleObserverInstalled=true;
+ new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==='characterData'){const node=record.target;if(zcTranslatedNodes.has(node))return;const parent=node.parentElement;if(parent&&!parent.closest('script,style,textarea,pre,code,[data-i18n-ignore]')){zcOriginalText.set(node,node.data);if(document.documentElement.dataset.zcLocale==='en'){const next=zcTranslateText(node.data);if(next!==node.data){zcTranslatedNodes.add(node);node.data=next}}}}
+  else record.addedNodes.forEach(added=>{if(added.nodeType===Node.TEXT_NODE){if(!zcOriginalText.has(added))zcOriginalText.set(added,added.data);if(document.documentElement.dataset.zcLocale==='en'){const next=zcTranslateText(added.data);if(next!==added.data){zcTranslatedNodes.add(added);added.data=next}}}else if(added.nodeType===Node.ELEMENT_NODE&&document.documentElement.dataset.zcLocale==='en')zcApplyLocale('en')});
+ })).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
 function applyZcTheme(theme){
  const safe=theme==='dark'?'dark':'light';
  document.documentElement.dataset.zcTheme=safe;
+ if(document.body)document.body.dataset.zcTheme=safe;
+ document.documentElement.style.colorScheme=safe;
+ const metaTheme=document.querySelector('meta[name="theme-color"]');if(metaTheme)metaTheme.content=safe==='dark'?'#10131a':'#ef4056';
  try{localStorage.setItem('zc_theme',safe)}catch{}
 }
+function applyZcAccent(accent){
+ const colors={rose:'#ef4056',violet:'#8255d6',blue:'#3478d4',green:'#21966b',amber:'#c88719'};
+ const safe=Object.prototype.hasOwnProperty.call(colors,accent)?accent:'rose';
+ document.documentElement.dataset.zcAccent=safe;
+ document.documentElement.style.setProperty('--zc-accent',colors[safe]);
+ try{localStorage.setItem('zc_accent',safe)}catch{}
+}
+function applyZcMotion(mode){
+ const safe=mode==='reduced'?'reduced':'full';
+ document.documentElement.dataset.zcMotion=safe;
+ if(document.body)document.body.dataset.zcMotion=safe;
+ try{localStorage.setItem('zc_motion',safe)}catch{}
+}
 function initWelcome(){
- try{applyZcTheme(localStorage.getItem('zc_theme')||'light')}catch{applyZcTheme('light')}
+ try{applyZcTheme(localStorage.getItem('zc_theme')||'light');applyZcAccent(localStorage.getItem('zc_accent')||'rose');applyZcMotion(localStorage.getItem('zc_motion')||'full')}catch{applyZcTheme('light');applyZcAccent('rose');applyZcMotion('full')}
  let locale='fa';
- try{locale=localStorage.getItem('zc_welcome_locale')==='en'?'en':'fa'}catch{}
+ try{locale=localStorage.getItem('zc_locale')==='en'?'en':'fa'}catch{}
  if(localStorage.getItem('zc_welcome_accepted_v1')==='yes')return;
  const overlay=document.createElement('div');overlay.id='zcWelcome';overlay.className='zc-welcome-backdrop';
  const copy={
@@ -888,7 +1309,7 @@ function initWelcome(){
  };
  const render=()=>{
   const t=copy[locale];overlay.dir=locale==='fa'?'rtl':'ltr';overlay.innerHTML='<section class="zc-welcome-card" role="dialog" aria-modal="true" aria-labelledby="zcWelcomeTitle"><div class="zc-welcome-tools"><button type="button" id="zcWelcomeLang" aria-label="'+t.lang+'"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+(locale==='fa'?'فا':'EN')+'</span></button><button type="button" id="zcWelcomeTheme" aria-label="'+t.theme+'"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z"/></svg><span>'+(document.documentElement.dataset.zcTheme==='dark'?t.dark:t.light)+'</span></button></div><img class="zc-welcome-logo" src="./zero-config-logo.webp" alt="ZERO Config"><span class="zc-welcome-eyebrow">'+t.eyebrow+'</span><h1 id="zcWelcomeTitle">'+t.title+'</h1><p class="zc-welcome-desc">'+t.desc+'</p><div class="zc-welcome-grid"><article><b>'+t.features+'</b><ul><li>'+t.f1+'</li><li>'+t.f2+'</li><li>'+t.f3+'</li></ul></article><article><b>'+t.why+'</b><p>'+t.whyText+'</p></article></div><label class="zc-welcome-consent"><input id="zcWelcomeConsent" type="checkbox"><span>'+t.consent+'</span></label><button type="button" class="zc-welcome-continue" id="zcWelcomeContinue" disabled>'+t.continue+' <span>←</span></button><small class="zc-welcome-foot">ZERO CONFIG · SECURE SERVICE MANAGEMENT</small></section>';
-  overlay.querySelector('#zcWelcomeLang').onclick=()=>{locale=locale==='fa'?'en':'fa';try{localStorage.setItem('zc_welcome_locale',locale)}catch{}render()};
+  overlay.querySelector('#zcWelcomeLang').onclick=()=>{locale=locale==='fa'?'en':'fa';try{localStorage.setItem('zc_locale',locale)}catch{}zcApplyLocale(locale);render()};
   overlay.querySelector('#zcWelcomeTheme').onclick=()=>{applyZcTheme(document.documentElement.dataset.zcTheme==='dark'?'light':'dark');render()};
   const consent=overlay.querySelector('#zcWelcomeConsent'),next=overlay.querySelector('#zcWelcomeContinue');consent.onchange=()=>next.disabled=!consent.checked;next.onclick=()=>{if(!consent.checked)return;try{localStorage.setItem('zc_welcome_accepted_v1','yes')}catch{}overlay.remove()};
  };
@@ -897,13 +1318,46 @@ function initWelcome(){
 
 function renderPage(){
  const q=new URLSearchParams(location.search),requested=q.get('page')||'index';
- const allowed=["index","categories","catalog","product","builder","cart","auth","checkout","account","account-orders","account-subscriptions","account-profile","account-seller","account-lists","account-reviews","account-addresses","account-gifts","account-messages","account-recent","help"];
+ const allowed=["index","categories","catalog","product","builder","cart","auth","checkout","account","account-orders","account-subscriptions","account-profile","account-seller","account-lists","account-reviews","account-addresses","account-gifts","account-messages","account-notifications","account-recent","settings","help"];
  const page=allowed.includes(requested)?requested:'index';
  const templateId=page.startsWith('account-')?'page-account-subpage':'page-'+page;document.getElementById('app').replaceChildren(document.getElementById(templateId).content.cloneNode(true));
- document.title={"index":"ZERO Config | فروشگاه","categories":"دسته‌بندی‌ها | ZERO Config","catalog":"فروشگاه سرویس‌ها | ZERO Config","product":"جزئیات محصول | ZERO Config","builder":"سازنده کانفیگ | ZERO Config","cart":"سبد خرید | ZERO Config","auth":"ورود | ZERO Config","checkout":"تکمیل سفارش | ZERO Config","account":"پروفایل | ZERO Config","account-orders":"سفارش‌های من | ZERO Config","account-subscriptions":"اشتراک‌های من | ZERO Config","account-profile":"اطلاعات حساب | ZERO Config","account-seller":"پنل فروشندگی | ZERO Config","help":"راهنمای کامل | ZERO Config"}[page]||'ZERO Config';
- shell();trackStoreEvent('page_view','/'+page);initWelcome();
- const runners={index:init_index,categories:init_categories,catalog:init_catalog,product:init_product,builder:init_builder,cart:init_cart,auth:init_auth,checkout:init_checkout,account:init_account,help:init_help};
- Promise.resolve().then(()=>runners[page]?runners[page]():init_account_subpage(page.slice(8))).catch(e=>{console.error(e);const root=document.querySelector('.page');if(root){const n=document.createElement('p');n.className='notice';n.textContent='بارگذاری این بخش با خطا روبه‌رو شد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';root.prepend(n)}});
+ document.title={"index":"ZERO Config | فروشگاه","categories":"دسته‌بندی‌ها | ZERO Config","catalog":"فروشگاه سرویس‌ها | ZERO Config","product":"جزئیات محصول | ZERO Config","builder":"سازنده کانفیگ | ZERO Config","cart":"سبد خرید | ZERO Config","auth":"ورود | ZERO Config","checkout":"تکمیل سفارش | ZERO Config","account":"پروفایل | ZERO Config","settings":"تنظیمات | ZERO Config","account-notifications":"اعلان‌ها | ZERO Config","account-orders":"سفارش‌های من | ZERO Config","account-subscriptions":"اشتراک‌های من | ZERO Config","account-profile":"اطلاعات حساب | ZERO Config","account-seller":"پنل فروشندگی | ZERO Config","help":"راهنمای کامل | ZERO Config"}[page]||'ZERO Config';
+ shell();trackStoreEvent('page_view','/'+page);initWelcome();zcInstallLocaleObserver();zcApplyLocale(localStorage.getItem('zc_locale')||'fa');
+ const runners={index:init_index,categories:init_categories,catalog:init_catalog,product:init_product,builder:init_builder,cart:init_cart,auth:init_auth,checkout:init_checkout,account:init_account,settings:init_settings,help:init_help};
+ const accountKinds={'account-orders':'orders','account-subscriptions':'subscriptions','account-profile':'profile','account-seller':'seller','account-lists':'lists','account-reviews':'reviews','account-addresses':'addresses','account-gifts':'gifts','account-messages':'messages','account-notifications':'notifications','account-recent':'recent'};
+ const runner=runners[page]||(accountKinds[page]?()=>init_account_subpage(accountKinds[page]):null);
+ Promise.resolve().then(()=>runner?runner():init_index()).catch(e=>{console.error(e);const root=document.querySelector('.page');if(root){const n=document.createElement('p');n.className='notice';n.setAttribute('role','alert');n.textContent='بارگذاری این بخش با خطا روبه‌رو شد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';root.prepend(n)}});
+}
+let zcRouteTransitionPending=false;
+function zcCommitRoute(){
+ const update=()=>{renderPage();window.scrollTo(0,0)};
+ if(document.startViewTransition&&!zcRouteTransitionPending&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.zcMotion!=='reduced'){
+  try{
+   zcRouteTransitionPending=true;
+   const transition=document.startViewTransition(update);
+   Promise.resolve(transition.finished).catch(()=>{}).finally(()=>{zcRouteTransitionPending=false});
+   return;
+  }catch(error){zcRouteTransitionPending=false;console.debug('View transition fallback:',error?.message||error)}
+ }
+ update();
+}
+function installRouteTransitions(){
+ document.addEventListener('click',event=>{
+  const target=event.target instanceof Element?event.target:null;
+  const link=target?.closest('a[href]');
+  if(!link||link.target==='_blank'||link.hasAttribute('download')||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(event.button!=null&&event.button!==0)return;
+  let url;try{url=new URL(link.getAttribute('href'),location.href)}catch{return}
+  if(url.origin!==location.origin||url.pathname!==location.pathname)return;
+  if(url.hash&&url.search===location.search)return;
+  if(url.href===location.href)return;
+  event.preventDefault();
+  try{history.pushState({},'',url.pathname+url.search+url.hash)}
+  catch{location.assign(url.href);return}
+  zcCommitRoute();
+ },true);
+ window.addEventListener('popstate',zcCommitRoute);
 }
 zcInstallInteractions();
+installRouteTransitions();
 renderPage();</script></body></html>
