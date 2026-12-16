@@ -91,19 +91,19 @@ jobs:
           try {
             const home = await openPage('index.html', 'store-home', { width: 1365, height: 900 }, true);
             await home.locator('#app h1').first().waitFor({ state: 'visible', timeout: 30000 });
-            await home.locator('#zcWelcome').waitFor({ state: 'visible', timeout: 10000 });
-            if (!(await home.locator('#zcWelcomeContinue').isDisabled())) failures.push('Welcome continue must require explicit consent');
-            await home.locator('#zcWelcomeLang').click();
-            if (!(await home.locator('#zcWelcomeTitle').textContent()).includes('Smart')) failures.push('Welcome language switch did not update copy');
-            await home.locator('#zcWelcomeLang').click();
-            await home.locator('#zcWelcomeTheme').click();
-            if (await home.locator('html').getAttribute('data-zc-theme') !== 'dark') failures.push('Welcome theme switch did not enable dark mode');
-            await home.locator('#zcWelcomeTheme').click();
-            if (await home.locator('html').getAttribute('data-zc-theme') !== 'light') failures.push('Welcome theme switch did not restore light mode');
-            await home.locator('#zcWelcomeConsent').check();
-            await home.locator('#zcWelcomeContinue').click();
-            if (await home.locator('#zcWelcome').count()) failures.push('Welcome screen did not close after consent');
-            reports.push({ welcome: 'consent gate, Persian/English welcome copy, and light/dark theme checked' });
+            if (await home.locator('#zcWelcome').count()) failures.push('Welcome overlay must remain removed from the storefront');
+            const adAssets = await home.evaluate(async () => {
+              const [cssResponse, adminResponse] = await Promise.all([
+                fetch('./storefront-reference.css?v=13'), fetch('./admin.html')
+              ]);
+              return { css: await cssResponse.text(), admin: await adminResponse.text(),
+                cssStatus: cssResponse.status, adminStatus: adminResponse.status };
+            });
+            if (adAssets.cssStatus !== 200 || adAssets.adminStatus !== 200) failures.push('Advertisement CSS/admin assets did not load');
+            const adRules = [...adAssets.css.matchAll(/(?:\\.home-ad-image|\\.home-ad-link|\\.home-ad-rotator|\\.home-ad-slide \\.home-ad-image|\\.store-ad-admin-row>img)[^{]*\\{[^}]*\\}/g)].map(match => match[0]);
+            if (adRules.length < 5 || adRules.some(rule => !rule.includes('aspect-ratio:16/6'))) failures.push('Homepage or admin advertisement sizing is not consistently 16:6');
+            if (adAssets.admin.includes('تصویر ۱۶:۹') || !adAssets.admin.includes('۱۶۰۰×۶۰۰')) failures.push('Admin advertisement upload guidance is not 16:6');
+            reports.push({ welcome: 'removed', advertisementRatio: '16:6 verified in homepage CSS and admin preview' });
             const timing = await home.evaluate(() => {
               const n = performance.getEntriesByType('navigation')[0];
               return n ? { domContentLoadedMs: Math.round(n.domContentLoadedEventEnd),
