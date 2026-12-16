@@ -291,11 +291,74 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  <section class="help-footer"><b>هنوز پاسخ سؤالت را پیدا نکردی؟</b><p>کد رهگیری سفارش و شرح کوتاه مشکل را آماده کن تا پشتیبانی بتواند دقیق‌تر بررسی کند.</p><a class="btn btn-dark" href="index.html?page=account#orders">رفتن به بخش سفارش‌ها</a><a class="help-home-link" href="index.html">بازگشت به خانه</a></section>
 </main></template>
 </div><script type="module">let supabasePromise;
-async function getSupabase(){if(!supabasePromise)supabasePromise=import('https://esm.sh/@supabase/supabase-js@2.49.1').then(({createClient})=>createClient('https://dutxglpthjdpyurycbuj.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dHhnbHB0aGpkcHl1cnljYnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQzNTMsImV4cCI6MjExMjcwMDM1M30.KANJhU70wJEh1pyVdW5cSqMCOj4a5FZ2lV-x3LxUPMM',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));return supabasePromise}
+const ZC_SUPABASE_URL='https://dutxglpthjdpyurycbuj.supabase.co';
+const ZC_SUPABASE_PUBLIC_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dHhnbHB0aGpkcHl1cnljYnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQzNTMsImV4cCI6MjExMjcwMDM1M30.KANJhU70wJEh1pyVdW5cSqMCOj4a5FZ2lV-x3LxUPMM';
+function createZcSupabaseClient(createClient){
+ const resilientFetch=async(input,init={})=>{
+  const method=String(init.method||'GET').toUpperCase();
+  const canRetry=method==='GET'||method==='HEAD';
+  let lastError=null;
+  for(let attempt=0;attempt<(canRetry?3:1);attempt++){
+   try{
+    const response=await window.fetch(input,init);
+    if(canRetry&&attempt<2&&[408,425,429,500,502,503,504].includes(response.status)){
+     await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));
+     continue;
+    }
+    return response;
+   }catch(error){
+    lastError=error;
+    if(!canRetry||attempt>=2)throw error;
+    await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+   }
+  }
+  throw lastError||new Error('Network request failed');
+ };
+ return createClient(ZC_SUPABASE_URL,ZC_SUPABASE_PUBLIC_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},
+  global:{fetch:resilientFetch}
+ });
+}
+
+async function getSupabase(){
+ if(!supabasePromise){
+  supabasePromise=(async()=>{
+   const cdns=[
+    'https://esm.sh/@supabase/supabase-js@2.49.1?bundle',
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm'
+   ];
+   let lastError=null;
+   for(const url of cdns){
+    try{
+     const sdk=await import(url);
+     if(typeof sdk.createClient!=='function')throw new Error('Supabase SDK entry point is unavailable');
+     return createZcSupabaseClient(sdk.createClient);
+    }catch(error){
+     lastError=error;
+     console.warn('Supabase SDK CDN unavailable:',url,error?.message||error);
+    }
+   }
+   throw new Error('کتابخانه اتصال از دو مسیر بارگیری نشد. اینترنت را بررسی و دوباره تلاش کنید.');
+  })().catch(error=>{supabasePromise=null;throw error});
+ }
+ return supabasePromise;
+}
 const $=s=>document.querySelector(s);
 const money=(n,c='USD')=>c==='IRR'?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Number(n||0)/10)+' تومان':new Intl.NumberFormat('fa-IR',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.append(el)}el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function showZcRetry(target,message,retry){
+ if(!target)return;
+ const box=document.createElement('div');box.className='empty zc-connection-retry';box.setAttribute('role','alert');
+ const copy=document.createElement('p');copy.textContent=message;
+ const button=document.createElement('button');button.type='button';button.className='btn btn-light';button.textContent='تلاش دوباره';
+ button.addEventListener('click',async()=>{
+  button.disabled=true;button.textContent='در حال تلاش…';
+  try{await retry()}catch(error){console.error('Retry failed:',error);copy.textContent='اتصال هنوز برقرار نشده است. چند لحظه بعد دوباره تلاش کنید.';button.disabled=false;button.textContent='تلاش دوباره'}
+ });
+ box.append(copy,button);target.replaceChildren(box);
+}
+
 function cart(){try{return JSON.parse(localStorage.getItem('zc_cart')||'[]')}catch{return[]}}
 function saveCart(v){localStorage.setItem('zc_cart',JSON.stringify(v));document.querySelectorAll('[data-cart-count]').forEach(x=>x.textContent=cart().reduce((a,b)=>a+(b.quantity||1),0))}
 function addProduct(p){const c=cart(),i=c.findIndex(x=>x.kind==='product'&&x.product_id===p.id);if(i>=0)c[i].quantity=Math.min(20,c[i].quantity+1);else c.push({kind:'product',product_id:p.id,title:p.title,price_minor:p.price_minor,currency:p.currency,image:(p.image_urls||[])[0]||ZERO_LOGO,quantity:1});saveCart(c);trackStoreEvent('add_to_cart','product:'+p.id,p.id);toast('به سبد خرید اضافه شد')}
@@ -555,8 +618,8 @@ async function init_index(){
  }catch(e){
   if(!pageRoot.isConnected)return;
   console.error('Home catalog failed:',e);
-  if(featuredNode)featuredNode.innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد.</div>';
-  if(homeCategoriesNode)homeCategoriesNode.innerHTML='<div class="empty">دریافت دسته‌ها ممکن نیست.</div>';
+  const networkFailure=e instanceof TypeError||/network|fetch|timeout|connection|cdn|بارگیری/i.test(String(e?.message||''));
+  showZcRetry(bannerNode||pageRoot,networkFailure?'اتصال به سرویس برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'بارگذاری اطلاعات فروشگاه ناموفق بود. دوباره تلاش کن.',()=>init_index());
  }
 }
 
@@ -1343,23 +1406,14 @@ function applyZcMotion(mode){
  if(document.body)document.body.dataset.zcMotion=safe;
  try{localStorage.setItem('zc_motion',safe)}catch{}
 }
-function initWelcome(){
- try{applyZcTheme(localStorage.getItem('zc_theme')||'light');applyZcAccent(localStorage.getItem('zc_accent')||'rose');applyZcMotion(localStorage.getItem('zc_motion')||'full')}catch{applyZcTheme('light');applyZcAccent('rose');applyZcMotion('full')}
- let locale='fa';
- try{locale=localStorage.getItem('zc_locale')==='en'?'en':'fa'}catch{}
- if(localStorage.getItem('zc_welcome_accepted_v1')==='yes')return;
- const overlay=document.createElement('div');overlay.id='zcWelcome';overlay.className='zc-welcome-backdrop';
- const copy={
-  fa:{eyebrow:'ZERO CONFIG · خوش آمدید',title:'اتصال هوشمند، ساده و مطمئن',desc:'به ZERO Config خوش آمدید؛ جایی برای انتخاب و مدیریت سرویس‌های اتصال دیجیتال.',features:'امکانات',f1:'انتخاب سرویس و مشاهده مشخصات پیش از خرید',f2:'مدیریت اشتراک، وضعیت و اطلاعات تحویل در یک حساب',f3:'پیگیری سفارش و دسترسی امن به کانفیگ',why:'چرا ZERO Config؟',whyText:'شفافیت اطلاعات سرویس، مدیریت یکپارچه و تجربه‌ای ساده در خرید و پیگیری.',consent:'شرایط استفاده و سیاست حفظ حریم خصوصی را مطالعه کرده‌ام و می‌پذیرم.',continue:'موافقت و ادامه',lang:'زبان',theme:'تم روز / شب',light:'روز',dark:'شب'},
-  en:{eyebrow:'ZERO CONFIG · WELCOME',title:'Smart, simple and reliable connectivity',desc:'Welcome to ZERO Config — choose and manage digital connectivity services in one place.',features:'Features',f1:'Compare service details before purchase',f2:'Manage subscriptions and delivery information',f3:'Track orders and access your configuration securely',why:'Why ZERO Config?',whyText:'Clear service information, unified subscription management and a simple purchase experience.',consent:'I have read and accept the terms of use and privacy policy.',continue:'Agree and continue',lang:'Language',theme:'Appearance',light:'Light',dark:'Dark'}
- };
- const render=()=>{
-  const t=copy[locale];overlay.dir=locale==='fa'?'rtl':'ltr';overlay.innerHTML='<section class="zc-welcome-card" role="dialog" aria-modal="true" aria-labelledby="zcWelcomeTitle"><div class="zc-welcome-tools"><button type="button" id="zcWelcomeLang" aria-label="'+t.lang+'"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+(locale==='fa'?'فا':'EN')+'</span></button><button type="button" id="zcWelcomeTheme" aria-label="'+t.theme+'"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z"/></svg><span>'+(document.documentElement.dataset.zcTheme==='dark'?t.dark:t.light)+'</span></button></div><img class="zc-welcome-logo" src="./zero-config-logo.webp" alt="ZERO Config"><span class="zc-welcome-eyebrow">'+t.eyebrow+'</span><h1 id="zcWelcomeTitle">'+t.title+'</h1><p class="zc-welcome-desc">'+t.desc+'</p><div class="zc-welcome-grid"><article><b>'+t.features+'</b><ul><li>'+t.f1+'</li><li>'+t.f2+'</li><li>'+t.f3+'</li></ul></article><article><b>'+t.why+'</b><p>'+t.whyText+'</p></article></div><label class="zc-welcome-consent"><input id="zcWelcomeConsent" type="checkbox"><span>'+t.consent+'</span></label><button type="button" class="zc-welcome-continue" id="zcWelcomeContinue" disabled>'+t.continue+' <span>←</span></button><small class="zc-welcome-foot">ZERO CONFIG · SECURE SERVICE MANAGEMENT</small></section>';
-  overlay.querySelector('#zcWelcomeLang').onclick=()=>{locale=locale==='fa'?'en':'fa';try{localStorage.setItem('zc_locale',locale)}catch{}zcApplyLocale(locale);render()};
-  overlay.querySelector('#zcWelcomeTheme').onclick=()=>{applyZcTheme(document.documentElement.dataset.zcTheme==='dark'?'light':'dark');render()};
-  const consent=overlay.querySelector('#zcWelcomeConsent'),next=overlay.querySelector('#zcWelcomeContinue');consent.onchange=()=>next.disabled=!consent.checked;next.onclick=()=>{if(!consent.checked)return;try{localStorage.setItem('zc_welcome_accepted_v1','yes')}catch{}overlay.remove()};
- };
- document.body.append(overlay);render();
+function initAppearance(){
+ try{
+  applyZcTheme(localStorage.getItem('zc_theme')||'light');
+  applyZcAccent(localStorage.getItem('zc_accent')||'rose');
+  applyZcMotion(localStorage.getItem('zc_motion')||'full');
+ }catch{
+  applyZcTheme('light');applyZcAccent('rose');applyZcMotion('full');
+ }
 }
 
 function renderPage(){
@@ -1368,11 +1422,16 @@ function renderPage(){
  const page=allowed.includes(requested)?requested:'index';
  const templateId=page.startsWith('account-')?'page-account-subpage':'page-'+page;document.getElementById('app').replaceChildren(document.getElementById(templateId).content.cloneNode(true));
  document.title={"index":"ZERO Config | فروشگاه","categories":"دسته‌بندی‌ها | ZERO Config","catalog":"فروشگاه سرویس‌ها | ZERO Config","product":"جزئیات محصول | ZERO Config","builder":"سازنده کانفیگ | ZERO Config","cart":"سبد خرید | ZERO Config","auth":"ورود | ZERO Config","checkout":"تکمیل سفارش | ZERO Config","account":"پروفایل | ZERO Config","settings":"تنظیمات | ZERO Config","account-notifications":"اعلان‌ها | ZERO Config","account-orders":"سفارش‌های من | ZERO Config","account-subscriptions":"اشتراک‌های من | ZERO Config","account-profile":"اطلاعات حساب | ZERO Config","account-seller":"پنل فروشندگی | ZERO Config","help":"راهنمای کامل | ZERO Config"}[page]||'ZERO Config';
- shell();trackStoreEvent('page_view','/'+page);initWelcome();zcInstallLocaleObserver();zcApplyLocale(localStorage.getItem('zc_locale')||'fa');
+ shell();trackStoreEvent('page_view','/'+page);initAppearance();zcInstallLocaleObserver();zcApplyLocale(localStorage.getItem('zc_locale')||'fa');
  const runners={index:init_index,categories:init_categories,catalog:init_catalog,product:init_product,builder:init_builder,cart:init_cart,auth:init_auth,checkout:init_checkout,account:init_account,settings:init_settings,help:init_help};
  const accountKinds={'account-orders':'orders','account-subscriptions':'subscriptions','account-profile':'profile','account-seller':'seller','account-lists':'lists','account-reviews':'reviews','account-addresses':'addresses','account-gifts':'gifts','account-messages':'messages','account-notifications':'notifications','account-recent':'recent'};
  const runner=runners[page]||(accountKinds[page]?()=>init_account_subpage(accountKinds[page]):null);
- Promise.resolve().then(()=>runner?runner():init_index()).catch(e=>{console.error(e);const root=document.querySelector('.page');if(root){const n=document.createElement('p');n.className='notice';n.setAttribute('role','alert');n.textContent='بارگذاری این بخش با خطا روبه‌رو شد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';root.prepend(n)}});
+ Promise.resolve().then(()=>runner?runner():init_index()).catch(e=>{
+  console.error('Page initialization failed:',e);
+  const root=document.querySelector('.page')||document.querySelector('#app');
+  const networkFailure=e instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(String(e?.message||''));
+  showZcRetry(root,networkFailure?'اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'بارگذاری این بخش ناموفق بود. دوباره تلاش کن.',()=>{renderPage()});
+ });
 }
 let zcRouteTransitionPending=false;
 function zcCommitRoute(){

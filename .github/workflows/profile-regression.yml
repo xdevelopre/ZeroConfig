@@ -76,7 +76,7 @@ jobs:
               ['index.html?page=account', 'profile']
             ]) {
               await page.goto(base + route, { waitUntil: 'domcontentloaded' });
-              if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
+              if (await page.locator('#zcWelcome').count()) failures.push('Welcome overlay must be removed from all routes');
               const dock = page.locator('.mobile-nav');
               await dock.waitFor({ state: 'visible', timeout: 10000 });
               if (await dock.locator('a').count() !== 4) failures.push(route + ': dock must have exactly four destinations');
@@ -91,7 +91,7 @@ jobs:
               if (metrics.dockPosition !== 'fixed') failures.push(route + ': dock is not fixed');
             }
             await page.goto(base + 'index.html', { waitUntil: 'domcontentloaded' });
-            if (await page.locator('#zcWelcome').count()) { await page.locator('#zcWelcomeConsent').check(); await page.locator('#zcWelcomeContinue').click(); }
+            if (await page.locator('#zcWelcome').count()) failures.push('Welcome overlay must not appear on the home route');
             await page.locator('.mobile-nav [data-nav="categories"]').click();
             await page.waitForURL(/page=categories/);
             await page.locator('.mobile-nav [data-nav="cart"]').click();
