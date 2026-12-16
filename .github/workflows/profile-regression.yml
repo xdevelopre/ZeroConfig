@@ -207,6 +207,10 @@ jobs:
             });
             filterPage.on('pageerror', e => failures.push('status filter pageerror: ' + e.message));
             await filterPage.goto(base + 'index.html?page=account', { waitUntil: 'domcontentloaded' });
+            if (await filterPage.locator('#zcWelcome').count()) {
+              await filterPage.locator('#zcWelcomeConsent').check();
+              await filterPage.locator('#zcWelcomeContinue').click();
+            }
             await filterPage.locator('.profile-status-actions').waitFor({ state: 'visible', timeout: 20000 });
             await filterPage.locator('.profile-status-action.status-current').click();
             await filterPage.waitForURL(url => url.searchParams.get('status') === 'current', { timeout: 20000 });
