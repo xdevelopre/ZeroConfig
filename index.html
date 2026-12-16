@@ -1297,7 +1297,7 @@ function applyZcMotion(mode){
  try{localStorage.setItem('zc_motion',safe)}catch{}
 }
 function initWelcome(){
- try{applyZcTheme(localStorage.getItem('zc_theme')||'light')}catch{applyZcTheme('light')}
+ try{applyZcTheme(localStorage.getItem('zc_theme')||'light');applyZcAccent(localStorage.getItem('zc_accent')||'rose');applyZcMotion(localStorage.getItem('zc_motion')||'full')}catch{applyZcTheme('light');applyZcAccent('rose');applyZcMotion('full')}
  let locale='fa';
  try{locale=localStorage.getItem('zc_locale')==='en'?'en':'fa'}catch{}
  if(localStorage.getItem('zc_welcome_accepted_v1')==='yes')return;
