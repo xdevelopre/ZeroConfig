@@ -1888,3 +1888,60 @@ html[data-zc-theme="dark"] .profile-dk .profile-shortcuts>a:nth-child(3) .profil
  .profile-dk .profile-shortcuts>a b{font-size:12px!important}
  .profile-dk .profile-shortcuts>a>span:last-child{font-size:9px!important}
 }
+
+/* Profile: replace the old icon/stat tiles with three text-only order-status buttons. */
+.profile-dk .profile-status-actions{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+ margin:14px 0 18px;padding:0;background:transparent;border:0;box-shadow:none;
+}
+.profile-dk .profile-status-action{
+ min-width:0;min-height:76px;padding:12px 7px;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ border:1px solid #e8ebef;border-radius:14px;background:#fff;
+ color:var(--ink,#202733);text-decoration:none;text-align:center;
+ box-shadow:0 3px 12px rgba(20,25,35,.035);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.profile-dk .profile-status-action:active{transform:scale(.97)}
+.profile-dk .profile-status-action b{font-size:20px;line-height:1.15;font-weight:900;color:inherit}
+.profile-dk .profile-status-action span{font-size:11px;line-height:1.45;font-weight:750;color:#697383}
+.profile-dk .profile-status-action.status-current b{color:#d28a24}
+.profile-dk .profile-status-action.status-delivered b{color:#239568}
+.profile-dk .profile-status-action.status-rejected b{color:#d95766}
+.account-order-filters{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+ margin:0 0 14px;
+}
+.account-order-filters a{
+ min-width:0;min-height:44px;padding:8px 7px;display:flex;align-items:center;justify-content:center;gap:7px;
+ border:1px solid #e8ebef;border-radius:12px;background:#fff;color:var(--ink,#202733);
+ text-decoration:none;font-size:11px;font-weight:800;
+}
+.account-order-filters a b{
+ min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;
+ border-radius:20px;background:#f1f3f6;color:#596273;font-size:10px;font-weight:900;
+}
+.account-order-filters a.active{border-color:var(--red,#e94a62);background:#fff5f6;color:var(--red,#e94a62)}
+.account-order-filters a.active b{background:#ffe0e5;color:#c93750}
+html[data-zc-theme="dark"] .profile-dk .profile-status-actions{background:transparent!important}
+html[data-zc-theme="dark"] .profile-dk .profile-status-action,
+html[data-zc-theme="dark"] .account-order-filters a{
+ background:#171f2b!important;border-color:#344154!important;color:#e9edf4!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+}
+html[data-zc-theme="dark"] .profile-dk .profile-status-action span{color:#aab5c5!important}
+html[data-zc-theme="dark"] .profile-dk .profile-status-action.status-current b{color:#f0bb70!important}
+html[data-zc-theme="dark"] .profile-dk .profile-status-action.status-delivered b{color:#65c99c!important}
+html[data-zc-theme="dark"] .profile-dk .profile-status-action.status-rejected b{color:#ff8797!important}
+html[data-zc-theme="dark"] .account-order-filters a b{background:#273343!important;color:#d4deeb!important}
+html[data-zc-theme="dark"] .account-order-filters a.active{background:#33232d!important;border-color:#b94a61!important;color:#ff8797!important}
+html[data-zc-theme="dark"] .account-order-filters a.active b{background:#52303b!important;color:#ffc1ca!important}
+@media(max-width:720px){
+ .profile-dk .profile-status-actions{gap:7px;margin:11px 0 16px}
+ .profile-dk .profile-status-action{min-height:68px;padding:10px 4px;border-radius:12px;gap:5px}
+ .profile-dk .profile-status-action b{font-size:18px}
+ .profile-dk .profile-status-action span{font-size:10px}
+ .account-order-filters{gap:6px}
+ .account-order-filters a{gap:5px;padding:7px 4px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.profile-dk .profile-status-action{transition:none}}
