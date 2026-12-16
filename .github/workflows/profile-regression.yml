@@ -100,6 +100,7 @@ jobs:
             await page.waitForURL(/page=account/);
             reports.push('bottom navigation click-through');
             await page.setViewportSize({ width: 1365, height: 900 });
+            await page.locator('.mobile-nav').waitFor({ state: 'visible', timeout: 15000 });
             const desktopDock = await page.locator('.mobile-nav').evaluate(el => ({
               visible: !!(el.getBoundingClientRect().width && el.getBoundingClientRect().height),
               fixed: getComputedStyle(el).position === 'fixed',
