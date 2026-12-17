@@ -107,7 +107,7 @@ jobs:
             if (await home.locator('#zcWelcome').count()) failures.push('Welcome overlay must remain removed from the storefront');
             const adAssets = await home.evaluate(async () => {
               const [cssResponse, adminResponse] = await Promise.all([
-                fetch('./storefront-reference.css?v=13'), fetch('./admin.html')
+                fetch('./storefront-reference.css?v=14'), fetch('./admin.html')
               ]);
               return { css: await cssResponse.text(), admin: await adminResponse.text(),
                 cssStatus: cssResponse.status, adminStatus: adminResponse.status };
