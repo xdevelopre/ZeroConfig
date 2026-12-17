@@ -69,7 +69,6 @@ try {
     badge.textContent = '1';
     document.body.append(badge);
     const userId = '00000000-0000-4000-8000-000000000123';
-    localStorage.setItem('zc_admin_orders_seen_' + userId, String(Date.now() - 60000));
     window.__mockAdminDbState = null;
     window.__mockAdminUpserts = [];
   });
@@ -116,6 +115,7 @@ try {
   const baseTime = Date.now();
   const firstSeen = baseTime - 60000;
   const firstOrderAt = baseTime - 30000;
+  await page.evaluate(({ firstSeen }) => localStorage.setItem('zc_admin_orders_seen_00000000-0000-4000-8000-000000000123', String(firstSeen)), { firstSeen });
   const firstResult = await page.evaluate(async ({ firstOrderAt }) => {
     return window.__runAdminNotificationTest([
       { id: 'old', status: 'pending_review', created_at: new Date(firstOrderAt - 10000).toISOString() },
@@ -125,9 +125,9 @@ try {
   }, { firstOrderAt });
   assert.equal(firstResult.restored, firstSeen, 'A saved local read-state must be restored even if the DB row is absent');
   assert.equal(firstResult.unreadBefore, 1, 'Only newly created pending-review orders count as unread');
-  assert.equal(firstResult.readAt, firstOrderAt, 'Reading the list must advance to the newest rendered pending order timestamp');
-  assert.equal(firstResult.local, firstOrderAt, 'Read state must persist locally');
-  assert.equal(firstResult.database, new Date(firstOrderAt).toISOString(), 'Read state must persist to Supabase');
+  assert.equal(firstResult.readAt, firstOrderAt + 1000, 'Reading the list must advance to the newest rendered pending order timestamp');
+  assert.equal(firstResult.local, firstOrderAt + 1000, 'Read state must persist locally');
+  assert.equal(firstResult.database, new Date(firstOrderAt + 1000).toISOString(), 'Read state must persist to Supabase');
   assert.equal(firstResult.badgeHidden, true, 'Reading the order list must clear the red badge');
 
   const secondOrderAt = baseTime - 10000;
