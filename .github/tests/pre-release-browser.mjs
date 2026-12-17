@@ -9,23 +9,23 @@ const indexHtml = fs.readFileSync('index.html', 'utf8');
 const cssText = fs.readFileSync('storefront-reference.css', 'utf8');
 
 for (const [file, html] of [['index.html', indexHtml], ['admin.html', adminHtml]]) {
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
   assert.ok(scripts.length, file + ' must contain an inline application script');
   for (const source of scripts) {
-    const wrapped = file === 'admin.html' ? '(async()=>{\\n' + source + '\\n})()' : source;
+    const wrapped = file === 'admin.html' ? '(async()=>{\n' + source + '\n})()' : source;
     new vm.Script(wrapped, { filename: file });
   }
 }
-assert.match(indexHtml, /storefront-reference\\.css\\?v=14/);
-assert.match(indexHtml, /current:\\['pending_review','accepted','awaiting_payment'\\]/);
-assert.match(indexHtml, /rejected:\\['rejected'\\]/);
+assert.match(indexHtml, /storefront-reference\.css\?v=14/);
+assert.match(indexHtml, /current:\['pending_review','accepted','awaiting_payment'\]/);
+assert.match(indexHtml, /rejected:\['rejected'\]/);
 assert.match(adminHtml, /pending_review','awaiting_payment/);
-assert.ok(!/aspect-ratio:16\\/6|۱۶:۶|۱۶۰۰×۶۰۰/.test(adminHtml), 'Admin ad preview and guidance must no longer use 16:6');
-assert.ok(!/aspect-ratio:16\\/6/.test(cssText), 'Storefront ad CSS must no longer use 16:6');
-assert.ok((cssText.match(/aspect-ratio:16\\/9/g) || []).length >= 5, 'All homepage ad frame rules must use 16:9');
+assert.ok(!/aspect-ratio:16\/6|۱۶:۶|۱۶۰۰×۶۰۰/.test(adminHtml), 'Admin ad preview and guidance must no longer use 16:6');
+assert.ok(!/aspect-ratio:16\/6/.test(cssText), 'Storefront ad CSS must no longer use 16:6');
+assert.ok((cssText.match(/aspect-ratio:16\/9/g) || []).length >= 5, 'All homepage ad frame rules must use 16:9');
 
 const start = adminHtml.indexOf('let adminOrdersLastSeenAt=0;');
-const end = adminHtml.indexOf('\\n\\nfunction activateAdminTab', start);
+const end = adminHtml.indexOf('\n\nfunction activateAdminTab', start);
 assert.ok(start >= 0 && end > start, 'Admin notification state helpers must be present');
 const readStateCode = adminHtml.slice(start, end);
 for (const required of ['getAdminOrdersLocalSeenAt', 'loadAdminOrdersSeenState', 'countUnreadAdminOrders', 'markAdminOrdersRead']) {
