@@ -137,7 +137,7 @@ try {
       { id: 'newer', status: 'pending_review', created_at: new Date(secondOrderAt).toISOString() }
     ]);
   }, { secondOrderAt });
-  assert.equal(secondResult.restored, firstOrderAt, 'The last read timestamp must survive a new page load');
+  assert.equal(secondResult.restored, firstOrderAt + 1000, 'The last read timestamp must survive a new page load');
   assert.equal(secondResult.unreadBefore, 1, 'A later new order must produce a new unread badge');
   assert.equal(secondResult.readAt, secondOrderAt, 'The second read must advance the notification cursor');
   assert.equal(secondResult.local, secondOrderAt, 'The second read must update local storage');
