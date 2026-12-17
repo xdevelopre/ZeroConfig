@@ -20,6 +20,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node.js for pre-deployment checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve checked-out files for pre-deployment browser tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/zero-config-pages-test.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/zero-config-pages-test.log
+          exit 1
+      - name: Run pre-deployment Chromium regression tests
+        env:
+          SITE_URL: http://127.0.0.1:4173/
+        run: node .github/tests/pre-release-browser.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -36,14 +57,6 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages
-      - name: Set up Node.js for browser checks
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install Chromium browser test runner
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
       - name: Smoke-test storefront and admin in Chromium
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
@@ -100,10 +113,11 @@ jobs:
                 cssStatus: cssResponse.status, adminStatus: adminResponse.status };
             });
             if (adAssets.cssStatus !== 200 || adAssets.adminStatus !== 200) failures.push('Advertisement CSS/admin assets did not load');
-            const adRules = [...adAssets.css.matchAll(/(?:\\.home-ad-image|\\.home-ad-link|\\.home-ad-rotator|\\.home-ad-slide \\.home-ad-image|\\.store-ad-admin-row>img)[^{]*\\{[^}]*\\}/g)].map(match => match[0]);
-            if (adRules.length < 5 || adRules.some(rule => !rule.includes('aspect-ratio:16/6'))) failures.push('Homepage or admin advertisement sizing is not consistently 16:6');
-            if (adAssets.admin.includes('تصویر ۱۶:۹') || !adAssets.admin.includes('۱۶۰۰×۶۰۰')) failures.push('Admin advertisement upload guidance is not 16:6');
-            reports.push({ welcome: 'removed', advertisementRatio: '16:6 verified in homepage CSS and admin preview' });
+            const adRules = [...adAssets.css.matchAll(/[^{}]+\\{[^}]*\\}/g)].map(match => match[0]).filter(rule => /(home-ad-image|home-ad-link|home-ad-rotator)/.test(rule) && /aspect-ratio/.test(rule));
+            const adminPreviewRule = adAssets.admin.match(/\\.store-ad-admin-row>img\\{[^}]*\\}/);
+            if (adRules.length < 5 || adRules.some(rule => !rule.includes('aspect-ratio:16/9'))) failures.push('Homepage advertisement sizing is not consistently 16:9');
+            if (!adminPreviewRule || !adminPreviewRule[0].includes('aspect-ratio:16/9') || !adAssets.admin.includes('تصویر افقی ۱۶:۹') || !adAssets.admin.includes('۱۶۰۰×۹۰۰')) failures.push('Admin advertisement preview or upload guidance is not 16:9');
+            reports.push({ welcome: 'removed', advertisementRatio: '16:9 verified in homepage CSS and admin preview' });
             const timing = await home.evaluate(() => {
               const n = performance.getEntriesByType('navigation')[0];
               return n ? { domContentLoadedMs: Math.round(n.domContentLoadedEventEnd),
