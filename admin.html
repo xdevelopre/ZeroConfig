@@ -525,6 +525,10 @@ function currentAdminTab(){
  const requested=new URLSearchParams(location.search).get('page')||'overview';
  return Object.prototype.hasOwnProperty.call(adminTabMeta,requested)?requested:'overview';
 }
+const adminOrdersSeenKey=()=> 'zc_admin_orders_seen_'+String(user?.id||'default');
+function getAdminOrdersSeenAt(){try{return Number(localStorage.getItem(adminOrdersSeenKey())||0)||0}catch{return 0}}
+function markAdminOrdersRead(){try{localStorage.setItem(adminOrdersSeenKey(),String(Date.now()))}catch{}}
+
 function activateAdminTab(tab){
  if(!Object.prototype.hasOwnProperty.call(adminTabMeta,tab))tab='overview';
  document.body.dataset.adminPage=tab;
@@ -539,6 +543,7 @@ function activateAdminTab(tab){
  if(title)title.textContent=meta.title;
  if(description)description.textContent=meta.description;
  document.title=meta.title+' | ZERO Config';
+ if(tab==='orders')markAdminOrdersRead();
  if(tab==='users')loadUsers();
  if(tab==='security')loadAuditLogs();
  if(tab==='sellers')loadSellerQueue();
@@ -810,7 +815,7 @@ function render(){
  $('#pendingCount').textContent=fa(orders.filter(x=>x.status==='pending_review').length);
  $('#priceCount').textContent=fa(builderSettings?.is_active?1:0);
  $('#productRows').innerHTML=products.map(p=>'<tr><td>'+(p.image_urls?.[0]?'<img class="admin-thumb" src="'+esc(p.image_urls[0])+'">':'—')+'</td><td><button type="button" class="product-name-edit" data-edit="'+p.id+'" title="برای ویرایش نام کلیک کنید">'+esc(p.title)+'</button></td><td>'+money(p.price_minor,p.currency)+'</td><td>'+(p.is_active?'فعال':'غیرفعال')+'</td><td><div class="actions"><button class="btn btn-light btn-sm" data-edit="'+p.id+'">ویرایش</button><button class="btn btn-light btn-sm" data-delete="'+p.id+'">غیرفعال‌سازی</button></div></td></tr>').join('');
- const pendingOrders=orders.filter(o=>['pending_review','awaiting_payment'].includes(o.status)); const newOrderCount=orders.filter(o=>o.status==='pending_review').length; const navCount=$('#ordersNavCount'); if(navCount){navCount.textContent=fa(newOrderCount);navCount.hidden=!newOrderCount;navCount.setAttribute('aria-label',fa(newOrderCount)+' سفارش جدید');} $('#orderRows').innerHTML=pendingOrders.map(o=>'<tr><td data-label="رهگیری"><b>'+esc(o.tracking_code)+'</b><br><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small></td><td data-label="مشتری">'+esc(o.contact)+'</td><td data-label="مبلغ">'+money(o.total_minor,o.currency)+'</td><td data-label="اقلام"><button class="btn btn-light btn-sm" data-items="'+o.id+'">مشاهده اقلام و سرویس</button></td><td data-label="وضعیت">'+({pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'}[o.status]||esc(o.status))+'</td><td data-label="پرداخت و تصمیم"><div class="field"><input id="note-'+o.id+'" placeholder="یادداشت برای مشتری" value="'+esc(o.admin_note||'')+'"></div><div class="actions"><button class="btn btn-red btn-sm" data-sendcard="'+o.id+'">ارسال اطلاعات کارت</button><button class="btn btn-light btn-sm" data-reject="'+o.id+'">رد سفارش</button><button class="btn btn-dark btn-sm" data-paid="'+o.id+'">ثبت پرداخت موفق</button></div></td></tr>').join('')||'<tr><td colspan="6"><div class="empty">سفارش در انتظار بررسی یا پرداختی وجود ندارد.</div></td></tr>';
+ const pendingOrders=orders.filter(o=>['pending_review','awaiting_payment'].includes(o.status)); if(currentAdminTab()==='orders')markAdminOrdersRead(); const seenAt=getAdminOrdersSeenAt(); const newOrderCount=orders.filter(o=>o.status==='pending_review'&&Date.parse(o.created_at||'')>seenAt).length; const navCount=$('#ordersNavCount'); if(navCount){navCount.textContent=fa(newOrderCount);navCount.hidden=!newOrderCount;navCount.setAttribute('aria-label',fa(newOrderCount)+' سفارش جدید');} $('#orderRows').innerHTML=pendingOrders.map(o=>'<tr><td data-label="رهگیری"><b>'+esc(o.tracking_code)+'</b><br><small>'+new Date(o.created_at).toLocaleString('fa-IR')+'</small></td><td data-label="مشتری">'+esc(o.contact)+'</td><td data-label="مبلغ">'+money(o.total_minor,o.currency)+'</td><td data-label="اقلام"><button class="btn btn-light btn-sm" data-items="'+o.id+'">مشاهده اقلام و سرویس</button></td><td data-label="وضعیت">'+({pending_review:'در انتظار بررسی',accepted:'تأییدشده',rejected:'ردشده',awaiting_payment:'منتظر پرداخت',paid:'پرداخت‌شده',fulfilled:'تحویل‌شده'}[o.status]||esc(o.status))+'</td><td data-label="پرداخت و تصمیم"><div class="field"><input id="note-'+o.id+'" placeholder="یادداشت برای مشتری" value="'+esc(o.admin_note||'')+'"></div><div class="actions"><button class="btn btn-red btn-sm" data-sendcard="'+o.id+'">ارسال اطلاعات کارت</button><button class="btn btn-light btn-sm" data-reject="'+o.id+'">رد سفارش</button><button class="btn btn-dark btn-sm" data-paid="'+o.id+'">ثبت پرداخت موفق</button></div></td></tr>').join('')||'<tr><td colspan="6"><div class="empty">سفارش در انتظار بررسی یا پرداختی وجود ندارد.</div></td></tr>';
  const paidOrders=orders.filter(o=>['paid','fulfilled'].includes(o.status));
  $('#paidOrderRows').innerHTML=paidOrders.map(o=>{
   const proof=adminPaymentReports.find(x=>x.order_id===o.id&&x.status==='confirmed');
