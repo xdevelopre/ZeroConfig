@@ -536,7 +536,7 @@ function getAdminOrdersSeenAt(){return adminOrdersLastSeenAt||0}
 function markAdminOrdersRead(){
  if(!user?.id||!supabase)return;
  const seenAt=Date.now();
- if(seenAt-adminOrdersLastSeenAt<1000)return;
+ if(seenAt<=adminOrdersLastSeenAt)return;
  adminOrdersLastSeenAt=seenAt;
  try{localStorage.setItem('zc_admin_orders_seen_'+user.id,String(seenAt))}catch{}
  const iso=new Date(seenAt).toISOString();
@@ -557,7 +557,6 @@ function activateAdminTab(tab){
  if(title)title.textContent=meta.title;
  if(description)description.textContent=meta.description;
  document.title=meta.title+' | ZERO Config';
- if(tab==='orders')markAdminOrdersRead();
  if(tab==='users')loadUsers();
  if(tab==='security')loadAuditLogs();
  if(tab==='sellers')loadSellerQueue();
