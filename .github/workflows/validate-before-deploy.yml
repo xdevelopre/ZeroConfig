@@ -1,0 +1,36 @@
+name: Pre-release validation — ZERO Config
+on:
+  push:
+    branches:
+      - fix/orders-badge-and-ad-ratio
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the branch build locally
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/zero-config-validation.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/zero-config-validation.log
+          exit 1
+      - name: Run real Chromium regression tests before release
+        env:
+          SITE_URL: http://127.0.0.1:4173/
+        run: node .github/tests/pre-release-browser.mjs
