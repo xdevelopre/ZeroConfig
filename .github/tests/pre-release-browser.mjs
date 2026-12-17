@@ -113,8 +113,8 @@ try {
   await page.addScriptTag({ content: harness });
 
   const baseTime = Date.now();
-  const firstSeen = baseTime - 60000;
   const firstOrderAt = baseTime - 30000;
+  const firstSeen = firstOrderAt - 5000;
   await page.evaluate(({ firstSeen }) => localStorage.setItem('zc_admin_orders_seen_00000000-0000-4000-8000-000000000123', String(firstSeen)), { firstSeen });
   const firstResult = await page.evaluate(async ({ firstOrderAt }) => {
     return window.__runAdminNotificationTest([
@@ -133,7 +133,7 @@ try {
   const secondOrderAt = baseTime - 10000;
   const secondResult = await page.evaluate(async ({ secondOrderAt }) => {
     return window.__runAdminNotificationTest([
-      { id: 'seen', status: 'pending_review', created_at: new Date(secondOrderAt - 10000).toISOString() },
+      { id: 'seen', status: 'pending_review', created_at: new Date(secondOrderAt - 20000).toISOString() },
       { id: 'newer', status: 'pending_review', created_at: new Date(secondOrderAt).toISOString() }
     ]);
   }, { secondOrderAt });
