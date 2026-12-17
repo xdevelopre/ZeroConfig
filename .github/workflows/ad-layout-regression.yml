@@ -1,0 +1,100 @@
+name: ZERO Config ad layout regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "admin.html"
+      - "storefront-reference.css"
+      - ".github/workflows/ad-layout-regression.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ad-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local storefront
+        run: |
+          python3 -m http.server 4173 --directory . >/tmp/zero-config-ad-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/index.html >/dev/null && exit 0; sleep 1; done
+          cat /tmp/zero-config-ad-http.log
+          exit 1
+      - name: Verify full image, caption placement, and admin preview on mobile and desktop
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          const reports = [];
+          try {
+            for (const viewport of [{ width: 390, height: 844 }, { width: 1365, height: 900 }]) {
+              const page = await browser.newPage({ viewport });
+              await page.goto('http://127.0.0.1:4173/index.html', { waitUntil: 'domcontentloaded' });
+              await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+              const homeState = await page.evaluate(async () => {
+                const rotator = document.createElement('div');
+                rotator.className = 'home-ad-rotator';
+                rotator.innerHTML = '<a class="home-ad-link home-ad-slide is-active"><img class="home-ad-image" alt="test creative"><span class="home-ad-caption"><small>تبلیغات</small><b>عنوان کامل تبلیغ آزمایشی</b><i>مشاهده</i></span></a>';
+                document.body.append(rotator);
+                const img = rotator.querySelector('img');
+                img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600"><rect width="1600" height="600" fill="#ddd"/><text x="800" y="300" text-anchor="middle" font-size="80">FULL IMAGE TEST</text></svg>');
+                await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+                const slide = rotator.querySelector('.home-ad-slide');
+                const caption = rotator.querySelector('.home-ad-caption');
+                const box = el => { const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height, bottom:r.bottom, right:r.right }; };
+                const result = {
+                  viewport: innerWidth,
+                  rotator: box(rotator),
+                  slide: box(slide),
+                  image: box(img),
+                  caption: box(caption),
+                  natural: { width:img.naturalWidth, height:img.naturalHeight },
+                  styles: {
+                    layout:getComputedStyle(rotator).display,
+                    slidePosition:getComputedStyle(slide).position,
+                    objectFit:getComputedStyle(img).objectFit,
+                    imageHeight:getComputedStyle(img).height,
+                    captionPosition:getComputedStyle(caption).position
+                  }
+                };
+                rotator.remove();
+                return result;
+              });
+              if (homeState.natural.width !== 1600 || homeState.natural.height !== 600) failures.push('Test creative did not load: ' + JSON.stringify(homeState));
+              if (homeState.styles.layout !== 'grid' || homeState.styles.slidePosition !== 'relative') failures.push('Homepage ad is not in normal grid layout: ' + JSON.stringify(homeState));
+              if (homeState.styles.objectFit !== 'contain' || homeState.styles.captionPosition !== 'static') failures.push('Homepage image/caption fitting is incorrect: ' + JSON.stringify(homeState));
+              if (homeState.image.width > homeState.rotator.width + 1 || homeState.image.right > homeState.rotator.right + 1) failures.push('Homepage image extends outside its frame: ' + JSON.stringify(homeState));
+              if (homeState.caption.y < homeState.image.bottom - 1) failures.push('Homepage caption overlaps the image: ' + JSON.stringify(homeState));
+              if (homeState.rotator.height < homeState.image.height + homeState.caption.height - 1) failures.push('Homepage frame clips the caption: ' + JSON.stringify(homeState));
+              reports.push('homepage ' + viewport.width + 'px: full 16:6 image fitted with contain; caption is separate and visible');
+              await page.goto('http://127.0.0.1:4173/admin.html', { waitUntil: 'domcontentloaded' });
+              const adminState = await page.evaluate(() => {
+                const row = document.createElement('article');
+                row.className = 'store-ad-admin-row';
+                row.innerHTML = '<img alt="preview">';
+                document.body.append(row);
+                const img = row.querySelector('img'), s = getComputedStyle(img);
+                const result = { objectFit:s.objectFit, aspectRatio:s.aspectRatio, width:img.getBoundingClientRect().width };
+                row.remove();
+                return result;
+              });
+              if (adminState.objectFit !== 'contain' || !adminState.aspectRatio.includes('16 / 6')) failures.push('Admin ad preview is not fitted to 16:6: ' + JSON.stringify(adminState));
+              reports.push('admin ' + viewport.width + 'px: 16:6 preview uses contain');
+              await page.close();
+            }
+            console.log(JSON.stringify({ reports, failures }, null, 2));
+            if (failures.length) process.exitCode = 1;
+          } finally {
+            await browser.close();
+          }
+          NODE
