@@ -863,18 +863,26 @@ async function init_account_subpage(kind){
   const bankReady=cardNumber.length===16&&String(settings.card_holder_name||'').trim().length>0;
   const moneyToman=minor=>money(minor,'IRR');
   const statusSets={
-   current:['accepted','awaiting_payment'],
+   current:['pending_review','accepted','awaiting_payment'],
    delivered:['paid','fulfilled'],
-   rejected:['rejected','pending_review']
+   rejected:['rejected']
   };
   const filterParam=new URLSearchParams(location.search).get('status')||'all';
   const selectedFilter=Object.prototype.hasOwnProperty.call(statusSets,filterParam)?filterParam:'all';
+  const rejectedSeenKey='zc_customer_rejected_seen_'+String(user.id);
+  let rejectedSeenAt=0;
+  try{rejectedSeenAt=Number(localStorage.getItem(rejectedSeenKey)||0)||0}catch{}
+  if(selectedFilter==='rejected'){
+   rejectedSeenAt=Date.now();
+   try{localStorage.setItem(rejectedSeenKey,String(rejectedSeenAt))}catch{}
+  }
+  const unreadRejectedCount=orders.filter(o=>o.status==='rejected'&&Date.parse(o.created_at||'')>rejectedSeenAt).length;
   const visibleOrders=selectedFilter==='all'?orders:orders.filter(o=>statusSets[selectedFilter].includes(o.status));
   const faCount=rows=>fa(rows.length);
   const filterMarkup='<nav class="account-order-filters" aria-label="فیلتر سفارش‌ها">'+
    '<a data-native-navigation class="'+(selectedFilter==='current'?'active':'')+'" href="index.html?page=account-orders&status=current"><span>جاری</span><b>'+faCount(orders.filter(o=>statusSets.current.includes(o.status)))+'</b></a>'+
    '<a data-native-navigation class="'+(selectedFilter==='delivered'?'active':'')+'" href="index.html?page=account-orders&status=delivered"><span>تحویل‌شده</span><b>'+faCount(orders.filter(o=>statusSets.delivered.includes(o.status)))+'</b></a>'+
-   '<a data-native-navigation class="order-filter-rejected '+(selectedFilter==='rejected'?'active':'')+'" href="index.html?page=account-orders&status=rejected"><span>ردشده</span><b>'+faCount(orders.filter(o=>statusSets.rejected.includes(o.status)))+'</b><i class="order-filter-alert" aria-hidden="true">'+faCount(orders.filter(o=>statusSets.rejected.includes(o.status)))+'</i></a>'+
+   '<a data-native-navigation class="order-filter-rejected '+(selectedFilter==='rejected'?'active':'')+'" href="index.html?page=account-orders&status=rejected"><span>ردشده</span><b>'+faCount(orders.filter(o=>statusSets.rejected.includes(o.status)))+'</b><i class="order-filter-alert" aria-hidden="true">'+(unreadRejectedCount?fa(unreadRejectedCount):'')+'</i></a>'+
    '</nav>';
   root.innerHTML=filterMarkup+(visibleOrders.length?visibleOrders.map(o=>{
    const latest=reports.find(r=>r.order_id===o.id);
