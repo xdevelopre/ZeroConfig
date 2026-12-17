@@ -1286,7 +1286,7 @@ html[data-zc-theme="dark"] .zc-subscription-modal{background:#17202c!important;c
 .settings-footnote{text-align:center;color:#8b929e;font-size:10px;margin:18px 0}
 .home-banner.home-banner-ad{display:block;min-height:0;padding:0;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e8ebef;box-shadow:0 8px 28px rgba(20,28,44,.07)}
 .home-ad-link{display:block;color:inherit}
-.home-ad-image{display:block;width:100%;aspect-ratio:16/6;object-fit:contain;object-position:center;background:#f4f5f7}
+.home-ad-image{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#f4f5f7}
 .home-ad-caption{display:flex;align-items:center;gap:12px;padding:11px 15px;background:#fff}
 .home-ad-caption small{font-size:9px;font-weight:800;color:#ef4056;border:1px solid #ffd1d8;border-radius:20px;padding:4px 8px}
 .home-ad-caption b{font-size:13px;flex:1}
@@ -1807,8 +1807,8 @@ html[data-zc-accent] textarea:focus-visible{
 @keyframes zcViewOld{to{opacity:0;transform:translateY(-4px)}}
 @keyframes zcViewNew{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .home-banner-ad{overflow:hidden;border-radius:20px}
-.home-ad-link{display:block;position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:16/6;background:#f0f1f3}
-.home-ad-image{display:block;width:100%;height:100%;aspect-ratio:16/6;object-fit:contain;object-position:center}
+.home-ad-link{display:block;position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:16/9;background:#f0f1f3}
+.home-ad-image{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center}
 .home-ad-caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.66));color:#fff}
 .home-ad-caption small,.home-ad-caption b,.home-ad-caption i{color:#fff}
 .empty-with-art img,.account-empty-art-panel img{display:block;width:min(100%,240px);max-height:210px;object-fit:contain;margin:0 auto 12px}
@@ -2041,7 +2041,7 @@ html[data-zc-theme="dark"] .empty-with-art .cart-empty-illustration{
 
 /* Multi-ad homepage carousel: up to ten active creatives, five-second rotation. */
 .home-ad-rotator{
- position:relative;display:block;width:100%;aspect-ratio:16/6;overflow:hidden;
+ position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;
  background:#f0f1f3;isolation:isolate;
 }
 .home-ad-slide{
@@ -2054,7 +2054,7 @@ html[data-zc-theme="dark"] .empty-with-art .cart-empty-illustration{
  opacity:1;transform:translate3d(0,0,0);pointer-events:auto;z-index:1;
 }
 .home-ad-slide .home-ad-image{
- width:100%;height:100%;aspect-ratio:16/6;object-fit:contain;object-position:center;
+ width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;
 }
 .home-ad-dots{
  position:absolute;z-index:4;top:12px;left:12px;display:flex;align-items:center;
