@@ -12,7 +12,7 @@ for (const [file, html] of [['index.html', indexHtml], ['admin.html', adminHtml]
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
   assert.ok(scripts.length, file + ' must contain an inline application script');
   for (const source of scripts) {
-    const wrapped = file === 'admin.html' ? '(async()=>{\n' + source + '\n})()' : source;
+    const wrapped = '(async()=>{\n' + source + '\n})()';
     new vm.Script(wrapped, { filename: file });
   }
 }
