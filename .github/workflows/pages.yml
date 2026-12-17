@@ -113,11 +113,10 @@ jobs:
                 cssStatus: cssResponse.status, adminStatus: adminResponse.status };
             });
             if (adAssets.cssStatus !== 200 || adAssets.adminStatus !== 200) failures.push('Advertisement CSS/admin assets did not load');
-            const adRules = [...adAssets.css.matchAll(/[^{}]+\\{[^}]*\\}/g)].map(match => match[0]).filter(rule => /(home-ad-image|home-ad-link|home-ad-rotator)/.test(rule) && /aspect-ratio/.test(rule));
-            const adminPreviewRule = adAssets.admin.match(/\\.store-ad-admin-row>img\\{[^}]*\\}/);
-            if (adRules.length < 5 || adRules.some(rule => !rule.includes('aspect-ratio:16/9'))) failures.push('Homepage advertisement sizing is not consistently 16:9');
-            if (!adminPreviewRule || !adminPreviewRule[0].includes('aspect-ratio:16/9') || !adAssets.admin.includes('تصویر افقی ۱۶:۹') || !adAssets.admin.includes('۱۶۰۰×۹۰۰')) failures.push('Admin advertisement preview or upload guidance is not 16:9');
-            reports.push({ welcome: 'removed', advertisementRatio: '16:9 verified in homepage CSS and admin preview' });
+            const adRules = [...adAssets.css.matchAll(/[^{}]+\{[^}]*\}/g)].map(match => match[0]).filter(rule => /(home-ad-image|home-ad-link|home-ad-rotator)/.test(rule) && /aspect-ratio/.test(rule));
+            const adminPreviewRules = [...adAssets.admin.matchAll(/\.store-ad-admin-row>img\{[^}]*\}/g)].map(match => match[0]);
+            if (adRules.length < 5 || adRules.some(rule => !rule.includes('aspect-ratio:16/9'))) failures.push('Homepage advertisement sizing is not consistently 16:9: ' + JSON.stringify(adRules));
+            if (!adminPreviewRules.some(rule => rule.includes('aspect-ratio:16/9')) || !adAssets.admin.includes('تصویر افقی ۱۶:۹') || !adAssets.admin.includes('۱۶۰۰×۹۰۰')) failures.push('Admin advertisement preview or upload guidance is not 16:9: ' + JSON.stringify(adminPreviewRules));
             const timing = await home.evaluate(() => {
               const n = performance.getEntriesByType('navigation')[0];
               return n ? { domContentLoadedMs: Math.round(n.domContentLoadedEventEnd),
