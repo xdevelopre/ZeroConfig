@@ -525,9 +525,23 @@ function currentAdminTab(){
  const requested=new URLSearchParams(location.search).get('page')||'overview';
  return Object.prototype.hasOwnProperty.call(adminTabMeta,requested)?requested:'overview';
 }
-const adminOrdersSeenKey=()=> 'zc_admin_orders_seen_'+String(user?.id||'default');
-function getAdminOrdersSeenAt(){try{return Number(localStorage.getItem(adminOrdersSeenKey())||0)||0}catch{return 0}}
-function markAdminOrdersRead(){try{localStorage.setItem(adminOrdersSeenKey(),String(Date.now()))}catch{}}
+let adminOrdersLastSeenAt=0;
+async function loadAdminOrdersSeenState(){
+ if(!user?.id||!supabase)return;
+ const result=await supabase.from('store_admin_notification_state').select('orders_last_seen_at').eq('user_id',user.id).maybeSingle();
+ if(result.error){console.warn('Admin order read-state unavailable:',result.error.message);try{adminOrdersLastSeenAt=Number(localStorage.getItem('zc_admin_orders_seen_'+user.id)||0)||0}catch{};return}
+ adminOrdersLastSeenAt=result.data?.orders_last_seen_at?Date.parse(result.data.orders_last_seen_at):0;
+}
+function getAdminOrdersSeenAt(){return adminOrdersLastSeenAt||0}
+function markAdminOrdersRead(){
+ if(!user?.id||!supabase)return;
+ const seenAt=Date.now();
+ if(seenAt-adminOrdersLastSeenAt<1000)return;
+ adminOrdersLastSeenAt=seenAt;
+ try{localStorage.setItem('zc_admin_orders_seen_'+user.id,String(seenAt))}catch{}
+ const iso=new Date(seenAt).toISOString();
+ supabase.from('store_admin_notification_state').upsert({user_id:user.id,orders_last_seen_at:iso,updated_at:iso},{onConflict:'user_id'}).then(({error})=>{if(error)console.warn('Could not persist admin order read-state:',error.message)});
+}
 
 function activateAdminTab(tab){
  if(!Object.prototype.hasOwnProperty.call(adminTabMeta,tab))tab='overview';
@@ -575,6 +589,7 @@ async function initAdmin(){
   if(error){msg('#loginMsg','تأیید نقش مدیر در پایگاه داده ناموفق بود: '+error.message);return}
   if(data!==true){await supabase.auth.signOut();user=null;msg('#loginMsg','این حساب در فهرست مدیران مجاز نیست.');return}
   $('#loginBox').hidden=true;$('#adminApp').hidden=false;
+  await loadAdminOrdersSeenState();
   activateAdminTab(currentAdminTab());
   await loadAll();
   if(!orderChannel){
