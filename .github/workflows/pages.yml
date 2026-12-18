@@ -1,4 +1,4 @@
-name: Deploy ZERO Config to GitHub Pages
+name: Deploy Digi Zero to GitHub Pages
 # Profile route checks are updated for the dedicated account pages.
 on:
   push:

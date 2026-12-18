@@ -1,6 +1,6 @@
-# ZERO Config
+# دیجی زیرو (Digi Zero)
 
-Persian RTL storefront backed by an independent Supabase project.
+فروشگاه اینترنتی فارسی و راست‌به‌چپ دیجی زیرو، متصل به پروژه مستقل Supabase. مسیر انتشار فعلی برای جلوگیری از شکستن لینک‌ها بدون تغییر باقی می‌ماند.
 
 - Project URL: `urycbuj.supabase.co`
 - Browser client uses only the public publishable key in `supabase-config.js`.
