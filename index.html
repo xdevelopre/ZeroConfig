@@ -281,6 +281,29 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 .category-round-tile b{font-size:12px}
 @media(max-width:1100px){#homeCategories,.category-screen-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 10px}#homeCategories .dz-category-tile-image,.category-round-image{width:92px;height:92px}}
 @media(max-width:720px){#homeCategories,.category-screen-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 6px;padding-left:0;padding-right:0}#homeCategories .dz-category-tile-image,.category-round-image{width:74px;height:74px}#homeCategories .dz-category-tile b,.category-round-tile b{font-size:10px;line-height:1.55}.category-ribbon-row[data-ribbon-roots]{gap:7px;padding:7px 10px}.category-ribbon-row a.category-ribbon-link{width:64px;min-width:64px}.category-ribbon-thumb{width:50px;height:50px}.category-ribbon-label{font-size:9px}}
+</style><style id="dz-product-controls-v2">
+.dz-product-purchase{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dz-product-qty-stepper{display:inline-flex;align-items:center;direction:ltr;min-width:116px;height:42px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;overflow:hidden}
+.dz-product-qty-stepper button{width:38px;height:40px;border:0;background:#f7f8fa;color:#283247;font-size:22px;font-weight:700;line-height:1}
+.dz-product-qty-stepper button:disabled{opacity:.35;cursor:not-allowed}
+.dz-product-qty-stepper output{display:grid;place-items:center;min-width:38px;padding:0 6px;font-size:14px;font-weight:900;color:#273247;font-variant-numeric:tabular-nums}
+.dz-product-purchase #add{flex:1;min-width:180px}
+.review-composer{margin-top:16px;border:1px solid #e6e9ef;border-radius:14px;background:#fff;overflow:hidden}
+.review-compose-trigger{width:100%;min-height:58px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:#f8f9fb;text-align:right;color:#344054;cursor:pointer}
+.review-compose-trigger span{display:grid;gap:2px}
+.review-compose-trigger b{font-size:12px}
+.review-compose-trigger small{font-size:10px;color:#7a8494}
+.review-compose-trigger i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e60012;color:white;font-size:22px;font-style:normal}
+.review-compose-fields{padding:16px;border-top:1px solid #edf0f4;animation:dzReviewExpand .22s ease-out}
+.review-compose-fields[hidden]{display:none!important}
+.review-compose-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.review-compose-head h3{margin:0;font-size:15px}
+.review-compose-close{width:32px;height:32px;border:0;border-radius:50%;background:#f1f3f6;color:#4b5565;font-size:22px}
+.review-compose-fields textarea{min-height:118px;resize:vertical;line-height:1.9}
+.review-compose-fields .btn{min-width:160px}
+@keyframes dzReviewExpand{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.dz-product-purchase{gap:9px}.dz-product-purchase #add{flex-basis:100%}.dz-product-qty-stepper{height:40px}.review-compose-fields{padding:12px}}
+@media(prefers-reduced-motion:reduce){.review-compose-fields{animation:none}}
 </style></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
@@ -777,16 +800,51 @@ async function init_product(){
  '<div class="dz-product-meta">'+(p.brand?'<span>برند: <b>'+escapeHtml(p.brand)+'</b></span>':'')+(p.model?'<span>مدل: <b>'+escapeHtml(p.model)+'</b></span>':'')+'<span>نوع: <b>'+escapeHtml(labels[p.product_type]||'محصول')+'</b></span></div>'+
  '<div class="dz-product-highlights"><div><small>فروشنده</small><b>'+escapeHtml(storeName)+'</b><span>'+escapeHtml(storeDescription)+'</span></div><div><small>گارانتی</small><b>'+escapeHtml(p.warranty||'اصالت و سلامت فیزیکی کالا')+'</b></div><div><small>ارسال و تحویل</small><b>'+escapeHtml(p.shipping_info||'جزئیات تحویل پس از ثبت سفارش اعلام می‌شود.')+'</b></div></div>'+
  '<div class="dz-product-stock">'+(available?(p.stock===null?'موجود و آمادهٔ سفارش':'موجودی: '+fa(p.stock)+' عدد'):'در حال حاضر موجود نیست')+'</div><div class="dz-product-price">'+money(p.price_minor,p.currency)+(p.currency==='IRR'?'':' '+escapeHtml(p.currency))+'</div>'+
- '<div class="dz-product-purchase"><label for="dzProductQty">تعداد</label><input id="dzProductQty" type="number" min="1" max="'+qtyMax+'" value="1" '+(available?'':'disabled')+'><button class="btn btn-red" id="add" '+(available?'':'disabled')+'>افزودن به سبد خرید</button></div>'+
+ '<div class="dz-product-purchase"><label>تعداد</label><div class="dz-product-qty-stepper" role="group" aria-label="انتخاب تعداد کالا"><button type="button" data-product-qty="-1" aria-label="کاهش تعداد" disabled>−</button><output id="dzProductQty" aria-live="polite">۱</output><button type="button" data-product-qty="1" aria-label="افزایش تعداد" >+</button></div><button class="btn btn-red" id="add" >افزودن به سبد خرید</button></div>'+
  '<div class="dz-product-assurance"><span>✓ پیگیری سفارش در حساب کاربری</span><span>✓ شناسه و مشخصات کالا ثبت‌شده</span><span>✓ پاسخ‌گویی فروشنده از مسیر پشتیبانی</span></div></section></div>'+
  '<section class="dz-product-details"><nav class="dz-product-tabs"><a href="#dz-overview">معرفی محصول</a><a href="#dz-specs">مشخصات فنی</a><a href="#dz-warranty">گارانتی و ارسال</a><a href="#dz-reviews">دیدگاه کاربران</a></nav>'+
  '<section id="dz-overview" class="panel"><h2>معرفی محصول</h2><p class="dz-product-description">'+escapeHtml(p.description||p.short_description||'توضیحی برای این کالا ثبت نشده است.')+'</p></section>'+
  '<section id="dz-specs" class="panel"><h2>مشخصات فنی</h2><table class="spec-table"><tbody>'+specMarkup+'</tbody></table></section>'+
  '<section id="dz-warranty" class="panel"><h2>گارانتی و شرایط ارسال</h2><div class="dz-product-policy"><div><b>گارانتی</b><p>'+escapeHtml(p.warranty||'اصالت و سلامت فیزیکی کالا')+'</p></div><div><b>شرایط تحویل</b><p>'+escapeHtml(p.shipping_info||'جزئیات ارسال یا تحویل پس از بررسی سفارش اعلام می‌شود.')+'</p></div></div></section>'+
  '<section id="dz-reviews" class="panel review-panel"><h2>دیدگاه و امتیاز کاربران</h2><div class="dz-review-summary">'+(ratingCount?'<strong>'+avgRating.toFixed(1)+'</strong><span>از ۵ · '+fa(ratingCount)+' دیدگاه تأییدشده</span>':'<span>هنوز دیدگاه تأییدشده‌ای وجود ندارد.</span>')+'</div><div id="reviewsList">'+(reviews.map(x=>'<article class="review-item"><b>'+escapeHtml(x.title||'دیدگاه کاربر')+'</b><span>'+('★'.repeat(Number(x.rating)||0))+'</span><p>'+escapeHtml(x.body)+'</p>'+(x.admin_reply?'<small>پاسخ مدیر: '+escapeHtml(x.admin_reply)+'</small>':'')+'</article>').join('')||'<p>هنوز دیدگاهی تأیید نشده است.</p>')+'</div>'+
- '<form id="reviewForm"><h3>ثبت دیدگاه</h3><div class="field"><label for="reviewRating">امتیاز</label><select id="reviewRating"><option value="5">۵ - عالی</option><option value="4">۴ - خوب</option><option value="3">۳ - متوسط</option><option value="2">۲ - ضعیف</option><option value="1">۱ - بسیار ضعیف</option></select></div><div class="field"><label for="reviewTitle">عنوان</label><input id="reviewTitle" maxlength="120"></div><div class="field"><label for="reviewBody">متن دیدگاه</label><textarea id="reviewBody" required minlength="5" maxlength="2000"></textarea></div><button class="btn btn-red">ارسال برای بررسی</button><p id="reviewMsg" class="product-desc"></p></form></section></section>'+
+ '<form id="reviewForm" class="review-composer"><button type="button" id="reviewComposeTrigger" class="review-compose-trigger" aria-expanded="false" aria-controls="reviewComposeFields"><span><b>ثبت دیدگاه شما</b><small>برای نوشتن نظر، این قسمت را باز کنید</small></span><i aria-hidden="true">＋</i></button><div id="reviewComposeFields" class="review-compose-fields" hidden><div class="review-compose-head"><h3>ثبت دیدگاه</h3><button type="button" id="reviewComposeClose" class="review-compose-close" aria-label="بستن فرم">×</button></div><div class="field"><label for="reviewRating">امتیاز</label><select id="reviewRating"><option value="5">۵ - عالی</option><option value="4">۴ - خوب</option><option value="3">۳ - متوسط</option><option value="2">۲ - ضعیف</option><option value="1">۱ - بسیار ضعیف</option></select></div><div class="field"><label for="reviewTitle">عنوان</label><input id="reviewTitle" maxlength="120" placeholder="خلاصه تجربه شما از این کالا"></div><div class="field"><label for="reviewBody">متن دیدگاه</label><textarea id="reviewBody" required minlength="5" maxlength="2000" rows="5" placeholder="نقاط قوت، ضعف و تجربه استفاده را بنویسید…"></textarea></div><button class="btn btn-red" type="submit">ارسال برای بررسی</button><p id="reviewMsg" class="product-desc" role="status" aria-live="polite"></p></div></form></section></section>'+
  (relatedMarkup?'<section class="dz-product-similar panel"><h2>کالاهای مشابه</h2><div class="product-grid">'+relatedMarkup+'</div></section>':'');
- document.getElementById('add').onclick=()=>{const qty=Math.max(1,Math.min(qtyMax,Number(document.getElementById('dzProductQty').value)||1));for(let i=0;i<qty;i++)addProduct(p)};
+ let selectedQuantity=1;
+ const quantityOutput=document.getElementById('dzProductQty');
+ const quantityButtons=[...root.querySelectorAll('[data-product-qty]')];
+ const updateProductQuantity=()=>{
+  quantityOutput.textContent=fa(selectedQuantity);
+  quantityButtons.forEach(button=>{
+   const delta=Number(button.dataset.productQty);
+   button.disabled=!available||(delta<0?selectedQuantity<=1:selectedQuantity>=qtyMax);
+  });
+ };
+ quantityButtons.forEach(button=>button.addEventListener('click',()=>{
+  const delta=Number(button.dataset.productQty);
+  if(!Number.isFinite(delta))return;
+  selectedQuantity=Math.max(1,Math.min(qtyMax,selectedQuantity+delta));
+  updateProductQuantity();
+ }));
+ updateProductQuantity();
+ document.getElementById('add').onclick=()=>addProduct(p,selectedQuantity);
+ const reviewTrigger=document.getElementById('reviewComposeTrigger');
+ const reviewFields=document.getElementById('reviewComposeFields');
+ const openReviewForm=()=>{
+  reviewFields.hidden=false;
+  root.querySelector('#reviewForm').classList.add('is-expanded');
+  reviewTrigger.setAttribute('aria-expanded','true');
+  reviewTrigger.hidden=true;
+  document.getElementById('reviewBody').focus({preventScroll:true});
+ };
+ const closeReviewForm=()=>{
+  reviewFields.hidden=true;
+  root.querySelector('#reviewForm').classList.remove('is-expanded');
+  reviewTrigger.setAttribute('aria-expanded','false');
+  reviewTrigger.hidden=false;
+  reviewTrigger.focus({preventScroll:true});
+ };
+ reviewTrigger.addEventListener('click',openReviewForm);
+ document.getElementById('reviewComposeClose').addEventListener('click',closeReviewForm);
  document.querySelectorAll('[data-img]').forEach(t=>t.onclick=()=>{const main=document.getElementById('mainImg');if(main)main.src=imgs[Number(t.dataset.img)]});
  document.querySelector('#reviewForm').onsubmit=async e=>{
   e.preventDefault();const ss=await requireLogin();if(!ss)return;
