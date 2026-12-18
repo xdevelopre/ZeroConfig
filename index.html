@@ -214,25 +214,25 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 </style><style>.storefront-heading{padding:10px 0 4px}.storefront-heading h1{font-size:20px;line-height:1.6;margin:0;color:var(--ink)}.storefront-heading p{font-size:11px;color:var(--muted);margin:3px 0 0}</style><style id="digizero-category-reference-ui">
 .digizero-categories-heading{display:flex;justify-content:center;align-items:center;margin:10px 0 18px;text-align:center}
 .digizero-categories-heading h2{margin:0;color:#3b3e46;font-size:19px;font-weight:800;line-height:1.6}
-#homeQuickCategories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px 14px;margin:0;padding:0 6px 12px}
-#homeQuickCategories .quick-category{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-width:0;padding:0;background:transparent;border:0;border-radius:0;text-align:center;text-decoration:none;color:#343740}
-#homeQuickCategories .quick-category-icon{display:block;width:104px;height:104px;flex:none;overflow:hidden;padding:0;border:0;border-radius:50%;background:#f0f1f3;color:inherit}
-#homeQuickCategories .quick-category b{display:block;max-width:100%;font-size:12px;line-height:1.6;font-weight:800;color:#373a42;white-space:normal}
-#homeQuickCategories .quick-category small{display:none}
+#homeCategories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px 14px;margin:0;padding:0 6px 12px}
+#homeCategories .dz-category-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;text-align:center;text-decoration:none;color:#343740}
+#homeCategories .dz-category-tile-image{display:block;width:104px;height:104px;flex:none;overflow:hidden;padding:0;border:0;border-radius:50%;background:#f0f1f3}
+#homeCategories .dz-category-tile b{display:block;max-width:100%;font-size:12px;line-height:1.6;font-weight:800;color:#373a42;white-space:normal}
 .dz-category-art{display:block;width:100%;height:100%;background-image:url('./assets/categories/digizero-category-sprite.webp');background-repeat:no-repeat;background-size:500% 400%;background-position:var(--dz-x,100%) var(--dz-y,0%);background-color:transparent}
 .category-ribbon-row a.category-ribbon-link{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:86px;min-width:86px;padding:7px 3px;border-radius:10px;background:transparent;color:#424650;white-space:normal;text-align:center}
 .category-ribbon-row a.category-ribbon-link:hover,.category-ribbon-row a.category-ribbon-link.active{background:#fff0f2;color:#d90012}
 .category-ribbon-thumb{display:block;width:42px;height:42px;overflow:hidden;border-radius:50%;background:#f0f1f3}
 .category-ribbon-label{display:block;font-size:10px;line-height:1.45;font-weight:700;max-width:100%;overflow:hidden}
 .category-ribbon-children{min-height:40px}
-@media(max-width:1100px){#homeQuickCategories{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 10px}#homeQuickCategories .quick-category-icon{width:96px;height:96px}}
-@media(max-width:720px){.digizero-categories-heading{margin:6px 0 14px}.digizero-categories-heading h2{font-size:16px}#homeQuickCategories{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 7px;padding:0 2px 8px}#homeQuickCategories .quick-category{gap:6px}#homeQuickCategories .quick-category-icon{width:min(20vw,82px);height:min(20vw,82px)}#homeQuickCategories .quick-category b{font-size:10px;line-height:1.55}.category-ribbon-row{gap:4px;padding-top:6px;padding-bottom:6px}.category-ribbon-row a.category-ribbon-link{width:70px;min-width:70px}.category-ribbon-thumb{width:36px;height:36px}.category-ribbon-label{font-size:9px}}
-@media(max-width:380px){#homeQuickCategories{grid-template-columns:repeat(3,minmax(0,1fr))}#homeQuickCategories .quick-category-icon{width:74px;height:74px}}
+@media(max-width:1100px){#homeCategories{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 10px}#homeCategories .dz-category-tile-image{width:96px;height:96px}}
+@media(max-width:720px){.digizero-categories-heading{margin:6px 0 14px}.digizero-categories-heading h2{font-size:16px}#homeCategories{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 7px;padding:0 2px 8px}#homeCategories .dz-category-tile{gap:6px}#homeCategories .dz-category-tile-image{width:min(20vw,82px);height:min(20vw,82px)}#homeCategories .dz-category-tile b{font-size:10px;line-height:1.55}.category-ribbon-row{gap:4px;padding-top:6px;padding-bottom:6px}.category-ribbon-row a.category-ribbon-link{width:70px;min-width:70px}.category-ribbon-thumb{width:36px;height:36px}.category-ribbon-label{font-size:9px}}
+@media(max-width:380px){#homeCategories{grid-template-columns:repeat(3,minmax(0,1fr))}#homeCategories .dz-category-tile-image{width:74px;height:74px}}
 </style></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
 <section class="home-banner home-ad-strip" id="homeBanner" aria-label="تبلیغات" hidden></section>
-<section class="home-section quick-section"><div class="digizero-categories-heading"><h2>خرید بر اساس دسته‌بندی</h2></div><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
+<section class="home-section popular-section"><div class="digizero-categories-heading"><h2>خرید بر اساس دسته‌بندی</h2></div><div class="home-category-grid" id="homeCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
+<section class="home-section quick-section"><div class="home-quick-grid" id="homeQuickCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
 
 <section class="home-offer home-section"><div class="offer-heading"><div><b>⚡ پیشنهادهای منتخب</b><small>محصولات منتخب دیجی زیرو</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال بارگذاری محصولات…</div></div></section>
 
@@ -633,11 +633,17 @@ async function init_index(){
    }));
    restartRotation();
   }else if(bannerNode){bannerNode.hidden=true;bannerNode.innerHTML='';}
+  const quick=[
+   {label:'پروکسی',sub:'اتصال سریع',icon:'network',href:categoryBySlug['proxy']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['proxy'].id):'index.html?page=categories'},
+   {label:'تحریم‌شکن',sub:'دسترسی هوشمند',icon:'shield',href:categoryBySlug['filter-breaker']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['filter-breaker'].id):'index.html?page=categories'},
+   {label:'گیمینگ',sub:'پینگ پایین',icon:'game',href:'index.html?page=catalog&usecase=gaming'},
+   {label:'اقتصادی',sub:'قیمت مناسب',icon:'wallet',href:'index.html?page=catalog'},
+   {label:'کانفیگ ویژه',sub:'اشتراک پرسرعت',icon:'rocket',href:categoryBySlug['internet-config']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['internet-config'].id):'index.html?page=categories'}
+  ];
   if(!pageRoot.isConnected)return;
-  if(quickCategoriesNode)quickCategoriesNode.innerHTML=rootCategories.map(x=>'<a class="quick-category" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'" aria-label="'+escapeHtml(x.name)+'"><span class="quick-category-icon">'+categoryArtMarkup(x.slug)+'</span><b>'+escapeHtml(x.name)+'</b></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
+  if(quickCategoriesNode)quickCategoriesNode.innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><span class="quick-category-icon">'+homeIcon(x.icon)+'</span><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
   if(featuredNode)featuredNode.innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="offer-product-art offer-art-'+i+'"><img src="./assets/digi-zero-logo.webp" alt="Digi Zero"></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
-  const categoryImages={};
-  if(homeCategoriesNode)homeCategoriesNode.innerHTML=rootCategories.slice(0,8).map((x,i)=>'<a class="home-category-card" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'"><span class="category-art category-art-'+(i%3)+'">'+(categoryImages[x.slug]?'<img loading="lazy" src="'+categoryImages[x.slug]+'" alt="">':categoryHomeIcon(x))+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.description||'مشاهده سرویس‌های این دسته')+'</small></span></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
+  if(homeCategoriesNode)homeCategoriesNode.innerHTML=rootCategories.map(x=>'<a class="dz-category-tile" href="index.html?page=catalog&category='+encodeURIComponent(x.id)+'" aria-label="'+escapeHtml(x.name)+'"><span class="dz-category-tile-image">'+categoryArtMarkup(x.slug)+'</span><b>'+escapeHtml(x.name)+'</b></a>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
  }catch(e){
   if(!pageRoot.isConnected)return;
   console.error('Home catalog failed:',e);
