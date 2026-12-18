@@ -131,48 +131,29 @@ jobs:
             const mobileWidth = await home.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
             if (mobileWidth.scroll > mobileWidth.client + 2) failures.push('Storefront home overflows horizontally on mobile');
 
-            // Full-bleed category artwork: exercise actual deployed CSS at mobile and desktop widths.
-            await home.evaluate(() => {
-              const root = document.querySelector('#homeCategories');
-              if (!root) throw new Error('Home category container is missing');
-              root.innerHTML = '<a class="home-category-card"><span class="category-art"><img src="./3c159d18-c143-45dd-b1ba-f4df96b6051c.webp" alt=""></span><span><b>Image coverage test</b><small>Full card artwork</small></span></a>';
-              const categoryTest = document.createElement('div');
-              categoryTest.id = 'categoryArtworkTest';
-              categoryTest.innerHTML = '<a class="category-screen-card"><div class="category-screen-copy"><h2>Image coverage test</h2><p>Full card artwork</p></div><span class="category-screen-art"><img src="./3cb3b7c7-83e4-476d-9620-84bae46edba4.webp" alt=""></span></a>';
-              document.body.append(categoryTest);
-            });
+            // Circular categories belong to the dedicated categories page, not the homepage.
+            if (await home.locator('#homeCategories').count()) failures.push('Category artwork/list must not appear on the homepage');
+            if (await home.locator('.category-ribbon-thumb').count()) failures.push('Homepage category ribbon must not show category images');
+            await home.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await home.locator('#categoryList .category-round-tile').first().waitFor({ state: 'visible', timeout: 20000 });
+            const rootCategoryCount = await home.locator('#categoryList .category-round-tile').count();
+            if (rootCategoryCount !== 20) failures.push('Expected 20 circular main categories, got ' + rootCategoryCount);
+            await home.locator('#categoryList .category-round-tile').first().click();
+            await home.locator('#categoryScreenChildren .dz-subcategory-tile').first().waitFor({ state: 'visible', timeout: 15000 });
+            const childCategoryCount = await home.locator('#categoryScreenChildren .dz-subcategory-tile').count();
+            if (childCategoryCount !== 10) failures.push('Expected 10 circular subcategories after selection, got ' + childCategoryCount);
+            const categorySpriteResponse = await home.request.get(new URL('assets/categories/digizero-category-sprite.webp?v=20261218-4', base).href);
+            if (!categorySpriteResponse.ok()) failures.push('Circular category artwork sprite did not load');
             for (const width of [360, 390, 430, 1365]) {
               await home.setViewportSize({ width, height: 900 });
-              const metrics = await home.evaluate(() => {
-                const measure = cardSelector => {
-                  const card = document.querySelector(cardSelector);
-                  const img = card?.querySelector('img');
-                  if (!card || !img) return null;
-                  const a = card.getBoundingClientRect(), b = img.getBoundingClientRect();
-                  return { card: { x:a.x, y:a.y, width:a.width, height:a.height },
-                    image: { x:b.x, y:b.y, width:b.width, height:b.height },
-                    objectFit: getComputedStyle(img).objectFit, loaded: img.complete && img.naturalWidth > 0 };
-                };
-                return { home: measure('.home-category-card'), category: measure('.category-screen-card') };
-              });
-              for (const [kind, item] of Object.entries(metrics)) {
-                if (!item) { failures.push(kind + ' full-bleed image test card missing'); continue; }
-                if (!item.loaded) failures.push(kind + ' category artwork did not load');
-                if (item.objectFit !== 'cover') failures.push(kind + ' artwork object-fit is not cover');
-                if (Math.abs(item.card.x-item.image.x)>1 || Math.abs(item.card.y-item.image.y)>1 ||
-                    Math.abs(item.card.width-item.image.width)>1 || Math.abs(item.card.height-item.image.height)>1)
-                  failures.push(kind + ' image does not cover the entire card at ' + width + 'px: ' + JSON.stringify(item));
-              }
+              const metrics = await home.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }));
+              if (metrics.page > metrics.viewport + 2) failures.push('Category page horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
             }
-            reports.push({ categoryArtwork: 'full-card image coverage, object-fit: cover, image loading checked at 360/390/430/1365px' });
-
-            await home.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-            await home.locator('#categoryList').waitFor({ state: 'attached', timeout: 15000 });
-            await home.locator('.category-screen-heading').waitFor({ state: 'visible', timeout: 10000 });
+            reports.push({ categoryNavigation: '20 circular main categories, 10 child circles per selected category, sprite loading and mobile/desktop overflow checked' });
 
             await home.goto(new URL('index.html?page=cart', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await home.evaluate(() => localStorage.setItem('zc_cart', JSON.stringify([
-              { kind: 'product', product_id: 'browser-test-product', title: 'Browser test service', price_minor: 150000, currency: 'IRR', quantity: 1, image: '' }
+              { kind: 'product', product_id: 'browser-test-product', title: 'Browser test service', price_minor: 150000, currency: 'IRR', quantity: 1, stock_max: 2, image: '' }
             ])));
             await home.reload({ waitUntil: 'domcontentloaded' });
             await home.locator('.cart-item-card').first().waitFor({ state: 'visible', timeout: 15000 });
@@ -180,6 +161,7 @@ jobs:
             await home.locator('[data-inc]').first().click();
             const qtyAfter = await home.locator('.cart-quantity b').first().textContent();
             if (qtyBefore === qtyAfter) failures.push('Cart quantity control did not update');
+            if (!(await home.locator('[data-inc]').first().isDisabled())) failures.push('Cart increment must stop at the available stock limit');
             await home.locator('#cartClear').click();
             if (await home.locator('.cart-item-card').count() !== 0) failures.push('Cart clear action did not clear cart items');
 
