@@ -24,6 +24,40 @@ assert.ok(!/aspect-ratio:16\/6|۱۶:۶|۱۶۰۰×۶۰۰/.test(adminHtml), 'Admin
 assert.ok(!/aspect-ratio:16\/6/.test(cssText), 'Storefront ad CSS must no longer use 16:6');
 assert.ok((cssText.match(/aspect-ratio:16\/9/g) || []).length >= 5, 'All homepage ad frame rules must use 16:9');
 
+const categoryTemplateStart = indexHtml.indexOf('<template id="page-categories">');
+const categoryTemplateEnd = indexHtml.indexOf('</template>', categoryTemplateStart);
+const homeTemplateStart = indexHtml.indexOf('<template id="page-index">');
+const homeTemplateEnd = indexHtml.indexOf('</template>', homeTemplateStart);
+assert.ok(categoryTemplateStart >= 0 && categoryTemplateEnd > categoryTemplateStart, 'Category page template must exist');
+assert.ok(homeTemplateStart >= 0 && homeTemplateEnd > homeTemplateStart, 'Home page template must exist');
+const categoryTemplate = indexHtml.slice(categoryTemplateStart, categoryTemplateEnd);
+const homeTemplate = indexHtml.slice(homeTemplateStart, homeTemplateEnd);
+assert.match(categoryTemplate, /digikala-category-reference\.webp/, 'The supplied category artwork must appear on the categories page');
+assert.doesNotMatch(homeTemplate, /digikala-category-reference|dz-category-tile-image|categoryArtMarkup/, 'Category artwork must never be rendered on the homepage');
+assert.doesNotMatch(indexHtml, /id="zcWelcome"|page-welcome/, 'The welcome screen must remain removed');
+const sellerStart = indexHtml.indexOf("if(kind==='seller'){");
+const sellerEnd = indexHtml.indexOf("if(kind==='notifications')", sellerStart);
+assert.ok(sellerStart >= 0 && sellerEnd > sellerStart, 'Seller dashboard logic must exist');
+const sellerSource = indexHtml.slice(sellerStart, sellerEnd);
+assert.match(sellerSource, /seller_clone_catalog_product/);
+assert.match(sellerSource, /seller_submit_store_product/);
+assert.match(sellerSource, /p_model:/);
+assert.match(sellerSource, /p_condition:/);
+assert.match(sellerSource, /p_shipping_info:/);
+const existingOfferFields = sellerSource.match(/<div id="sellerExistingFields">([\s\S]*?)<div id="sellerNewFields"/)?.[1] || '';
+assert.ok(existingOfferFields, 'Ready catalog offer form must exist');
+assert.doesNotMatch(existingOfferFields, /sellerProductStock|sellerProductImages|sellerProductDescription|sellerProductModel/, 'Ready catalog offers must ask only for a product and price');
+assert.match(sellerSource, /شناسه کالا:/, 'Seller products must expose their generated SKU');
+assert.match(indexHtml, /product_reviews/);
+assert.match(indexHtml, /dz-product-highlights/);
+assert.match(indexHtml, /source_product_id|seller_clone_catalog_product/);
+const checkoutStart = indexHtml.indexOf('<template id="page-checkout">');
+const checkoutEnd = indexHtml.indexOf('</template>', checkoutStart);
+const checkoutTemplate = indexHtml.slice(checkoutStart, checkoutEnd);
+assert.ok(checkoutStart >= 0 && checkoutEnd > checkoutStart, 'Checkout template must exist');
+assert.doesNotMatch(checkoutTemplate, /type="email"|name="(?:email|note)"|id="(?:email|note)"|textarea/i, 'Checkout must not request email or a custom note');
+
+
 const start = adminHtml.indexOf('let adminOrdersLastSeenAt=0;');
 const end = adminHtml.indexOf('\n\nfunction activateAdminTab', start);
 assert.ok(start >= 0 && end > start, 'Admin notification state helpers must be present');
@@ -52,6 +86,28 @@ try {
   for (const [selector, ratio] of Object.entries(storefrontRatios)) {
     assert.equal(ratio.replaceAll(' ', ''), '16/9', 'Storefront ' + selector + ' ratio must be 16:9');
   }
+
+
+  assert.equal(await page.locator('.category-reference-banner').count(), 0, 'Category artwork banner must not appear on the homepage');
+  assert.equal(await page.locator('#homeCategories .dz-category-tile-image').count(), 0, 'Homepage category cards must be text-only');
+  assert.equal(await page.locator('.category-ribbon-thumb').count(), 0, 'The horizontal category ribbon must not show category images');
+  await page.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const categoryArtwork = page.locator('.category-reference-banner img');
+  await categoryArtwork.waitFor({ state: 'visible', timeout: 20000 });
+  await page.waitForFunction(() => {
+    const image = document.querySelector('.category-reference-banner img');
+    return !!image && image.complete && image.naturalWidth > 500;
+  }, null, { timeout: 15000 });
+  assert.equal(await categoryArtwork.getAttribute('src'), './assets/categories/digikala-category-reference.webp');
+  await page.goto(new URL('index.html?page=product&slug=Config12', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.locator('.dz-product-buy h1').waitFor({ state: 'visible', timeout: 30000 });
+  for (const id of ['dz-overview', 'dz-specs', 'dz-warranty', 'dz-reviews']) {
+    assert.equal(await page.locator('#' + id).count(), 1, 'Product detail section missing: ' + id);
+  }
+  assert.ok((await page.locator('.dz-sku').innerText()).includes('DZ-'), 'Real product SKU must appear on the product detail page');
+  assert.ok(await page.locator('#dzProductQty').isVisible(), 'Product quantity control must be visible');
+  assert.ok(await page.locator('#add').isEnabled(), 'Available product must be addable to cart');
+  await page.goto(new URL('index.html', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
   await page.goto(new URL('admin.html', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const adminPreviewRatio = await page.evaluate(() => {
