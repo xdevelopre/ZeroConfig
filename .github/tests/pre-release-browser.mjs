@@ -16,7 +16,7 @@ for (const [file, html] of [['index.html', indexHtml], ['admin.html', adminHtml]
     new vm.Script(wrapped, { filename: file });
   }
 }
-assert.match(indexHtml, /storefront-reference\.css\?v=14/);
+assert.match(indexHtml, /storefront-reference\.css\?v=15/);
 assert.match(indexHtml, /current:\['pending_review','accepted','awaiting_payment'\]/);
 assert.match(indexHtml, /rejected:\['rejected'\]/);
 assert.match(adminHtml, /pending_review','awaiting_payment/);
