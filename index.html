@@ -393,7 +393,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
 <section class="home-banner home-ad-strip" id="homeBanner" aria-label="تبلیغات" hidden></section>
-<section class="home-section popular-section"><div class="digizero-categories-heading"><h2>خرید بر اساس دسته‌بندی</h2></div><div class="home-category-grid" id="homeCategories"><div class="empty">در حال بارگذاری دسته‌بندی‌ها…</div></div></section>
+
 
 
 <section class="home-offer home-section"><div class="offer-heading"><div><b>⚡ پیشنهادهای منتخب</b><small>محصولات منتخب دیجی زیرو</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال بارگذاری محصولات…</div></div></section>
@@ -818,22 +818,7 @@ async function init_index(){
   if(!pageRoot.isConnected)return;
   if(quickCategoriesNode)quickCategoriesNode.innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
   if(featuredNode)featuredNode.innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img data-product-image loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="dz-no-product-image offer-no-image"><span aria-hidden="true">▧</span><b>تصویر محصول موجود نیست</b></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
-  if(homeCategoriesNode){
-   const childPanel=document.createElement('section');
-   childPanel.className='home-category-children';childPanel.id='homeCategoryChildren';childPanel.hidden=true;childPanel.setAttribute('aria-live','polite');
-   homeCategoriesNode.after(childPanel);
-   homeCategoriesNode.innerHTML=rootCategories.map(x=>'<button type="button" class="dz-category-tile" data-home-category-root="'+x.id+'" aria-expanded="false"><span class="dz-category-tile-image" aria-hidden="true">'+categoryArtMarkup(x.slug,x.name)+'</span><b>'+escapeHtml(x.name)+'</b></button>').join('')||'<div class="empty">دسته‌بندی فعالی ثبت نشده است.</div>';
-   homeCategoriesNode.addEventListener('click',event=>{
-    const button=event.target.closest('[data-home-category-root]');if(!button||!homeCategoriesNode.contains(button))return;
-    const id=button.dataset.homeCategoryRoot,wasOpen=button.getAttribute('aria-expanded')==='true';
-    homeCategoriesNode.querySelectorAll('[data-home-category-root]').forEach(item=>item.setAttribute('aria-expanded','false'));
-    if(wasOpen){childPanel.hidden=true;childPanel.innerHTML='';return}
-    const parent=categories.find(item=>item.id===id),children=categories.filter(item=>item.parent_id===id);
-    button.setAttribute('aria-expanded','true');
-    childPanel.innerHTML='<div class="home-category-children-head"><b>'+escapeHtml(parent?.name||'زیر‌دسته‌ها')+'</b><a href="index.html?page=catalog&category='+encodeURIComponent(id)+'">مشاهده همه کالاها ←</a></div><div class="home-category-children-grid">'+children.map(item=>'<a class="dz-subcategory-tile" href="index.html?page=catalog&category='+encodeURIComponent(item.id)+'"><span class="dz-subcategory-image" aria-hidden="true">'+categoryArtMarkup(item.slug,item.name)+'</span><b>'+escapeHtml(item.name)+'</b></a>').join('')+'</div>';
-    childPanel.hidden=!children.length;
-   });
-  }
+  if(homeCategoriesNode)homeCategoriesNode.innerHTML='';
  }catch(e){
   if(!pageRoot.isConnected)return;
   console.error('Home catalog failed:',e);

@@ -32,7 +32,7 @@ assert.ok(categoryTemplateStart >= 0 && categoryTemplateEnd > categoryTemplateSt
 assert.ok(homeTemplateStart >= 0 && homeTemplateEnd > homeTemplateStart, 'Home page template must exist');
 const categoryTemplate = indexHtml.slice(categoryTemplateStart, categoryTemplateEnd);
 const homeTemplate = indexHtml.slice(homeTemplateStart, homeTemplateEnd);
-assert.match(categoryTemplate, /digikala-category-reference\.webp/, 'The supplied category artwork must appear on the categories page');
+assert.match(categoryTemplate, /id="categoryList"/, 'The categories page must provide a circular category list');
 assert.doesNotMatch(homeTemplate, /digikala-category-reference|dz-category-tile-image|categoryArtMarkup/, 'Category artwork must never be rendered on the homepage');
 assert.doesNotMatch(indexHtml, /id="zcWelcome"|page-welcome/, 'The welcome screen must remain removed');
 const sellerStart = indexHtml.indexOf("if(kind==='seller'){");
@@ -48,6 +48,8 @@ const existingOfferFields = sellerSource.match(/<div id="sellerExistingFields">(
 assert.ok(existingOfferFields, 'Ready catalog offer form must exist');
 assert.doesNotMatch(existingOfferFields, /sellerProductStock|sellerProductImages|sellerProductDescription|sellerProductModel/, 'Ready catalog offers must ask only for a product and price');
 assert.match(sellerSource, /شناسه کالا:/, 'Seller products must expose their generated SKU');
+assert.match(sellerSource, /sellerProductImagePreview/, 'Seller product image links must have a live preview');
+assert.match(indexHtml, /stock_max/, 'Cart quantity must respect the product stock limit');
 assert.match(indexHtml, /product_reviews/);
 assert.match(indexHtml, /dz-product-highlights/);
 assert.match(indexHtml, /source_product_id|seller_clone_catalog_product/);
@@ -92,13 +94,15 @@ try {
   assert.equal(await page.locator('#homeCategories .dz-category-tile-image').count(), 0, 'Homepage category cards must be text-only');
   assert.equal(await page.locator('.category-ribbon-thumb').count(), 0, 'The horizontal category ribbon must not show category images');
   await page.goto(new URL('index.html?page=categories', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  const categoryArtwork = page.locator('.category-reference-banner img');
-  await categoryArtwork.waitFor({ state: 'visible', timeout: 20000 });
-  await page.waitForFunction(() => {
-    const image = document.querySelector('.category-reference-banner img');
-    return !!image && image.complete && image.naturalWidth > 500;
-  }, null, { timeout: 15000 });
-  assert.equal(await categoryArtwork.getAttribute('src'), './assets/categories/digikala-category-reference.webp');
+  const categoryRoots = page.locator('#categoryList .category-round-tile');
+  await categoryRoots.first().waitFor({ state: 'visible', timeout: 20000 });
+  assert.equal(await categoryRoots.count(), 20, 'The category page must show 20 circular main categories');
+  await categoryRoots.first().click();
+  const subcategories = page.locator('#categoryScreenChildren .dz-subcategory-tile');
+  await subcategories.first().waitFor({ state: 'visible', timeout: 15000 });
+  assert.equal(await subcategories.count(), 10, 'Selecting a main category must reveal its 10 circular subcategories');
+  const categorySprite = await page.request.get(new URL('assets/categories/digizero-category-sprite.webp?v=20261218-4', base).href);
+  assert.ok(categorySprite.ok(), 'Circular category artwork sprite must load from the repository');
   await page.goto(new URL('index.html?page=product&slug=Config12', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.locator('.dz-product-buy h1').waitFor({ state: 'visible', timeout: 30000 });
   for (const id of ['dz-overview', 'dz-specs', 'dz-warranty', 'dz-reviews']) {
@@ -107,6 +111,12 @@ try {
   assert.ok((await page.locator('.dz-sku').innerText()).includes('DZ-'), 'Real product SKU must appear on the product detail page');
   assert.ok(await page.locator('#dzProductQty').isVisible(), 'Product quantity control must be visible');
   assert.ok(await page.locator('#add').isEnabled(), 'Available product must be addable to cart');
+  const reviewFields = page.locator('#reviewComposeFields');
+  assert.equal(await reviewFields.isVisible(), false, 'Review composer must start collapsed');
+  await page.locator('#reviewComposeTrigger').click();
+  assert.ok(await reviewFields.isVisible(), 'Review composer must expand on click');
+  await page.locator('#reviewComposeClose').click();
+  assert.equal(await reviewFields.isVisible(), false, 'Review composer must collapse on close');
   await page.goto(new URL('index.html', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
   await page.goto(new URL('admin.html', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
