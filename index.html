@@ -818,6 +818,7 @@ async function init_product(){
    const delta=Number(button.dataset.productQty);
    button.disabled=!available||(delta<0?selectedQuantity<=1:selectedQuantity>=qtyMax);
   });
+  document.getElementById('add').disabled=!available;
  };
  quantityButtons.forEach(button=>button.addEventListener('click',()=>{
   const delta=Number(button.dataset.productQty);
