@@ -64,10 +64,21 @@ try {
   await page.locator("#categoryDirectProducts").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => document.querySelectorAll("#categoryDirectProductsGrid .product-card").length >= 4, null, { timeout: 30000 });
   assert.ok(await page.locator("#categoryDirectProductsGrid .product-card").count() >= 4, "Root category must aggregate products assigned to its subcategories");
-  await page.locator("#categoryList .category-round-tile").first().click();
-  await page.waitForURL(/page=catalog&category=/, { timeout: 20000 });
-  await page.waitForFunction(() => document.querySelectorAll("#items .product-card").length > 0, null, { timeout: 30000 });
-  assert.ok(await page.locator("#items .product-card").count() > 0, "Selected populated subcategory must open its matching products");
+  const populatedChild = page.locator('#categoryList .dz-subcategory-tile[href*="7167123d-d741-416b-a614-51183a17b1e0"]');
+  await populatedChild.waitFor({ state: "visible", timeout: 10000 });
+  await populatedChild.click();
+  await page.waitForURL(/page=catalog&category=7167123d-d741-416b-a614-51183a17b1e0/, { timeout: 20000 });
+  await page.locator("#items").waitFor({ state: "attached", timeout: 10000 });
+  await page.waitForTimeout(1500);
+  const populatedChildDebug = await page.evaluate(() => ({
+    url: location.href,
+    title: document.querySelector("#catalogTitle")?.textContent,
+    resultCount: document.querySelector("#catalogResultCount")?.textContent,
+    cards: document.querySelectorAll("#items .product-card").length,
+    itemsText: document.querySelector("#items")?.innerText?.slice(0, 500),
+    pageText: document.querySelector("#app")?.innerText?.slice(0, 900)
+  }));
+  assert.ok(populatedChildDebug.cards > 0, "Selected VLESS subcategory must show its products: " + JSON.stringify(populatedChildDebug));
 
   // Home has product recommendations but no category logo grid.
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
