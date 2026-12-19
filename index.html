@@ -1335,6 +1335,7 @@ async function init_account_subpage(kind){
    const imageLinksInput=document.getElementById('sellerProductImages'),imagePreview=document.getElementById('sellerProductImagePreview');
    const renderTemplateOptions=()=>{
     const selected=templateCategory.value,query=templateSearch.value.trim().toLocaleLowerCase();
+    templateSearch.disabled=!selected;
     const category=parents.find(item=>item.id===selected),ids=category?[category.id,...children.filter(item=>item.parent_id===category.id).map(item=>item.id)]:[selected];
     const matches=availableTemplates.filter(item=>ids.includes(item.category_id)&&(!query||(item.title+' '+(item.sku||'')).toLocaleLowerCase().includes(query)));
     template.innerHTML='<option value="">'+(selected?(matches.length?'انتخاب کالا از این دسته':'در این دسته کالای آماده‌ای موجود نیست'):'ابتدا دسته‌بندی را انتخاب کن')+'</option>'+matches.map(item=>'<option value="'+item.id+'">'+escapeHtml(item.title)+' · '+escapeHtml(item.sku||'بدون شناسه')+'</option>').join('');
