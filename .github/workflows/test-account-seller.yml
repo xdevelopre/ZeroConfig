@@ -314,7 +314,7 @@ const testWalletWebp=Buffer.from(fs.readFileSync('assets/account/wallet-illustra
               const dockBox=await dock.boundingBox();
               if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
               if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock outside viewport');
-              if(await dock.locator('a').count()!==4)failures.push(label+' dock should have four items');
+              if(await dock.locator('a').count()!==5)failures.push(label+' dock should have five items including conversations');
               const profileImages=await page.locator('.profile-avatar-illustration,.profile-shortcut-icon img,.profile-state-icon img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0})));
               if(profileImages.length<3||profileImages.some(x=>!x.loaded))failures.push(label+' account illustrations did not load: '+JSON.stringify(profileImages));
               await page.screenshot({path:'account-profile-'+label+'.png',fullPage:true});
@@ -335,11 +335,18 @@ const testWalletWebp=Buffer.from(fs.readFileSync('assets/account/wallet-illustra
               await page.goto('http://127.0.0.1:4173/index.html?page=account',{waitUntil:'networkidle'});
               await page.locator('a[href="index.html?page=account-seller"]').click();
               await page.locator('#sellerApplyForm').waitFor({state:'visible'});
+              await page.locator('#sellerFirstName').fill('امیر');
+              await page.locator('#sellerLastName').fill('آزمایشی');
+              await page.locator('#sellerPhone').fill('09120000000');
+              await page.locator('#sellerNationalId').fill('1234567891');
+              if(await page.locator('#sellerEmail').inputValue()!=='browser-test@example.com')failures.push(label+' seller application did not show the authenticated email');
               await page.locator('#sellerStoreName').fill('فروشگاه آزمایشی');
               await page.locator('#sellerStoreDescription').fill('تست درخواست');
               await page.locator('#sellerApplySubmit').click();
               await page.waitForFunction(()=>document.querySelector('.seller-apply-panel .status')?.textContent.includes('در انتظار بررسی'));
               if(!state.sellerRequest)failures.push(label+' seller application RPC was not called');
+              const sellerApplicationCall=state.calls.find(x=>x.name==='seller_request_upgrade');
+              if(sellerApplicationCall?.body?.p_first_name!=='امیر'||sellerApplicationCall?.body?.p_last_name!=='آزمایشی'||sellerApplicationCall?.body?.p_phone!=='09120000000'||sellerApplicationCall?.body?.p_national_id!=='1234567891')failures.push(label+' seller identity fields were not submitted to Supabase');
               await page.screenshot({path:'account-'+label+'.png',fullPage:true});
               await page.close();
               reports.push({viewport:label,dockBox});
