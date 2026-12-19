@@ -44,7 +44,7 @@ export default {async fetch(request,env){
   const rawBody=await request.text();
   if(new TextEncoder().encode(rawBody).byteLength>24000)return json({error:"درخواست بیش از اندازه بزرگ است."},413,origin,env);
   body=JSON.parse(rawBody);
- }catch{return json({error:"بدنه درخواست JSON معتبر نیست."},400,origin)}
+ }catch{return json({error:"بدنه درخواست JSON معتبر نیست."},400,origin,env)}
  const message=cleanText(body?.message,1200);
  if(message.length<2)return json({error:"پیام باید حداقل دو نویسه داشته باشد."},400,origin,env);
  const products=(Array.isArray(body.products)?body.products:[]).slice(0,30).map(p=>({slug:cleanText(p?.slug,120),title:cleanText(p?.title,140),brand:cleanText(p?.brand,80),description:cleanText(p?.description,280),price:cleanText(p?.price,60),type:cleanText(p?.type,40),stock:cleanText(p?.stock,50),category:cleanText(p?.category,80),featured:Boolean(p?.featured)})).filter(p=>p.slug&&p.title);
