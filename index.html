@@ -2053,6 +2053,8 @@ function categoryArtMarkup(slug,name=''){
 async function initCategoryRibbon(){
  const shellRoot=document.querySelector('[data-shell-header]'),siteHeader=shellRoot?.querySelector('.site-header');
  if(!siteHeader)return;
+ const currentPage=new URLSearchParams(location.search).get('page')||'index';
+ if(currentPage==='index'||currentPage==='categories'){siteHeader.querySelector('.category-ribbon')?.remove();return;}
  let nav=siteHeader.querySelector('.category-ribbon');
  if(!nav){nav=document.createElement('nav');nav.className='category-ribbon';nav.setAttribute('aria-label','دسته‌بندی‌های فروشگاه');nav.innerHTML='<div class="category-ribbon-row" data-ribbon-roots></div><div class="category-ribbon-row category-ribbon-children" data-ribbon-children hidden></div>';siteHeader.append(nav)}
  try{
