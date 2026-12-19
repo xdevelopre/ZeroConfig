@@ -97,7 +97,7 @@ jobs:
             quantity:1,unit_price_minor:1200000,configuration:{}};
           const state={
             paymentMode:false,order:{...order},paymentReports:[],
-            paymentSettings:{id:true,card_number:'('1'.repeat(16))',card_holder_name:'آزمایش صاحب کارت',instructions:'پس از انتقال وجه کد رهگیری را وارد کنید.'},
+            paymentSettings:{id:true,card_number:'1'.repeat(16),card_holder_name:'آزمایش صاحب کارت',instructions:'پس از انتقال وجه کد رهگیری را وارد کنید.'},
             sellerRequest:null,sellerApproved:false,sellerProducts:[],
             ads:[{id:adId,title:'تبلیغ آزمایشی',image_path:'ads/demo.webp',
               target_url:'index.html?page=catalog',alt_text:'تبلیغ آزمایشی',is_active:true,sort_order:0}],
