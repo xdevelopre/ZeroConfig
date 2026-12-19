@@ -506,7 +506,7 @@ body.dz-ai-open{overflow:hidden!important}#dzShoppingAssistantFab.dz-ai-hidden{o
 @keyframes dzAiSpin{to{transform:rotate(360deg)}}@keyframes dzAiPulse{to{transform:scale(1.7);opacity:.35}}@keyframes dzAiDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 @media(max-width:720px){.dz-shopping-ai-head{min-height:68px!important;padding:10px 14px!important}.dz-shopping-ai-body{padding:18px 14px!important}.dz-shopping-ai-message{max-width:94%;font-size:13px!important}.dz-shopping-ai-products{grid-template-columns:1fr!important}.dz-shopping-ai-form{padding:10px 12px max(12px,env(safe-area-inset-bottom))!important}.category-direct-products{padding:14px;margin:20px 0 32px}.category-direct-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.dz-ai-thinking-orbit,.dz-ai-thinking-orbit:before,.dz-ai-thinking-orbit:after,.dz-ai-thinking-dots i{animation:none!important}}
-</style><meta name="dz-release" content="2026.12.19-marketplace-ai-fullscreen-v2">\n</head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
+</style><meta name="dz-release" content="2026.12.19-marketplace-ai-cors-categories-v3">\n</head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
 <section class="home-banner home-ad-strip" id="homeBanner" aria-label="تبلیغات" hidden></section>
@@ -1083,7 +1083,8 @@ async function init_categories(){
     productSection.hidden=false;
     const productRows=await products();
     if(!root.isConnected)return;
-    const categoryProducts=productRows.filter(p=>p.category_id===selected.id);
+    const categoryProductIds=new Set([selected.id,...children.map(child=>child.id)]);
+    const categoryProducts=productRows.filter(p=>categoryProductIds.has(p.category_id));
     const title=document.querySelector('#categoryDirectProductsTitle'),count=document.querySelector('#categoryDirectProductsCount'),grid=document.querySelector('#categoryDirectProductsGrid');
     if(title)title.textContent='کالاهای '+selected.name;
     if(count)count.textContent=fa(categoryProducts.length)+' کالا';
