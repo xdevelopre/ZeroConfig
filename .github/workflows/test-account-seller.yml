@@ -165,9 +165,12 @@ jobs:
                 user_id:userId,store_name:'فروشگاه آزمایشی',description:'تست رابط',status:'active'
               }]:[]);
               if(path==='/rest/v1/seller_upgrade_requests')return json(route,state.sellerRequest?[state.sellerRequest]:[]);
-              if(path==='/rest/v1/product_categories')return json(route,[]);
+              if(path==='/rest/v1/product_categories')return json(route,[
+                {id:'00000000-0000-4000-8000-000000000101',name:'کالای دیجیتال',slug:'digital',parent_id:null},
+                {id:'00000000-0000-4000-8000-000000000102',name:'موبایل',slug:'digital-mobile',parent_id:'00000000-0000-4000-8000-000000000101'}
+              ]);
               if(path==='/rest/v1/products'){
-                if(method==='GET')return json(route,state.sellerProducts.map(x=>({id:x.product_id,seller_id:userId,title:x.title,slug:'browser-test-product',price_minor:x.price_minor,currency:'IRR',seller_review_note:'',seller_review_status:x.review_status||'pending',is_active:x.review_status==='approved',created_at:new Date().toISOString()})));
+                if(method==='GET')return json(route,state.sellerProducts.map(x=>({id:x.product_id,seller_id:userId,title:x.title,slug:x.slug||'seller-browser-test-product',sku:x.sku||'DZ-BROWSER55',product_type:x.product_type||'physical',category_id:x.category_id||'00000000-0000-4000-8000-000000000102',stock:x.stock??3,brand:x.brand||'',model:x.model||'',warranty:x.warranty||'',specifications:x.specifications||{},shipping_info:x.shipping_info||'',image_urls:x.image_urls||[],price_minor:x.price_minor,currency:'IRR',seller_review_note:'',seller_review_status:x.review_status||'pending',is_active:x.review_status==='approved',source_product_id:null,created_at:new Date().toISOString()})));
                 return json(route,[]);
               }
               if(path==='/rest/v1/product_reviews')return json(route,[]);
@@ -206,10 +209,14 @@ jobs:
                 return json(route,state.sellerRequest.id);
               }
               if(path==='/rest/v1/rpc/seller_dashboard_stats')return json(route,state.sellerProducts);
-              if(path==='/rest/v1/rpc/seller_submit_product'){
-                state.calls.push({name:'seller_submit_product',body:parseBody(req)});
+              if(path==='/rest/v1/rpc/seller_submit_store_product'){
+                const body=parseBody(req);
+                state.calls.push({name:'seller_submit_store_product',body});
                 state.sellerProducts.push({product_id:'00000000-0000-4000-8000-000000000555',
-                  title:parseBody(req).p_title,price_minor:Number(parseBody(req).p_price_toman)*10,
+                  title:body.p_title,slug:'seller-browser-test-product',sku:'DZ-BROWSER55',product_type:body.p_product_type,
+                  category_id:body.p_category_id,stock:body.p_stock,brand:body.p_brand||'',model:body.p_model||'',
+                  warranty:body.p_warranty||'',specifications:body.p_specifications||{},shipping_info:body.p_shipping_info||'',
+                  image_urls:body.p_image_urls||[],price_minor:Number(body.p_price_toman)*10,
                   currency:'IRR',review_status:'pending',views:0,unique_visitors:0});
                 return json(route,'00000000-0000-4000-8000-000000000555');
               }
@@ -415,12 +422,19 @@ jobs:
             const sellerPage=await newPage({width:390,height:844},'seller-product-submit',baseUser);
             await sellerPage.goto('http://127.0.0.1:4173/index.html?page=account-seller',{waitUntil:'networkidle'});
             await sellerPage.locator('#sellerProductForm').waitFor({state:'visible'});
+            await sellerPage.locator('#sellerProductMode').selectOption('new');
             await sellerPage.locator('#sellerProductTitle').fill('محصول آزمایشی');
-            await sellerPage.locator('#sellerProductSlug').fill('browser-test-product');
+            await sellerPage.locator('#sellerProductType').selectOption('physical');
+            await sellerPage.locator('#sellerProductCategory').selectOption('00000000-0000-4000-8000-000000000102');
+            await sellerPage.locator('#sellerProductShort').fill('کالای فیزیکی برای آزمون ثبت فروشنده');
+            await sellerPage.locator('#sellerProductDescription').fill('توضیحات آزمایشی محصول');
+            await sellerPage.locator('#sellerProductImages').fill('https://example.test/product.webp');
+            await sellerPage.locator('#sellerProductSpecs').fill('{"رنگ":"مشکی","حافظه":"128 GB"}');
+            await sellerPage.locator('#sellerProductStock').fill('3');
             await sellerPage.locator('#sellerProductPrice').fill('120000');
             await sellerPage.locator('#sellerProductSubmit').click();
             await sellerPage.locator('.seller-product-row').waitFor({state:'visible',timeout:30000});
-            if(!state.calls.some(x=>x.name==='seller_submit_product'))failures.push('seller product submission RPC was not called');
+            if(!state.calls.some(x=>x.name==='seller_submit_store_product'))failures.push('seller product submission RPC was not called');
             await sellerPage.close();
 
             const sellerProductAdmin=await newPage({width:1365,height:900},'seller-product-admin-review',adminUser,'dark');
