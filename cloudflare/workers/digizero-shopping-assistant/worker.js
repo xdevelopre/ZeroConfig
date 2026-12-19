@@ -1,10 +1,9 @@
-const ALLOWED_ORIGINS = new Set(["https://xdevelopre.github.io","http://localhost:5173","http://127.0.0.1:5500"]);
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const recentRequests=new Map();
 
 function json(data,status,origin){
  const headers={"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","vary":"Origin"};
- if(origin&&ALLOWED_ORIGINS.has(origin))headers["access-control-allow-origin"]=origin;
+ headers["access-control-allow-origin"]="*";
  return new Response(JSON.stringify(data),{status,headers});
 }
 function cleanText(value,max=500){
@@ -29,8 +28,7 @@ function allowRequest(ip){
 }
 export default {async fetch(request,env){
  const url=new URL(request.url),origin=request.headers.get("Origin");
- if(origin&&!ALLOWED_ORIGINS.has(origin))return json({error:"Origin is not allowed."},403,null);
- if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":origin||"https://xdevelopre.github.io","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});
+ if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});
  if(url.pathname==="/health"&&request.method==="GET")return json({ok:true,service:"digizero-shopping-assistant",model:MODEL},200,origin);
  if(url.pathname!=="/chat"||request.method!=="POST")return json({error:"Not found."},404,origin);
  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
