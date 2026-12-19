@@ -323,6 +323,15 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 @media(max-width:720px){.dz-product-purchase{gap:9px}.dz-product-purchase #add{flex-basis:100%}.dz-product-qty-stepper{height:40px}.review-compose-fields{padding:12px}}
 @media(prefers-reduced-motion:reduce){.review-compose-fields{animation:none}}
 </style>
+<style id="dz-personal-recommendation-and-seller-picker">
+.home-personal-category-section{margin:8px 0 22px;padding:14px;background:#fff;border:1px solid #eceef1;border-radius:16px}
+.home-recommended-categories{display:flex;flex-wrap:wrap;gap:9px}
+.home-recommended-category{display:inline-flex;align-items:center;gap:12px;min-height:42px;padding:8px 13px;border:1px solid #e8eaee;border-radius:12px;background:#fafbfc;color:#343740;text-decoration:none;font-size:13px;font-weight:800}
+.home-recommended-category span{color:#8b929c;font-size:11px;font-weight:600}
+.seller-picker-help{display:block;margin-top:6px;color:#777f8a;font-size:11px;line-height:1.8}
+#sellerTemplateSearch{margin-top:8px}
+#sellerTemplate:disabled{opacity:.65}
+</style>
 <style id="dz-release-visual-and-product-fixes">
 /* Digikala-like circular category rail: real category sprite images, no rectangular cards. */
 .category-ribbon{display:none!important}
@@ -396,7 +405,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 
 
 
-<section class="home-offer home-section"><div class="offer-heading"><div><b>⚡ پیشنهادهای منتخب</b><small>محصولات منتخب دیجی زیرو</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال بارگذاری محصولات…</div></div></section>
+<section class="home-offer home-section personal-recommendations"><div class="offer-heading"><div><b>پیشنهاد کالاها برای شما</b><small id="homeProductRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال آماده‌سازی پیشنهادها…</div></div></section><section class="home-section home-personal-category-section"><div class="offer-heading"><div><b>دسته‌بندی‌های پیشنهادی</b><small id="homeCategoryRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=categories">همه دسته‌بندی‌ها ←</a></div><div id="homeRecommendedCategories" class="home-recommended-categories"><span class="empty">در حال آماده‌سازی…</span></div></section>
 
 </main></template>
 <template id="page-categories"><main class="container page page-categories"><header class="category-screen-heading"><div class="category-heading-brand"><img class="zc-brand-logo" src="./assets/digi-zero-logo.webp?v=20261218-4" onerror="this.onerror=null;this.src=&quot;./assets/digi-zero-logo.png?v=20261218-4&quot;" alt="Digi Zero"><div><h1>دسته‌بندی‌ها</h1><p>انتخاب سرویس مورد نظر</p></div></div><a class="category-back" href="index.html" aria-label="بازگشت به خانه">←</a></header><div class="category-screen-list" id="categoryList"><div class="empty">در حال دریافت دسته‌بندی‌ها…</div></div></main></template>
@@ -573,6 +582,30 @@ const DIGI_ZERO_LOGO='./assets/digi-zero-logo.webp?v=20261218-3';function imageU
 function productCard(p){const img=imageUrl(p),href='index.html?page=product&slug='+encodeURIComponent(p.slug),types={physical:'کالای فیزیکی',digital:'کالای دیجیتال',service:'خدمات',config:'کانفیگ'},stock=p.stock===null?'آماده سفارش':Number(p.stock)>0?'موجودی '+fa(p.stock):'ناموجود';return `<article class="product-card fade-in"><a href="${href}"><div class="product-image">${img?'<img data-product-image loading="lazy" src="'+escapeHtml(img)+'" alt="'+escapeHtml(p.title)+'">':'<div class="dz-no-product-image"><span>▧</span><b>تصویر کالا ثبت نشده</b></div>'}${p.featured?'<span class="product-badge">ویژه</span>':''}</div></a><div class="product-info"><a href="${href}"><h3>${escapeHtml(p.title)}</h3></a><p class="product-desc">${escapeHtml(p.short_description||p.description||'')}</p><div class="specs"><span class="spec">${escapeHtml(types[p.product_type]||'محصول')}</span>${p.brand?'<span class="spec">'+escapeHtml(p.brand)+'</span>':''}${p.product_type==='config'?'<span class="spec">'+escapeHtml(p.protocol)+'</span>':''}${p.product_type==='physical'?'<span class="spec">'+escapeHtml(stock)+'</span>':''}</div><div class="product-bottom"><span class="price">${money(p.price_minor,p.currency)} ${p.currency==='IRR'?'':`<small class="currency">${escapeHtml(p.currency)}</small>`}</span><a class="btn btn-red" href="${href}">مشاهده محصول</a></div></div></article>`}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function products(){const supabase=await getSupabase();const {data,error}=await supabase.from('products').select('id,title,slug,featured,image_urls,short_description,description,price_minor,currency,protocol,subscription_type,speed_tier,category_id,use_case,sort_order,created_at,product_type,sku,brand,warranty,specifications,stock,seller_id,model,item_condition,shipping_info').eq('is_active',true).order('sort_order').order('created_at',{ascending:false});if(error)throw error;return data||[]}
+
+const ZC_BROWSE_HISTORY_KEY='zc_browse_history_v1';
+function zcReadBrowseHistory(){
+ try{const value=JSON.parse(localStorage.getItem(ZC_BROWSE_HISTORY_KEY)||'{}');return{products:Array.isArray(value.products)?value.products:[],categories:Array.isArray(value.categories)?value.categories:[]}}catch{return{products:[],categories:[]}}
+}
+function zcRecordBrowse(kind,id){
+ if(!['products','categories'].includes(kind)||!id)return;
+ try{
+  const history=zcReadBrowseHistory(),items=history[kind],key=String(id),now=Date.now();
+  const entry=items.find(item=>item&&item.id===key);
+  if(entry){entry.count=Math.min(999,(Number(entry.count)||0)+1);entry.last=now}
+  else items.push({id:key,count:1,last:now});
+  items.sort((a,b)=>(Number(b.last)||0)-(Number(a.last)||0));
+  history[kind]=items.slice(0,40);
+  localStorage.setItem(ZC_BROWSE_HISTORY_KEY,JSON.stringify(history));
+ }catch(error){console.debug('Local recommendation history unavailable:',error?.message||error)}
+}
+function zcRankViewed(items,kind){
+ const history=zcReadBrowseHistory()[kind],rank=new Map(history.map(item=>[item.id,{count:Number(item.count)||0,last:Number(item.last)||0}]));
+ return items.filter(item=>rank.has(String(item.id))).sort((a,b)=>{
+  const x=rank.get(String(a.id)),y=rank.get(String(b.id));
+  return y.count-x.count||y.last-x.last;
+ });
+}
 
 let zcVisitorIdCache=null;
 function zcVisitorId(){
@@ -755,7 +788,21 @@ async function init_index(){
   const categories=c.data||[];
   const rootCategories=categories.filter(x=>!x.parent_id);
   const categoryBySlug=Object.fromEntries(categories.map(x=>[x.slug,x]));
-  const featured=p.filter(x=>x.featured).slice(0,3),chosen=featured.length?featured:p.slice(0,3);
+  const viewedProducts=zcRankViewed(p,'products');
+  const chosen=viewedProducts.length?viewedProducts.slice(0,3):(p.filter(x=>x.featured).slice(0,3).length?p.filter(x=>x.featured).slice(0,3):p.slice(0,3));
+  const productHint=pageRoot.querySelector('#homeProductRecommendationHint');
+  if(productHint)productHint.textContent=viewedProducts.length?'بر اساس کالاهایی که بیشتر دیده‌ای':'پیشنهادهای منتخب برای شروع خرید';
+  const viewedCategories=zcRankViewed(categories,'categories');
+  const categoryProductCounts=new Map();
+  p.forEach(item=>{if(item.category_id)categoryProductCounts.set(item.category_id,(categoryProductCounts.get(item.category_id)||0)+1)});
+  const categorySuggestions=(viewedCategories.length?viewedCategories:rootCategories.slice().sort((a,b)=>{
+   const count=category=>categoryProductCounts.get(category.id)||categories.filter(child=>child.parent_id===category.id).reduce((sum,child)=>sum+(categoryProductCounts.get(child.id)||0),0);
+   return count(b)-count(a);
+  })).slice(0,6);
+  const categoryHint=pageRoot.querySelector('#homeCategoryRecommendationHint');
+  if(categoryHint)categoryHint.textContent=viewedCategories.length?'بر اساس دسته‌بندی‌هایی که بازدید کرده‌ای':'دسته‌های پیشنهادی برای شروع';
+  const categorySuggestionsNode=pageRoot.querySelector('#homeRecommendedCategories');
+  if(categorySuggestionsNode)categorySuggestionsNode.innerHTML=categorySuggestions.map(category=>'<a class="home-recommended-category" href="index.html?page=catalog&category='+encodeURIComponent(category.id)+'">'+escapeHtml(category.name)+'<span>مشاهده ←</span></a>').join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
   const activeAds=ads.data||[];
   if(activeAds.length&&bannerNode){
    bannerNode.hidden=false;
@@ -817,7 +864,7 @@ async function init_index(){
   ];
   if(!pageRoot.isConnected)return;
   if(quickCategoriesNode)quickCategoriesNode.innerHTML=quick.map(x=>'<a class="quick-category" href="'+x.href+'"><b>'+x.label+'</b><small>'+x.sub+'</small></a>').join('');
-  if(featuredNode)featuredNode.innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img data-product-image loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="dz-no-product-image offer-no-image"><span aria-hidden="true">▧</span><b>تصویر محصول موجود نیست</b></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(x.featured?'ویژه':'پیشنهاد منتخب')+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
+  if(featuredNode)featuredNode.innerHTML=chosen.map((x,i)=>'<article class="offer-product"><a class="offer-product-image" href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">'+(imageUrl(x)?'<img data-product-image loading="lazy" src="'+escapeHtml(imageUrl(x))+'" alt="">':'<span class="dz-no-product-image offer-no-image"><span aria-hidden="true">▧</span><b>تصویر محصول موجود نیست</b></span>')+'</a><div class="offer-product-info"><span class="offer-product-tag">'+(viewedProducts.length?'متناسب با بازدید شما':(x.featured?'ویژه':'پیشنهاد منتخب'))+'</span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.short_description||x.protocol||'سرویس اتصال دیجیتال')+'</small><strong>'+money(x.price_minor,x.currency)+'</strong><a href="index.html?page=product&slug='+encodeURIComponent(x.slug)+'">مشاهده و خرید ←</a></div></article>').join('')||'<div class="empty">هنوز محصول فعالی ثبت نشده است.</div>';
   if(homeCategoriesNode)homeCategoriesNode.innerHTML='';
  }catch(e){
   if(!pageRoot.isConnected)return;
@@ -837,7 +884,8 @@ async function init_categories(){
   root.innerHTML=roots.map(c=>'<button type="button" class="category-round-tile" data-category-root="'+c.id+'" aria-expanded="false"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></button>').join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
   root.addEventListener('click',event=>{
    const button=event.target.closest('[data-category-root]');if(!button||!root.contains(button))return;
-   const id=button.dataset.categoryRoot,wasOpen=button.getAttribute('aria-expanded')==='true';root.querySelectorAll('[data-category-root]').forEach(item=>item.setAttribute('aria-expanded','false'));
+   const id=button.dataset.categoryRoot;zcRecordBrowse('categories',id);
+   const wasOpen=button.getAttribute('aria-expanded')==='true';root.querySelectorAll('[data-category-root]').forEach(item=>item.setAttribute('aria-expanded','false'));
    if(wasOpen){children.hidden=true;children.innerHTML='';return}
    const parent=all.find(item=>item.id===id),items=all.filter(item=>item.parent_id===id);button.setAttribute('aria-expanded','true');
    children.innerHTML='<div class="home-category-children-head"><b>'+escapeHtml(parent?.name||'زیر‌دسته‌ها')+'</b><a href="index.html?page=catalog&category='+encodeURIComponent(id)+'">مشاهده همه کالاها ←</a></div><div class="home-category-children-grid">'+items.map(item=>'<a class="dz-subcategory-tile" href="index.html?page=catalog&category='+encodeURIComponent(item.id)+'"><span class="dz-subcategory-image" aria-hidden="true">'+categoryArtMarkup(item.slug,item.name)+'</span><b>'+escapeHtml(item.name)+'</b></a>').join('')+'</div>';children.hidden=!items.length;
@@ -855,7 +903,7 @@ async function init_categories(){
   const allCategories=categoriesResult.data||[];
   const category=allCategories.find(x=>x.id===categoryId);
   const matchingCategoryIds=category&&!category.parent_id?[category.id,...allCategories.filter(x=>x.parent_id===category.id).map(x=>x.id)]:[categoryId];
-  if(category){categoryName=category.name;$('#catalogTitle').textContent=category.name;$('#catalogDescription').textContent=category.description||'پلن‌های فعال این دسته';}
+  if(category){categoryName=category.name;zcRecordBrowse('categories',category.id);if(category.parent_id)zcRecordBrowse('categories',category.parent_id);$('#catalogTitle').textContent=category.name;$('#catalogDescription').textContent=category.description||'پلن‌های فعال این دسته';}
   else if(quickUseCase==='gaming'){$('#catalogTitle').textContent='سرویس‌های مناسب گیمینگ';$('#catalogDescription').textContent='محصولات مرتبط با بازی و تأخیر کمتر';}
   else{$('#catalogTitle').textContent='محصولات دیجی زیرو';$('#catalogDescription').textContent='همه سرویس‌های فعال، بدون فیلترهای اضافی';}
  }catch(e){console.error(e);$('#items').innerHTML='<div class="empty">دریافت فهرست محصولات با خطا روبه‌رو شد.</div>';return}
@@ -879,7 +927,7 @@ async function init_product(){
  if(!slug){root.textContent='شناسه محصول معتبر نیست.';return}
  const {data:p,error}=await supabase.from('products').select('*').eq('slug',slug).eq('is_active',true).single();
  if(error||!p){root.textContent='محصول پیدا نشد یا غیرفعال است.';return}
- document.title=p.title+' | دیجی زیرو';trackStoreEvent('product_view','product:'+p.id,p.id);
+ document.title=p.title+' | دیجی زیرو';zcRecordBrowse('products',p.id);if(p.category_id)zcRecordBrowse('categories',p.category_id);trackStoreEvent('product_view','product:'+p.id,p.id);
  const labels={physical:'کالای فیزیکی',digital:'کالای دیجیتال',service:'خدمات',config:'کانفیگ و اشتراک'},conditions={new:'نو',used:'کارکرده',refurbished:'بازسازی‌شده'},
  imgs=Array.isArray(p.image_urls)?p.image_urls.filter(x=>/^https?:\/\//i.test(String(x))):[],
  specs=p.specifications&&typeof p.specifications==='object'&&!Array.isArray(p.specifications)?Object.entries(p.specifications):[];
@@ -1251,25 +1299,26 @@ async function init_account_subpage(kind){
    const [stats,cats,templates,ownResult]=await Promise.all([
     supabase.rpc('seller_dashboard_stats'),
     supabase.from('product_categories').select('id,name,parent_id').eq('is_active',true).order('sort_order'),
-    supabase.from('products').select('id,title,sku,product_type,category_id').eq('is_active',true).is('seller_id',null).order('title').limit(250),
+    supabase.from('products').select('id,title,sku,product_type,category_id').eq('is_active',true).is('seller_id',null).order('title').limit(500),
     supabase.from('products').select('id,title,slug,sku,product_type,stock,price_minor,currency,brand,model,image_urls,is_active,seller_review_status,source_product_id').eq('seller_id',user.id).order('created_at',{ascending:false}).limit(100)
    ]);
    if(stats.error||cats.error||templates.error||ownResult.error){root.innerHTML='<div class="empty">دریافت اطلاعات پنل فروشندگی ناموفق بود: '+escapeHtml((stats.error||cats.error||templates.error||ownResult.error).message)+'</div>';return}
    const parents=(cats.data||[]).filter(c=>!c.parent_id),children=(cats.data||[]).filter(c=>c.parent_id);
-   const categoryOptions=parents.map(p=>'<optgroup label="'+escapeHtml(p.name)+'"><option value="'+p.id+'">'+escapeHtml(p.name)+' (اصلی)</option>'+children.filter(c=>c.parent_id===p.id).map(c=>'<option value="'+c.id+'">↳ '+escapeHtml(c.name)+'</option>').join('')+'</optgroup>').join('');
+   const parentCategoryOptions=parents.map(p=>'<option value="'+p.id+'">'+escapeHtml(p.name)+'</option>').join('');
+   const childCategoryOptions=(parentId)=>children.filter(c=>c.parent_id===parentId).map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>').join('');
    const offered=new Set((ownResult.data||[]).map(p=>p.source_product_id).filter(Boolean));
-   const templateOptions=(templates.data||[]).filter(p=>!offered.has(p.id)).map(p=>'<option value="'+p.id+'">'+escapeHtml(p.title)+' · '+escapeHtml(p.sku||'')+'</option>').join('');
+   const availableTemplates=(templates.data||[]).filter(p=>!offered.has(p.id));
    const statsById=new Map((stats.data||[]).map(p=>[p.product_id,p]));
    const ownProducts=ownResult.data||[],pending=ownProducts.filter(p=>p.seller_review_status==='pending').length;
    const views=(stats.data||[]).reduce((sum,p)=>sum+Number(p.views||0),0),types={physical:'فیزیکی',digital:'دیجیتال',service:'خدمات',config:'کانفیگ'};
    root.innerHTML='<div class="seller-welcome panel seller-dashboard-header"><div><span class="status green">فروشنده تأییدشده</span><h2>'+escapeHtml(seller.data.store_name)+'</h2><p>'+escapeHtml(seller.data.description||'مدیریت کاتالوگ، قیمت‌ها و عملکرد فروشگاه شما.')+'</p></div><div class="seller-metrics"><div><b>'+fa(ownProducts.length)+'</b><small>کالای ثبت‌شده</small></div><div><b>'+fa(views)+'</b><small>بازدید کل</small></div><div><b>'+fa(pending)+'</b><small>در انتظار تأیید</small></div></div></div>'+
    '<section class="panel account-form-panel"><h2>افزودن کالا به فروشگاه</h2><p>از کاتالوگ آماده فقط قیمت تعیین کن، یا کالای جدید را با مشخصات و تصاویر کامل ثبت کن.</p><form id="sellerProductForm">'+
    '<div class="field"><label for="sellerProductMode">روش افزودن</label><select id="sellerProductMode"><option value="existing">انتخاب کالای آماده (فقط قیمت)</option><option value="new">ثبت کالای جدید</option></select></div>'+
-   '<div id="sellerExistingFields"><div class="field"><label for="sellerTemplate">کالای آماده</label><select id="sellerTemplate"><option value="">انتخاب از کاتالوگ تأییدشده</option>'+templateOptions+'</select><small>تصویر، توضیحات، شناسه و موجودی از کالای پایه گرفته می‌شود.</small></div></div>'+
+   '<div id="sellerExistingFields"><div class="field"><label for="sellerTemplateCategory">۱. دسته‌بندی کالا</label><select id="sellerTemplateCategory"><option value="">ابتدا دسته‌بندی را انتخاب کن</option>'+parents.map(p=>'<option value="'+p.id+'">'+escapeHtml(p.name)+'</option>'+children.filter(c=>c.parent_id===p.id).map(c=>'<option value="'+c.id+'">　↳ '+escapeHtml(c.name)+'</option>').join('')).join('')+'</select><small class="seller-picker-help">با انتخاب دستهٔ اصلی، کالاهای تمام زیردسته‌های آن هم پیدا می‌شوند.</small></div><div class="field"><label for="sellerTemplateSearch">۲. جست‌وجوی نام کالا (اختیاری)</label><input id="sellerTemplateSearch" type="search" placeholder="نام کالا یا شناسه را بنویس…"></div><div class="field"><label for="sellerTemplate">۳. انتخاب کالا</label><select id="sellerTemplate" disabled><option value="">اول دسته‌بندی را انتخاب کن</option></select><small>بعد از انتخاب کالا فقط کافی است قیمت فروش را وارد کنی.</small></div></div>'+
    '<div id="sellerNewFields" hidden><div class="field"><label for="sellerProductTitle">نام کالا</label><input id="sellerProductTitle" maxlength="160"></div>'+
    '<div class="grid-2"><div class="field"><label for="sellerProductType">نوع کالا</label><select id="sellerProductType"><option value="physical">کالای فیزیکی</option><option value="digital">کالای دیجیتال</option><option value="service">خدمات</option><option value="config">کانفیگ و اشتراک</option></select></div><div class="field"><label for="sellerProductBrand">برند</label><input id="sellerProductBrand" maxlength="100"></div></div>'+
    '<div class="grid-2"><div class="field"><label for="sellerProductModel">مدل</label><input id="sellerProductModel" maxlength="120"></div><div class="field"><label for="sellerProductCondition">وضعیت کالا</label><select id="sellerProductCondition"><option value="new">نو</option><option value="used">کارکرده</option><option value="refurbished">بازسازی‌شده</option></select></div></div>'+
-   '<div class="field"><label for="sellerProductCategory">دسته‌بندی و زیردسته</label><select id="sellerProductCategory"><option value="">انتخاب دسته‌بندی</option>'+categoryOptions+'</select></div>'+
+   '<div class="field"><label for="sellerProductCategoryParent">۱. دستهٔ اصلی</label><select id="sellerProductCategoryParent"><option value="">انتخاب دستهٔ اصلی</option>'+parentCategoryOptions+'</select></div><div class="field"><label for="sellerProductCategoryChild">۲. زیردسته</label><select id="sellerProductCategoryChild" disabled><option value="">ابتدا دستهٔ اصلی را انتخاب کن</option></select><small class="seller-picker-help">با انتخاب دستهٔ اصلی، فقط زیردسته‌های مرتبط نمایش داده می‌شوند.</small><input type="hidden" id="sellerProductCategory" value=""></div>'+
    '<div class="field"><label for="sellerProductShort">معرفی کوتاه</label><input id="sellerProductShort" maxlength="250"></div>'+
    '<div class="field"><label for="sellerProductDescription">توضیحات کامل کالا</label><textarea id="sellerProductDescription" rows="4" maxlength="10000"></textarea></div>'+
    '<div class="field"><label for="sellerProductImages">لینک تصاویر کالا (هر لینک در یک خط، حداکثر ۸ تصویر)</label><textarea id="sellerProductImages" rows="3" placeholder="https://example.com/product.webp"></textarea><div id="sellerProductImagePreview" class="image-preview-grid" aria-live="polite"></div></div>'+
@@ -1281,10 +1330,30 @@ async function init_account_subpage(kind){
    '<section class="panel seller-products-panel"><div class="section-title"><div><h2>کالاهای فروشگاه</h2><p>شناسه تصادفی، موجودی و وضعیت تأیید هر کالا</p></div></div><div class="seller-product-list">'+
    (ownProducts.map(p=>{const stat=statsById.get(p.id)||{};return '<article class="seller-product-row">'+((p.image_urls||[])[0]?'<img class="admin-thumb" src="'+escapeHtml(p.image_urls[0])+'" alt="" loading="lazy">':'<span class="admin-thumb seller-product-placeholder">▧</span>')+'<div><b>'+escapeHtml(p.title)+'</b><small>'+money(p.price_minor,p.currency)+' · '+escapeHtml(types[p.product_type]||'محصول')+' · '+(p.seller_review_status==='pending'?'در انتظار بررسی':p.seller_review_status==='rejected'?'ردشده':p.is_active?'فعال':'غیرفعال')+'</small><small>شناسه کالا: '+escapeHtml(p.sku||p.slug||p.id)+' · '+(p.stock===null?'موجودی نامحدود':'موجودی '+fa(p.stock))+'</small>'+(p.brand?'<small>برند: '+escapeHtml(p.brand)+(p.model?' · مدل: '+escapeHtml(p.model):'')+'</small>':'')+'</div><div class="seller-product-stats"><b>'+fa(stat.views||0)+'</b><small>بازدید</small><b>'+fa(stat.unique_visitors||0)+'</b><small>بازدیدکننده یکتا</small></div></article>'}).join('')||'<div class="empty">هنوز کالایی ثبت نکرده‌ای.</div>')+'</div></section>';
    const mode=document.getElementById('sellerProductMode'),existing=document.getElementById('sellerExistingFields'),fresh=document.getElementById('sellerNewFields'),template=document.getElementById('sellerTemplate'),titleInput=document.getElementById('sellerProductTitle');
+   const templateCategory=document.getElementById('sellerTemplateCategory'),templateSearch=document.getElementById('sellerTemplateSearch');
+   const newCategoryParent=document.getElementById('sellerProductCategoryParent'),newCategoryChild=document.getElementById('sellerProductCategoryChild'),newCategoryValue=document.getElementById('sellerProductCategory');
    const imageLinksInput=document.getElementById('sellerProductImages'),imagePreview=document.getElementById('sellerProductImagePreview');
+   const renderTemplateOptions=()=>{
+    const selected=templateCategory.value,query=templateSearch.value.trim().toLocaleLowerCase();
+    const category=parents.find(item=>item.id===selected),ids=category?[category.id,...children.filter(item=>item.parent_id===category.id).map(item=>item.id)]:[selected];
+    const matches=availableTemplates.filter(item=>ids.includes(item.category_id)&&(!query||(item.title+' '+(item.sku||'')).toLocaleLowerCase().includes(query)));
+    template.innerHTML='<option value="">'+(selected?(matches.length?'انتخاب کالا از این دسته':'در این دسته کالای آماده‌ای موجود نیست'):'ابتدا دسته‌بندی را انتخاب کن')+'</option>'+matches.map(item=>'<option value="'+item.id+'">'+escapeHtml(item.title)+' · '+escapeHtml(item.sku||'بدون شناسه')+'</option>').join('');
+    template.disabled=!selected||!matches.length;
+   };
+   const syncNewCategory=()=>{
+    const parentId=newCategoryParent.value,subcategories=children.filter(item=>item.parent_id===parentId);
+    newCategoryChild.innerHTML='<option value="">'+(parentId?(subcategories.length?'انتخاب زیردسته':'این دسته زیردسته ندارد'):'ابتدا دستهٔ اصلی را انتخاب کن')+'</option>'+childCategoryOptions(parentId);
+    newCategoryChild.disabled=!parentId||!subcategories.length;
+    newCategoryChild.required=!!parentId&&subcategories.length>0;
+    newCategoryValue.value=newCategoryChild.value||parentId||'';
+   };
+   templateCategory.addEventListener('change',renderTemplateOptions);templateSearch.addEventListener('input',renderTemplateOptions);
+   newCategoryParent.addEventListener('change',syncNewCategory);
+   newCategoryChild.addEventListener('change',()=>{newCategoryValue.value=newCategoryChild.value||newCategoryParent.value||''});
+   renderTemplateOptions();syncNewCategory();
    const renderSellerImagePreview=()=>{const links=imageLinksInput.value.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^https?:\/\/\S+$/i.test(x)).slice(0,8);imagePreview.innerHTML=links.map((url,index)=>'<div class="image-preview-item"><img src="'+escapeHtml(url)+'" alt="پیش‌نمایش تصویر '+(index+1)+'" loading="lazy" referrerpolicy="no-referrer"></div>').join('')};
    imageLinksInput.addEventListener('input',renderSellerImagePreview);
-   const syncMode=()=>{const isNew=mode.value==='new';existing.hidden=isNew;fresh.hidden=!isNew;template.required=!isNew;titleInput.required=isNew;document.getElementById('sellerProductCategory').required=isNew};
+   const syncMode=()=>{const isNew=mode.value==='new';existing.hidden=isNew;fresh.hidden=!isNew;templateCategory.required=!isNew;template.required=!isNew;templateSearch.disabled=!templateCategory.value;titleInput.required=isNew;newCategoryParent.required=isNew;newCategoryValue.value=newCategoryChild.value||newCategoryParent.value||''};
    mode.addEventListener('change',syncMode);syncMode();
    document.getElementById('sellerProductForm').onsubmit=async e=>{
     e.preventDefault();const button=document.getElementById('sellerProductSubmit');button.disabled=true;msg('sellerProductMsg','در حال ثبت کالا…');
@@ -1295,6 +1364,8 @@ async function init_account_subpage(kind){
       const source=template.value;if(!source)throw new Error('یک کالای آماده انتخاب کن.');
       result=await supabase.rpc('seller_clone_catalog_product',{p_source_product_id:source,p_price_toman:price});
      }else{
+      newCategoryValue.value=newCategoryChild.value||newCategoryParent.value||'';
+      if(!newCategoryValue.value)throw new Error('ابتدا دستهٔ اصلی و سپس زیردستهٔ کالا را انتخاب کن.');
       const rawStock=document.getElementById('sellerProductStock').value.trim(),stock=rawStock===''?null:Number(rawStock);
       if(stock!==null&&(!Number.isSafeInteger(stock)||stock<0||stock>1000000))throw new Error('موجودی باید عدد صحیح بین صفر تا یک میلیون باشد.');
       const title=document.getElementById('sellerProductTitle').value.trim();if(title.length<3)throw new Error('نام کالا باید حداقل ۳ نویسه باشد.');
@@ -1304,7 +1375,7 @@ async function init_account_subpage(kind){
       if(images.length>8)throw new Error('حداکثر ۸ تصویر مجاز است.');if(images.some(x=>!/^https?:\/\/\S+$/i.test(x)))throw new Error('لینک تصویر باید با http یا https آغاز شود.');
       result=await supabase.rpc('seller_submit_store_product',{
        p_title:title,p_short_description:document.getElementById('sellerProductShort').value.trim(),p_description:document.getElementById('sellerProductDescription').value.trim(),
-       p_product_type:document.getElementById('sellerProductType').value,p_category_id:document.getElementById('sellerProductCategory').value||null,
+       p_product_type:document.getElementById('sellerProductType').value,p_category_id:newCategoryValue.value||null,
        p_price_toman:price,p_stock:stock,p_brand:document.getElementById('sellerProductBrand').value.trim(),p_warranty:document.getElementById('sellerProductWarranty').value.trim(),
        p_image_urls:images,p_specifications:specs,p_model:document.getElementById('sellerProductModel').value.trim(),
        p_condition:document.getElementById('sellerProductCondition').value,p_shipping_info:document.getElementById('sellerProductShipping').value.trim()
