@@ -127,6 +127,19 @@ try {
   assert.equal(healthResponse.status, 200, "Shopping assistant Worker health endpoint should return HTTP 200");
   const health = await healthResponse.json();
   assert.equal(health.service, "digizero-shopping-assistant");
+  const liveChatResponse = await fetch(assistantHealth.replace("/health", "/chat"), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "سلام، از کاتالوگ چه محصولی برای تست پیشنهاد می‌کنی؟",
+      history: [],
+      products: [{ slug: "dz-smoke-product", title: "محصول آزمایشی دیجی زیرو", description: "محصول نمونه برای بررسی ارتباط دستیار", price: "رایگان", type: "digital", stock: "موجود", category: "آزمایشی" }]
+    })
+  });
+  assert.equal(liveChatResponse.status, 200, "Live shopping assistant Worker chat endpoint should return HTTP 200");
+  const liveChat = await liveChatResponse.json();
+  assert.ok(typeof liveChat.reply === "string" && liveChat.reply.trim().length > 0, "Live shopping assistant Worker should return a non-empty answer");
+  assert.ok(Array.isArray(liveChat.recommended_slugs), "Live shopping assistant Worker should return a recommendations array");
 
   assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur in the browser flows");
   console.log("PASS: mobile layout, category routing, ad frame, product quantity, review composer, desktop layout, live catalog and Worker health.");
