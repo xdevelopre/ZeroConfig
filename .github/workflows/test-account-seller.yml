@@ -330,6 +330,8 @@ jobs:
               await page.locator('.account-empty-art-panel img').waitFor({state:'visible'});
               if(!(await page.locator('.account-empty-art-panel img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' cashback/gift illustration failed to load');
               await page.goto('http://127.0.0.1:4173/index.html?page=cart',{waitUntil:'networkidle'});
+              await page.evaluate(()=>localStorage.removeItem('zc_cart'));
+              await page.reload({waitUntil:'networkidle'});
               await page.locator('.cart-heading-art').waitFor({state:'visible'});
               if(!(await page.locator('.cart-heading-art').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' hand basket header illustration failed to load');
               await page.locator('.empty-with-art img').waitFor({state:'visible'});
