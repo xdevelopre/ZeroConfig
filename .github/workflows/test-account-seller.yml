@@ -297,10 +297,7 @@ jobs:
               await page.locator('[data-theme-choice="light"]').click();
               await page.locator('#settingsLocale').selectOption('fa');
               await page.waitForFunction(()=>document.documentElement.lang==='fa'&&document.documentElement.dir==='rtl');
-              const homeNavigation = viewport.width < 721
-                ? page.locator('.mobile-nav a[data-nav="home"]')
-                : page.locator('.main-nav a[data-nav="home"]');
-              await homeNavigation.click();
+              await page.locator('a.brand').click();
               await page.locator('#homeBanner').waitFor({state:'visible'});
               const pageAnimation=await page.locator('#app>.page').evaluate(el=>getComputedStyle(el).animationName);
               if(pageAnimation!=='zcPageEnter')failures.push(label+' page transition animation is missing: '+pageAnimation);
