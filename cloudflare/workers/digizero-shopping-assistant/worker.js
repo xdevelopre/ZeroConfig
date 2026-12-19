@@ -1,9 +1,14 @@
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const recentRequests=new Map();
 
-function json(data,status,origin){
+function corsOrigin(origin,env){
+ const list=String(env?.ALLOWED_ORIGINS||"").split(",").map(x=>x.trim()).filter(Boolean);
+ if(!list.length)return "*";
+ return origin&&list.includes(origin)?origin:null;
+}
+function json(data,status,origin,env){
  const headers={"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","vary":"Origin"};
- headers["access-control-allow-origin"]="*";
+ const allowOrigin=corsOrigin(origin,env);if(allowOrigin)headers["access-control-allow-origin"]=allowOrigin;
  return new Response(JSON.stringify(data),{status,headers});
 }
 function cleanText(value,max=500){
@@ -28,20 +33,20 @@ function allowRequest(ip){
 }
 export default {async fetch(request,env){
  const url=new URL(request.url),origin=request.headers.get("Origin");
- if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});
- if(url.pathname==="/health"&&request.method==="GET")return json({ok:true,service:"digizero-shopping-assistant",model:MODEL},200,origin);
- if(url.pathname!=="/chat"||request.method!=="POST")return json({error:"Not found."},404,origin);
+ if(request.method==="OPTIONS"){const allowOrigin=corsOrigin(origin,env);return new Response(null,{status:204,headers:{...(allowOrigin?{"access-control-allow-origin":allowOrigin}:{}),"access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});}
+ if(url.pathname==="/health"&&request.method==="GET")return json({ok:true,service:"digizero-shopping-assistant",model:MODEL},200,origin,env);
+ if(url.pathname!=="/chat"||request.method!=="POST")return json({error:"Not found."},404,origin,env);
  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
- if(!allowRequest(ip))return json({error:"تعداد درخواست‌ها زیاد است. کمی بعد دوباره تلاش کن."},429,origin);
- if(Number(request.headers.get("Content-Length")||0)>24000)return json({error:"درخواست بیش از اندازه بزرگ است."},413,origin);
+ if(!allowRequest(ip))return json({error:"تعداد درخواست‌ها زیاد است. کمی بعد دوباره تلاش کن."},429,origin,env);
+ if(Number(request.headers.get("Content-Length")||0)>24000)return json({error:"درخواست بیش از اندازه بزرگ است."},413,origin,env);
  let body;
  try{
   const rawBody=await request.text();
-  if(new TextEncoder().encode(rawBody).byteLength>24000)return json({error:"درخواست بیش از اندازه بزرگ است."},413,origin);
+  if(new TextEncoder().encode(rawBody).byteLength>24000)return json({error:"درخواست بیش از اندازه بزرگ است."},413,origin,env);
   body=JSON.parse(rawBody);
  }catch{return json({error:"بدنه درخواست JSON معتبر نیست."},400,origin)}
  const message=cleanText(body?.message,1200);
- if(message.length<2)return json({error:"پیام باید حداقل دو نویسه داشته باشد."},400,origin);
+ if(message.length<2)return json({error:"پیام باید حداقل دو نویسه داشته باشد."},400,origin,env);
  const products=(Array.isArray(body.products)?body.products:[]).slice(0,30).map(p=>({slug:cleanText(p?.slug,120),title:cleanText(p?.title,140),brand:cleanText(p?.brand,80),description:cleanText(p?.description,280),price:cleanText(p?.price,60),type:cleanText(p?.type,40),stock:cleanText(p?.stock,50),category:cleanText(p?.category,80),featured:Boolean(p?.featured)})).filter(p=>p.slug&&p.title);
  const history=(Array.isArray(body.history)?body.history:[]).slice(-6).map(item=>({role:item?.role==="assistant"?"assistant":"user",content:cleanText(item?.content,800)})).filter(item=>item.content);
  const system=[
@@ -61,9 +66,9 @@ export default {async fetch(request,env){
   const parsed=parseModelJson(raw),allowed=new Set(products.map(p=>p.slug));
   const recommended=Array.isArray(parsed?.recommended_slugs)?[...new Set(parsed.recommended_slugs.filter(slug=>typeof slug==="string"&&allowed.has(slug)))].slice(0,3):[];
   const reply=cleanText(parsed?.reply,1800)||cleanText(raw,1800)||"در حال حاضر نتوانستم پاسخ مناسبی بسازم؛ لطفاً دوباره بپرس.";
-  return json({reply,recommended_slugs:recommended,model:MODEL},200,origin);
+  return json({reply,recommended_slugs:recommended,model:MODEL},200,origin,env);
  }catch(error){
   console.error("shopping_assistant_inference_failed",{message:String(error?.message||error).slice(0,300)});
-  return json({error:"سرویس هوشمند فعلاً در دسترس نیست. چند لحظه بعد دوباره تلاش کن."},503,origin);
+  return json({error:"سرویس هوشمند فعلاً در دسترس نیست. چند لحظه بعد دوباره تلاش کن."},503,origin,env);
  }
 }};

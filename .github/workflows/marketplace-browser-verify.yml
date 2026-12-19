@@ -42,6 +42,8 @@ jobs:
           if (!checked) throw new Error('No inline scripts were checked');
           console.log('Checked ' + checked + ' inline script blocks.');
           NODE
+      - name: Check Cloudflare Worker JavaScript syntax
+        run: node --check cloudflare/workers/digizero-shopping-assistant/worker.js
       - name: Run mobile and desktop browser tests
         env:
           DZ_BASE_URL: https://xdevelopre.github.io/digizero/

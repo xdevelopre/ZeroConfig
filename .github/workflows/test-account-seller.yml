@@ -297,7 +297,10 @@ jobs:
               await page.locator('[data-theme-choice="light"]').click();
               await page.locator('#settingsLocale').selectOption('fa');
               await page.waitForFunction(()=>document.documentElement.lang==='fa'&&document.documentElement.dir==='rtl');
-              await page.locator('.mobile-nav a[data-nav="home"]').click();
+              const homeNavigation = viewport.width < 721
+                ? page.locator('.mobile-nav a[data-nav="home"]')
+                : page.locator('.main-nav a[data-nav="home"]');
+              await homeNavigation.click();
               await page.locator('#homeBanner').waitFor({state:'visible'});
               const pageAnimation=await page.locator('#app>.page').evaluate(el=>getComputedStyle(el).animationName);
               if(pageAnimation!=='zcPageEnter')failures.push(label+' page transition animation is missing: '+pageAnimation);
@@ -313,10 +316,15 @@ jobs:
               const profileName=(await page.locator('#account .profile-user b').textContent()).trim();
               if(profileName!=='آزمایش مرورگر')failures.push(label+' profile identity did not initialize: '+profileName);
               const dock=page.locator('.mobile-nav');
-              const dockBox=await dock.boundingBox();
-              if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
-              if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock outside viewport');
-              if(await dock.locator('a').count()!==5)failures.push(label+' dock should have five items including conversations');
+              let dockBox=null;
+              if(viewport.width<721){
+                dockBox=await dock.boundingBox();
+                if(!dockBox||dockBox.y+dockBox.height<viewport.height-90)failures.push(label+' dock not pinned to bottom');
+                if(dockBox&&(dockBox.x<0||dockBox.x+dockBox.width>viewport.width))failures.push(label+' dock outside viewport');
+                if(await dock.locator('a').count()!==5)failures.push(label+' dock should have five items including conversations');
+              }else if(await dock.isVisible()){
+                failures.push(label+' mobile dock should be hidden on desktop');
+              }
               const profileImages=await page.locator('.profile-avatar-illustration,.profile-shortcut-icon img,.profile-state-icon img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0})));
               if(profileImages.length<3||profileImages.some(x=>!x.loaded))failures.push(label+' account illustrations did not load: '+JSON.stringify(profileImages));
               await page.screenshot({path:'account-profile-'+label+'.png',fullPage:true});

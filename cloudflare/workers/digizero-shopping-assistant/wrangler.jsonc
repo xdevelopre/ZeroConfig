@@ -4,5 +4,14 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-19",
   "workers_dev": true,
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://xdevelopre.github.io"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
 }

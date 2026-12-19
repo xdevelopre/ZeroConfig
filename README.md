@@ -1,31 +1,36 @@
-# دیجی زیرو (Digi Zero)
+# Digi Zero
 
-فروشگاه اینترنتی فارسی و راست‌به‌چپ دیجی زیرو، متصل به پروژه مستقل Supabase. مسیر انتشار فعلی برای جلوگیری از شکستن لینک‌ها بدون تغییر باقی می‌ماند.
+فروشگاه اینترنتی دیجی‌زیرو با رابط فارسی/RTL و قابلیت توسعهٔ چندزبانه، کاتالوگ کالاهای فیزیکی و دیجیتال، فروشندگان، سفارش‌ها، دیدگاه‌ها، تبلیغات و گفت‌وگوی خریدار/فروشنده.
 
-- Project URL: `urycbuj.supabase.co`
-- Browser client uses only the public publishable key in `supabase-config.js`.
-- Never put a Supabase secret or service-role key in this repository.
+## معماری
 
-## Database
-Schema migrations are in `supabase/migrations/`. Core tables:
-- `profiles`: customer profile created 
-- `services`: catalog; only active services are public.
-- `orders`: authenticated customer requests; RLS restricts customers to their own orders.
-- `admin_audit_logs`: restricted administrative event log table.
-- `private.admin_users`: private allowlist of admin user IDs; not exposed through the Data API.
+- **Frontend:** GitHub Pages — https://xdevelopre.github.io/digizero/
+- **Database / Auth / Realtime / Storage:** پروژهٔ مستقل Supabase موجود. مهاجرت‌ها در `supabase/migrations/` نگهداری می‌شوند؛ داده‌های موجود نباید با reset یا seed مخرب جایگزین شوند.
+- **Shopping assistant:** Worker مستقل Cloudflare با نام `digizero-shopping-assistant` و آدرس `https://digizero-shopping-assistant.limochat-ai.workers.dev`. این سرویس به Worker لیموچت متصل نیست.
+- **AI inference:** Cloudflare Workers AI binding با مدل `@cf/zai-org/glm-4.7-flash`. پاسخ‌ها و پیشنهادهای کالا باید فقط بر اساس کاتالوگ ارسالی فروشگاه باشند.
 
-All exposed public tables have RLS enabled. Admin access is granted only by inserting a verified Auth user ID into `private.admin_users` using the Supabase SQL editor. Never allow users to self-assign this role.
+## Shopping assistant endpoints
 
-## First admin setup
-1. Open `https://xdevelopre.github.io/ZeroConfig/admin.html` after GitHub Pages is enabled.
-2. Create an account with an email you control and verify it if email confirmation is enabled.
-3. Obtain the Auth user UUID from Supabase Dashboard > Authentication > Users.
-4. In Supabase SQL Editor, run:
-   `insert into private.admin_users (user_id) values ('AUTH-USER-UUID');`
-5. Sign out and sign back in to the admin page.
+- `GET /health` — بررسی سلامت Worker.
+- `POST /chat` — دریافت پیام، history محدود و حداکثر ۳۰ محصول و برگرداندن پاسخ و حداکثر ۳ شناسهٔ کالای پیشنهادی.
+- CORS در تنظیمات Worker به مبدأ `https://xdevelopre.github.io` محدود است. مقدار آن در `ALLOWED_ORIGINS` تنظیم می‌شود.
+- کلیدها و secrets نباید در فایل‌های عمومی GitHub یا کد فرانت‌اند قرار گیرند.
 
-## Current limitations
-- No payment gateway is connected. Customer submissions are requests only, not paid orders.
-- No VPN credentials are generated or delivered automatically.
-- Email delivery, password reset redirect URLs, and custom SMTP are not configured here.
-- GitHub Pages must be enabled once in repository Settings > Pages > Build and deployment > Source: GitHub Actions if the workflow cannot enable it with its token.
+برای استقرار با Wrangler از مسیر Worker:
+```sh
+npx wrangler deploy
+```
+
+## Verification
+
+با هر push به شاخهٔ `main` این موارد بررسی می‌شوند:
+- syntax اسکریپت‌های inline و Worker
+- ظاهر موبایل و دسکتاپ، پنج لینک نوار پایین و تمام‌صفحه‌بودن دستیار
+- مسیر دسته‌بندی و زیر‌دسته‌ها، تصاویر، تبلیغ 16:9، تعداد کالا و فرم دیدگاه
+- endpoint سلامت Worker و یک درخواست واقعی دستیار خرید از مبدأ سایت
+
+## Database safety
+
+- مهاجرت‌های افزایشی فقط در صورت نیاز اجرا شوند.
+- جداول، کاربران، سفارش‌ها، پرداخت‌ها و پیام‌های موجود حفظ شوند.
+- هیچ service-role key یا رمز عبوری در کد عمومی قرار نگیرد.
