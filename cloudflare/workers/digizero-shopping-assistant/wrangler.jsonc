@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "digizero-shopping-assistant",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  }
+}
