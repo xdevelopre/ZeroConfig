@@ -92,6 +92,7 @@ try {
   await page.locator('.mobile-nav a[data-nav="messages"]').click();
   await page.waitForURL(/page=account-messages/, { timeout: 15000 });
   await page.locator('#accountSubpageTitle').waitFor({ state: 'visible', timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector('#accountSubpageTitle')?.textContent.trim() === 'گفتگوها', null, { timeout: 30000 });
   assert.equal((await page.locator('#accountSubpageTitle').innerText()).trim(), 'گفتگوها', 'Conversations route must open the conversations page');
   await page.locator('.mobile-nav a[data-nav="home"]').click();
   await page.waitForURL(url => !url.searchParams.has('page') || url.searchParams.get('page') === 'index', { timeout: 15000 });
