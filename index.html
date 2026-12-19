@@ -875,11 +875,15 @@ async function init_index(){
 }
 
 async function init_categories(){
- const supabase=await getSupabase(),root=document.querySelector('#categoryList');
+ const root=document.querySelector('#categoryList');
+ if(!root)return;
  try{
+  const supabase=await getSupabase();
   const {data,error}=await supabase.from('product_categories').select('id,name,slug,parent_id').eq('is_active',true).order('sort_order');
   if(error)throw error;
-  const all=data||[],roots=all.filter(c=>!c.parent_id),children=document.createElement('section');
+  const all=data||[],roots=all.filter(c=>!c.parent_id);
+  document.getElementById('categoryScreenChildren')?.remove();
+  const children=document.createElement('section');
   children.className='home-category-children';children.id='categoryScreenChildren';children.hidden=true;root.after(children);
   root.innerHTML=roots.map(c=>'<button type="button" class="category-round-tile" data-category-root="'+c.id+'" aria-expanded="false"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></button>').join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
   root.addEventListener('click',event=>{
@@ -890,7 +894,11 @@ async function init_categories(){
    const parent=all.find(item=>item.id===id),items=all.filter(item=>item.parent_id===id);button.setAttribute('aria-expanded','true');
    children.innerHTML='<div class="home-category-children-head"><b>'+escapeHtml(parent?.name||'زیر‌دسته‌ها')+'</b><a href="index.html?page=catalog&category='+encodeURIComponent(id)+'">مشاهده همه کالاها ←</a></div><div class="home-category-children-grid">'+items.map(item=>'<a class="dz-subcategory-tile" href="index.html?page=catalog&category='+encodeURIComponent(item.id)+'"><span class="dz-subcategory-image" aria-hidden="true">'+categoryArtMarkup(item.slug,item.name)+'</span><b>'+escapeHtml(item.name)+'</b></a>').join('')+'</div>';children.hidden=!items.length;
   });
- }catch(error){console.error('Categories failed:',error);root.innerHTML='<div class="empty">دریافت دسته‌بندی‌ها با خطا روبه‌رو شد. اتصال را بررسی و دوباره تلاش کنید.</div>'}
+ }catch(error){
+  console.error('Categories failed:',error);
+  const networkFailure=error instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(String(error?.message||''));
+  showZcRetry(root,networkFailure?'اتصال به سرویس دسته‌بندی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'دریافت دسته‌بندی‌ها ناموفق بود. دوباره تلاش کن.',()=>init_categories());
+ }
 }async function init_catalog(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s);
  const params=new URLSearchParams(location.search),categoryId=params.get('category'),quickUseCase=params.get('usecase');
