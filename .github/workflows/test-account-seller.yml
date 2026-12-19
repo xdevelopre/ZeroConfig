@@ -198,6 +198,8 @@ const testWalletWebp=Buffer.from(fs.readFileSync('assets/account/wallet-illustra
                 state.sellerRequest={
                   id:'00000000-0000-4000-8000-000000000321',user_id:userId,
                   store_name:parseBody(req).p_store_name||'فروشگاه آزمایشی',
+                  first_name:parseBody(req).p_first_name||'امیر',last_name:parseBody(req).p_last_name||'آزمایشی',
+                  phone:parseBody(req).p_phone||'09120000000',national_id:parseBody(req).p_national_id||'1234567891',
                   description:'تست رابط',status:'pending',created_at:new Date().toISOString()
                 };
                 state.calls.push({name:'seller_request_upgrade',body:parseBody(req)});
