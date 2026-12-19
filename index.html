@@ -2134,8 +2134,10 @@ function renderPage(){
  Promise.resolve().then(()=>runner?runner():init_index()).catch(e=>{
   console.error('Page initialization failed:',e);
   const root=document.querySelector('.page')||document.querySelector('#app');
-  const networkFailure=e instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(String(e?.message||''));
-  showZcRetry(root,networkFailure?'اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'بارگذاری این بخش ناموفق بود. دوباره تلاش کن.',()=>{renderPage()});
+  const detail=String(e?.message||'').trim();
+  const networkFailure=e instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(detail);
+  const failureMessage=networkFailure?'اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':detail?'بارگذاری این بخش ناموفق بود: '+detail.slice(0,180):'بارگذاری این بخش ناموفق بود. دوباره تلاش کن.';
+  showZcRetry(root,failureMessage,()=>{renderPage()});
  });
 }
 let zcRouteTransitionPending=false;
