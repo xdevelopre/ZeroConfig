@@ -12,7 +12,9 @@ try {
   // Pages deploy and browser smoke run independently on push; refresh until the new release marker is live.
   let published = false;
   for (let attempt = 0; attempt < 36; attempt++) {
-    await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
+    const releaseCheckUrl = new URL(baseUrl);
+    releaseCheckUrl.searchParams.set("dz-release-check", "20261219-cors-categories-v3");
+    await page.goto(releaseCheckUrl.href, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
     const marker = await page.locator('meta[name="dz-release"]').getAttribute("content").catch(() => "");
     if (marker === "2026.12.19-marketplace-ai-cors-categories-v3") { published = true; break; }
     await page.waitForTimeout(5000);
