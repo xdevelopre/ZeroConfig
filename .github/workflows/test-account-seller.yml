@@ -361,7 +361,7 @@ jobs:
             const customer=await newPage({width:390,height:844},'customer-payment');
             await customer.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle',timeout:60000});
             await customer.locator('.bank-transfer-panel').waitFor({state:'visible'});
-            if(!(await customer.locator('.bank-transfer-number b').textContent()).replace(/\s/g,'').includes('('1'.repeat(16))'))failures.push('card number is not shown on order');
+            if(!(await customer.locator('.bank-transfer-number b').textContent()).replace(/\s/g,'').includes('1'.repeat(16)))failures.push('card number is not shown on order');
             if(!(await customer.locator('.bank-transfer-holder b').textContent()).includes('آزمایش صاحب کارت'))failures.push('cardholder name is not shown');
             await customer.locator('input[name="trackingCode"]').fill('BANK-TRACE-987654');
             await customer.locator('.customer-payment-form button[type="submit"]').click();
@@ -381,7 +381,7 @@ jobs:
             admin.on('dialog',dialog=>dialog.accept('بررسی آزمایشی مدیر'));
             await admin.goto('http://127.0.0.1:4173/admin.html?page=orders',{waitUntil:'networkidle',timeout:60000});
             await admin.locator('#paymentSettingsForm').waitFor({state:'visible'});
-            await admin.locator('#paymentCardNumber').fill('('1'.repeat(16))');
+            await admin.locator('#paymentCardNumber').fill('1'.repeat(16));
             await admin.locator('#paymentCardHolder').fill('مدیر آزمایش');
             await admin.locator('#paymentSettingsForm button[type="submit"]').click();
             await admin.waitForFunction(()=>document.querySelector('#paymentSettingsMsg')?.textContent.includes('با موفقیت ذخیره'));
