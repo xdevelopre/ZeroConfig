@@ -653,7 +653,11 @@ function addCustom(cfg,price,currency){const c=cart();c.push({kind:'custom',titl
 async function session(){const supabase=await getSupabase();const {data}=await supabase.auth.getSession();return data.session}
 async function requireLogin(next=location.pathname+location.search){const s=await session();if(!s){location.href='index.html?page=auth&next='+encodeURIComponent(next.replace('.html',''));return null}return s}
 async function zcStartSellerChat(supabase,product){
- const signed=await requireLogin('account-messages');if(!signed)return;
+ const signed=await session();
+ if(!signed){
+  try{localStorage.setItem('zc_pending_seller_chat_product',String(product?.id||''))}catch{}
+  location.href='index.html?page=auth&next=account-messages';return;
+ }
  if(!product?.seller_id||signed.user.id===product.seller_id){toast('این کالا متعلق به فروشگاه خودت است.');return}
  let conversationId=null;
  try{
@@ -708,7 +712,26 @@ async function initStoreMessages(supabase,root,user){
   };
  };
  list.addEventListener('click',event=>{const button=event.target.closest('[data-chat-open]');if(!button)return;const conv=state.conversations.find(item=>item.id===button.dataset.chatOpen);if(conv){history.replaceState({},'',location.pathname+'?page=account-messages&conversation='+encodeURIComponent(conv.id));openConversation(conv)}});
- try{await refreshConversations();const initial=state.conversations.find(item=>item.id===requested)||state.conversations[0];if(initial)await openConversation(initial);else state.inboxPoll=window.setInterval(()=>refreshConversations().catch(error=>console.debug('Inbox refresh failed:',error?.message||error)),25000)}
+ let pendingChatId=null;
+ try{
+  let pendingProductId=null;
+  try{pendingProductId=localStorage.getItem('zc_pending_seller_chat_product');localStorage.removeItem('zc_pending_seller_chat_product')}catch{}
+  if(pendingProductId){
+   const pendingProduct=await supabase.from('products').select('id,title,seller_id').eq('id',pendingProductId).maybeSingle();
+   if(!pendingProduct.error&&pendingProduct.data?.seller_id&&pendingProduct.data.seller_id!==user.id){
+    const made=await supabase.from('store_conversations').insert({buyer_id:user.id,seller_id:pendingProduct.data.seller_id,product_id:pendingProduct.data.id,subject:String(pendingProduct.data.title||'گفتگو درباره کالا').slice(0,180)}).select('id').single();
+    if(!made.error)pendingChatId=made.data.id;
+    else if(made.error.code==='23505'){
+     const existed=await supabase.from('store_conversations').select('id').eq('buyer_id',user.id).eq('seller_id',pendingProduct.data.seller_id).eq('product_id',pendingProduct.data.id).maybeSingle();
+     if(!existed.error)pendingChatId=existed.data?.id;
+    }else console.warn('Pending seller conversation could not be created:',made.error.message);
+   }
+  }
+  await refreshConversations();
+  const initial=state.conversations.find(item=>item.id===requested||item.id===pendingChatId)||state.conversations[0];
+  if(initial)await openConversation(initial);
+  else state.inboxPoll=window.setInterval(()=>refreshConversations().catch(error=>console.debug('Inbox refresh failed:',error?.message||error)),25000);
+ }
  catch(error){console.error('Store conversations unavailable:',error);list.innerHTML='<div class="dz-store-chat-empty">دریافت گفتگوها ناموفق بود: '+escapeHtml(error.message||'خطای سرور')+'</div>'}
 }
 function initShoppingAssistant(root){
