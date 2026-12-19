@@ -42,6 +42,7 @@ try {
   assert.ok(spriteImage.includes("digizero-category-sprite.webp"), "Category icon sprite must be loaded from the category asset folder");
   await page.locator("#categoryList .category-round-tile").first().click();
   await page.waitForFunction(() => new URL(location.href).searchParams.has("category"), null, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll("#categoryList .category-round-tile").length === 10, null, { timeout: 30000 });
   assert.equal(await page.locator("#categoryList .category-round-tile").count(), 10, "Selected root category must show only its 10 child categories");
   await page.locator("#categoryList .category-round-tile").first().waitFor({ state: "visible", timeout: 30000 });
 
