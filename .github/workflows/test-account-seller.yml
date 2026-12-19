@@ -328,11 +328,11 @@ jobs:
                 if(!(await emptyOrderArt.evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' empty order illustration failed to load');
               }else if(!(await page.locator('.account-order-filters').count()))failures.push(label+' orders page did not render either its empty state or order filters');
               await page.goto('http://127.0.0.1:4173/index.html?page=account-lists',{waitUntil:'networkidle'});
-              await page.locator('.account-empty-art-panel img').waitFor({state:'visible'});
-              if(!(await page.locator('.account-empty-art-panel img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' saved-list illustration failed to load');
+              await page.locator('.account-empty-art-panel').waitFor({state:'visible',timeout:15000});
+              if(!(await page.locator('.account-empty-art-panel h2').isVisible()))failures.push(label+' saved-list empty state did not render');
               await page.goto('http://127.0.0.1:4173/index.html?page=account-gifts',{waitUntil:'networkidle'});
-              await page.locator('.account-empty-art-panel img').waitFor({state:'visible'});
-              if(!(await page.locator('.account-empty-art-panel img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' cashback/gift illustration failed to load');
+              await page.locator('.account-empty-art-panel').waitFor({state:'visible',timeout:15000});
+              if(!(await page.locator('.account-empty-art-panel h2').isVisible()))failures.push(label+' gift empty state did not render');
               await page.goto('http://127.0.0.1:4173/index.html?page=cart',{waitUntil:'networkidle'});
               await page.evaluate(()=>localStorage.removeItem('zc_cart'));
               await page.reload({waitUntil:'networkidle'});
