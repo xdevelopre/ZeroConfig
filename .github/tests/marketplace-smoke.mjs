@@ -14,7 +14,7 @@ try {
   for (let attempt = 0; attempt < 36; attempt++) {
     await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
     const marker = await page.locator('meta[name="dz-release"]').getAttribute("content").catch(() => "");
-    if (marker === "2026.12.19-marketplace-ai-fullscreen-v2") { published = true; break; }
+    if (marker === "2026.12.19-marketplace-ai-cors-categories-v3") { published = true; break; }
     await page.waitForTimeout(5000);
   }
   assert.ok(published, "New marketplace release was not published to GitHub Pages");
@@ -41,18 +41,13 @@ try {
   assert.equal(mobileAiFrame.y, 0, "AI page must start at the top edge on mobile");
   assert.ok(Math.abs(mobileAiFrame.width - mobileAiFrame.viewportWidth) < 2 && Math.abs(mobileAiFrame.height - mobileAiFrame.viewportHeight) < 2, "AI page must fill the mobile viewport");
   await page.locator("#dzShoppingAssistantProducts .dz-shopping-ai-product").first().waitFor({ state: "visible", timeout: 30000 });
-  await page.route("https://digizero-shopping-assistant.limochat-ai.workers.dev/chat", async route => {
-    if (route.request().method() === "OPTIONS") {
-      return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "https://xdevelopre.github.io", "access-control-allow-methods": "POST, GET, OPTIONS", "access-control-allow-headers": "content-type" } });
-    }
-    await new Promise(resolve => setTimeout(resolve, 900));
-    await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "https://xdevelopre.github.io" }, body: JSON.stringify({ reply: "پیشنهادها بررسی شدند.", recommended_slugs: [] }) });
-  });
-  await page.locator("#dzShoppingAssistantInput").fill("یک محصول مناسب پیشنهاد بده");
+  await page.locator("#dzShoppingAssistantInput").fill("از میان کالاهای موجود یک گزینه مناسب معرفی کن.");
   await page.locator("#dzShoppingAssistantForm button[type='submit']").click();
   await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "visible", timeout: 5000 });
-  await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "hidden", timeout: 10000 });
-  await page.getByText("پیشنهادها بررسی شدند.").waitFor({ state: "visible", timeout: 5000 });
+  await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "hidden", timeout: 60000 });
+  await page.waitForFunction(() => [...document.querySelectorAll(".dz-shopping-ai-message")].some(el => el.textContent.trim().length > 20), null, { timeout: 10000 });
+  const aiReply = await page.locator(".dz-shopping-ai-message").last().textContent();
+  assert.ok(aiReply && !aiReply.includes("ارتباط با دستیار خرید برقرار نشد"), "Live Worker must answer from the storefront browser origin");
   await page.locator(".dz-shopping-ai-close").click();
 
   // Category root icons open a dedicated subcategory page.
@@ -65,8 +60,12 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#categoryList .category-round-tile").length === 10, null, { timeout: 30000 });
   assert.equal(await page.locator("#categoryList .category-round-tile").count(), 10, "Selected root category must show only its 10 child categories");
   await page.locator("#categoryDirectProducts").waitFor({ state: "visible", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelectorAll("#categoryDirectProductsGrid .product-card").length > 0, null, { timeout: 30000 });
-  assert.ok(await page.locator("#categoryDirectProductsGrid .product-card").count() > 0, "Products assigned directly to the selected root category must be visible");
+  await page.waitForFunction(() => document.querySelectorAll("#categoryDirectProductsGrid .product-card").length >= 4, null, { timeout: 30000 });
+  assert.ok(await page.locator("#categoryDirectProductsGrid .product-card").count() >= 4, "Root category must aggregate products assigned to its subcategories");
+  await page.locator("#categoryList .category-round-tile").first().click();
+  await page.waitForURL(/page=catalog&category=/, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll("#items .product-card").length > 0, null, { timeout: 30000 });
+  assert.ok(await page.locator("#items .product-card").count() > 0, "Selected populated subcategory must open its matching products");
 
   // Home has product recommendations but no category logo grid.
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
