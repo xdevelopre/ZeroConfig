@@ -35,6 +35,9 @@ const homeTemplate = indexHtml.slice(homeTemplateStart, homeTemplateEnd);
 assert.match(categoryTemplate, /id="categoryList"/, 'The categories page must provide a circular category list');
 assert.doesNotMatch(homeTemplate, /digikala-category-reference|dz-category-tile-image|categoryArtMarkup/, 'Category artwork must never be rendered on the homepage');
 assert.doesNotMatch(indexHtml, /id="zcWelcome"|page-welcome/, 'The welcome screen must remain removed');
+assert.match(indexHtml, /data-nav="messages"/, 'Mobile navigation must include the conversations route');
+assert.match(indexHtml, /<small>گفتگوها<\\/small>/, 'The bottom navigation label must read گفتگوها');
+assert.match(indexHtml, /\.mobile-nav\\{display:grid;grid-template-columns:repeat\\(5,minmax\\(0,1fr\\)\\)/, 'The mobile dock must use five columns');
 const sellerStart = indexHtml.indexOf("if(kind==='seller'){");
 const sellerEnd = indexHtml.indexOf("if(kind==='notifications')", sellerStart);
 assert.ok(sellerStart >= 0 && sellerEnd > sellerStart, 'Seller dashboard logic must exist');
@@ -53,6 +56,11 @@ assert.match(sellerSource, /sellerTemplateCategory/, 'Ready catalog products mus
 assert.match(sellerSource, /sellerTemplateSearch/, 'Ready catalog products must be searchable by title or SKU');
 assert.match(sellerSource, /sellerProductCategoryParent/, 'New product form must offer a main category picker');
 assert.match(sellerSource, /sellerProductCategoryChild/, 'New product form must cascade to relevant subcategories');
+for (const field of ['sellerFirstName','sellerLastName','sellerPhone','sellerNationalId','sellerEmail','sellerStoreName']) {
+  assert.ok(sellerSource.includes('id="' + field + '"'), 'Seller application must include required field: ' + field);
+}
+assert.match(sellerSource, /p_national_id:nationalId/, 'Seller application must submit the national ID to the database RPC');
+assert.match(adminHtml, /r\\.national_id/, 'Admin seller review must display the applicant national ID');
 assert.match(indexHtml, /zc_browse_history_v1/, 'Personalized recommendations must persist local browsing history');
 assert.match(indexHtml, /zcRankViewed\(p,'products'\)/, 'Home products must be ranked by actual product views');
 assert.match(indexHtml, /zcRankViewed\(categories,'categories'\)/, 'Home categories must be ranked by actual category views');
@@ -80,6 +88,13 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(new URL('index.html', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  assert.equal(await page.locator('.mobile-nav a').count(), 5, 'The bottom navigation must have five destinations');
+  await page.locator('.mobile-nav a[data-nav="messages"]').click();
+  await page.waitForURL(/page=account-messages/, { timeout: 15000 });
+  await page.locator('#accountSubpageTitle').waitFor({ state: 'visible', timeout: 15000 });
+  assert.equal((await page.locator('#accountSubpageTitle').innerText()).trim(), 'گفتگوها', 'Conversations route must open the conversations page');
+  await page.locator('.mobile-nav a[data-nav="home"]').click();
+  await page.waitForURL(url => !url.searchParams.has('page') || url.searchParams.get('page') === 'index', { timeout: 15000 });
   await page.waitForFunction(() => [...document.styleSheets].some(sheet => (sheet.href || '').includes('storefront-reference.css')), null, { timeout: 20000 });
   const storefrontRatios = await page.evaluate(() => {
     const root = document.createElement('div');
