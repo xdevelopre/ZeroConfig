@@ -14,7 +14,7 @@ try {
   for (let attempt = 0; attempt < 36; attempt++) {
     await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
     const marker = await page.locator('meta[name="dz-release"]').getAttribute("content").catch(() => "");
-    if (marker === "2026.12.19-marketplace-ai-chat") { published = true; break; }
+    if (marker === "2026.12.19-marketplace-ai-fullscreen-v2") { published = true; break; }
     await page.waitForTimeout(5000);
   }
   assert.ok(published, "New marketplace release was not published to GitHub Pages");
@@ -30,10 +30,26 @@ try {
   assert.ok(boxes.every(box => box.width > 0 && box.display !== "none"), "All five mobile items must be visible");
   assert.ok(Math.max(...boxes.map(box => box.top)) - Math.min(...boxes.map(box => box.top)) < 3, "Mobile items must share one row");
 
-  // Assistant panel opens and shows current catalog picks.
+  // Assistant opens as a true full-screen workspace and shows live catalog picks.
   await page.locator("#dzShoppingAssistantFab").click();
   await page.locator("#dzShoppingAssistantPanel").waitFor({ state: "visible" });
+  const mobileAiFrame = await page.locator("#dzShoppingAssistantPanel").evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight };
+  });
+  assert.equal(mobileAiFrame.x, 0, "AI page must start at the left edge on mobile");
+  assert.equal(mobileAiFrame.y, 0, "AI page must start at the top edge on mobile");
+  assert.ok(Math.abs(mobileAiFrame.width - mobileAiFrame.viewportWidth) < 2 && Math.abs(mobileAiFrame.height - mobileAiFrame.viewportHeight) < 2, "AI page must fill the mobile viewport");
   await page.locator("#dzShoppingAssistantProducts .dz-shopping-ai-product").first().waitFor({ state: "visible", timeout: 30000 });
+  await page.route("https://digizero-shopping-assistant.limochat-ai.workers.dev/chat", async route => {
+    await new Promise(resolve => setTimeout(resolve, 900));
+    await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "https://xdevelopre.github.io" }, body: JSON.stringify({ reply: "پیشنهادها بررسی شدند.", recommended_slugs: [] }) });
+  });
+  await page.locator("#dzShoppingAssistantInput").fill("یک محصول مناسب پیشنهاد بده");
+  await page.locator("#dzShoppingAssistantForm button[type='submit']").click();
+  await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "visible", timeout: 5000 });
+  await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "hidden", timeout: 10000 });
+  await page.locator(".dz-shopping-ai-close").click();
 
   // Category root icons open a dedicated subcategory page.
   await page.goto(baseUrl + "?page=categories", { waitUntil: "domcontentloaded" });
@@ -44,7 +60,9 @@ try {
   await page.waitForFunction(() => new URL(location.href).searchParams.has("category"), null, { timeout: 20000 });
   await page.waitForFunction(() => document.querySelectorAll("#categoryList .category-round-tile").length === 10, null, { timeout: 30000 });
   assert.equal(await page.locator("#categoryList .category-round-tile").count(), 10, "Selected root category must show only its 10 child categories");
-  await page.locator("#categoryList .category-round-tile").first().waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#categoryDirectProducts").waitFor({ state: "visible", timeout: 30000 });
+  await page.waitForFunction(() => document.querySelectorAll("#categoryDirectProductsGrid .product-card").length > 0, null, { timeout: 30000 });
+  assert.ok(await page.locator("#categoryDirectProductsGrid .product-card").count() > 0, "Products assigned directly to the selected root category must be visible");
 
   // Home has product recommendations but no category logo grid.
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
@@ -56,11 +74,13 @@ try {
     await page.waitForFunction(el => el.complete && el.naturalWidth > 0, await logo.elementHandle(), { timeout: 15000 });
   }
 
-  // Advertising is a large 16:9 frame with a counter and no row of three dots.
+  // Advertising shows only a large 16:9 image: no counter, caption, arrows or indicator dots.
   const banner = page.locator("#homeBanner");
   await banner.waitFor({ state: "visible", timeout: 30000 });
-  assert.equal(await page.locator("#homeBanner .home-ad-count").count(), 1, "Ad counter should be visible");
-  assert.equal(await page.locator("#homeBanner .home-ad-dots").count(), 0, "The three circular ad dots must be removed");
+  assert.equal(await page.locator("#homeBanner .home-ad-count").count(), 0, "Ad counter must not be shown");
+  assert.equal(await page.locator("#homeBanner .home-ad-control").count(), 0, "Ad previous/next arrows must not be shown");
+  assert.equal(await page.locator("#homeBanner .home-ad-dots").count(), 0, "Ad indicator dots must not be shown");
+  assert.equal(await page.locator("#homeBanner .home-ad-caption").count(), 0, "Only the advertisement image must be shown");
   const adFrame = await page.locator("#homeBanner .home-ad-rotator").evaluate(el => {
     const rect = el.getBoundingClientRect();
     return rect.width / rect.height;
@@ -89,6 +109,14 @@ try {
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
   await page.locator("#dzShoppingAssistantFab").waitFor({ state: "visible" });
   assert.equal(await page.locator("nav.mobile-nav").isVisible(), false, "Mobile bottom navigation must stay hidden on desktop");
+  await page.locator("#dzShoppingAssistantFab").click();
+  await page.locator("#dzShoppingAssistantPanel").waitFor({ state: "visible" });
+  const desktopAiFrame = await page.locator("#dzShoppingAssistantPanel").evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return { width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight };
+  });
+  assert.ok(Math.abs(desktopAiFrame.width - desktopAiFrame.viewportWidth) < 2 && Math.abs(desktopAiFrame.height - desktopAiFrame.viewportHeight) < 2, "AI page must fill the desktop viewport");
+  await page.locator(".dz-shopping-ai-close").click();
 
   // Worker health only; no model inference tokens are consumed in CI.
   const healthResponse = await fetch(assistantHealth);
