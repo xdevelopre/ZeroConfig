@@ -425,10 +425,11 @@ jobs:
             await sellerPage.locator('#sellerProductMode').selectOption('new');
             await sellerPage.locator('#sellerProductTitle').fill('محصول آزمایشی');
             await sellerPage.locator('#sellerProductType').selectOption('physical');
-            await sellerPage.locator('#sellerProductCategory').selectOption('00000000-0000-4000-8000-000000000102');
+            await sellerPage.locator('#sellerProductCategoryParent').selectOption('00000000-0000-4000-8000-000000000101');
+            await sellerPage.locator('#sellerProductCategoryChild').selectOption('00000000-0000-4000-8000-000000000102');
             await sellerPage.locator('#sellerProductShort').fill('کالای فیزیکی برای آزمون ثبت فروشنده');
             await sellerPage.locator('#sellerProductDescription').fill('توضیحات آزمایشی محصول');
-            await sellerPage.locator('#sellerProductImages').fill('https://example.test/product.webp');
+            await sellerPage.locator('#sellerProductImages').fill('http://127.0.0.1:4173/assets/digi-zero-logo.webp');
             await sellerPage.locator('#sellerProductSpecs').fill('{"رنگ":"مشکی","حافظه":"128 GB"}');
             await sellerPage.locator('#sellerProductStock').fill('3');
             await sellerPage.locator('#sellerProductPrice').fill('120000');
