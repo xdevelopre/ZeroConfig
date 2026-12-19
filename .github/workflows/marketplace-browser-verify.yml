@@ -1,0 +1,48 @@
+name: Digi Zero Marketplace Browser Verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check embedded JavaScript syntax
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+          let checked = 0;
+          for (let i = 0; i < scripts.length; i++) {
+            const attrs = scripts[i][1] || '';
+            const body = scripts[i][2] || '';
+            if (!body.trim()) continue;
+            const extension = /type=["']module["']/i.test(attrs) ? 'mjs' : 'js';
+            const path = '/tmp/dz-script-' + i + '.' + extension;
+            fs.writeFileSync(path, body);
+            execFileSync(process.execPath, ['--check', path], { stdio: 'inherit' });
+            checked++;
+          }
+          if (!checked) throw new Error('No inline scripts were checked');
+          console.log('Checked ' + checked + ' inline script blocks.');
+          NODE
+      - name: Run mobile and desktop browser tests
+        env:
+          DZ_BASE_URL: https://xdevelopre.github.io/digizero/
+        run: node .github/tests/marketplace-smoke.mjs
