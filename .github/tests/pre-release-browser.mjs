@@ -121,7 +121,7 @@ try {
   await categoryRoots.first().waitFor({ state: 'visible', timeout: 20000 });
   assert.equal(await categoryRoots.count(), 20, 'The category page must show 20 circular main categories');
   await categoryRoots.first().click();
-  const subcategories = page.locator('#categoryScreenChildren .dz-subcategory-tile');
+  const subcategories = page.locator('#categoryList .category-round-tile');
   await subcategories.first().waitFor({ state: 'visible', timeout: 15000 });
   assert.equal(await subcategories.count(), 10, 'Selecting a main category must reveal its 10 circular subcategories');
   const categorySprite = await page.request.get(new URL('assets/categories/digizero-category-sprite.webp?v=20261218-4', base).href);
