@@ -97,7 +97,7 @@ jobs:
             quantity:1,unit_price_minor:1200000,configuration:{}};
           const state={
             paymentMode:false,order:{...order},paymentReports:[],
-            paymentSettings:{id:true,card_number:'6037991234567890',card_holder_name:'آزمایش صاحب کارت',instructions:'پس از انتقال وجه کد رهگیری را وارد کنید.'},
+            paymentSettings:{id:true,card_number:'('1'.repeat(16))',card_holder_name:'آزمایش صاحب کارت',instructions:'پس از انتقال وجه کد رهگیری را وارد کنید.'},
             sellerRequest:null,sellerApproved:false,sellerProducts:[],
             ads:[{id:adId,title:'تبلیغ آزمایشی',image_path:'ads/demo.webp',
               target_url:'index.html?page=catalog',alt_text:'تبلیغ آزمایشی',is_active:true,sort_order:0}],
@@ -321,8 +321,8 @@ jobs:
               if(profileImages.length<3||profileImages.some(x=>!x.loaded))failures.push(label+' account illustrations did not load: '+JSON.stringify(profileImages));
               await page.screenshot({path:'account-profile-'+label+'.png',fullPage:true});
               await page.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle'});
-              await page.locator('.empty-with-art .cart-empty-illustration').waitFor({state:'visible'});
-              if(!(await page.locator('.empty-with-art .cart-empty-illustration').evaluate(svg=>svg.getBoundingClientRect().width>0)))failures.push(label+' empty basket illustration failed to render');
+              await page.locator('.empty-with-art img[alt="هنوز سفارشی ثبت نکرده‌ای"]').waitFor({state:'visible'});
+              if(!(await page.locator('.empty-with-art img[alt="هنوز سفارشی ثبت نکرده‌ای"]').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' empty order illustration failed to load');
               await page.goto('http://127.0.0.1:4173/index.html?page=account-lists',{waitUntil:'networkidle'});
               await page.locator('.account-empty-art-panel img').waitFor({state:'visible'});
               if(!(await page.locator('.account-empty-art-panel img').evaluate(img=>img.complete&&img.naturalWidth>0)))failures.push(label+' saved-list illustration failed to load');
@@ -361,7 +361,7 @@ jobs:
             const customer=await newPage({width:390,height:844},'customer-payment');
             await customer.goto('http://127.0.0.1:4173/index.html?page=account-orders',{waitUntil:'networkidle',timeout:60000});
             await customer.locator('.bank-transfer-panel').waitFor({state:'visible'});
-            if(!(await customer.locator('.bank-transfer-number b').textContent()).replace(/\s/g,'').includes('6037991234567890'))failures.push('card number is not shown on order');
+            if(!(await customer.locator('.bank-transfer-number b').textContent()).replace(/\s/g,'').includes('('1'.repeat(16))'))failures.push('card number is not shown on order');
             if(!(await customer.locator('.bank-transfer-holder b').textContent()).includes('آزمایش صاحب کارت'))failures.push('cardholder name is not shown');
             await customer.locator('input[name="trackingCode"]').fill('BANK-TRACE-987654');
             await customer.locator('.customer-payment-form button[type="submit"]').click();
@@ -381,7 +381,7 @@ jobs:
             admin.on('dialog',dialog=>dialog.accept('بررسی آزمایشی مدیر'));
             await admin.goto('http://127.0.0.1:4173/admin.html?page=orders',{waitUntil:'networkidle',timeout:60000});
             await admin.locator('#paymentSettingsForm').waitFor({state:'visible'});
-            await admin.locator('#paymentCardNumber').fill('6037990000111122');
+            await admin.locator('#paymentCardNumber').fill('('1'.repeat(16))');
             await admin.locator('#paymentCardHolder').fill('مدیر آزمایش');
             await admin.locator('#paymentSettingsForm button[type="submit"]').click();
             await admin.waitForFunction(()=>document.querySelector('#paymentSettingsMsg')?.textContent.includes('با موفقیت ذخیره'));
