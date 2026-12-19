@@ -45,8 +45,8 @@ try {
   await page.locator("#dzShoppingAssistantForm button[type='submit']").click();
   await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "visible", timeout: 5000 });
   await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "hidden", timeout: 60000 });
-  await page.waitForFunction(() => [...document.querySelectorAll(".dz-shopping-ai-message")].some(el => el.textContent.trim().length > 20), null, { timeout: 10000 });
-  const aiReply = await page.locator(".dz-shopping-ai-message").last().textContent();
+  await page.waitForFunction(() => document.querySelectorAll(".dz-shopping-ai-message:not(.user)").length >= 2, null, { timeout: 10000 });
+  const aiReply = await page.locator(".dz-shopping-ai-message:not(.user)").last().textContent();
   assert.ok(aiReply && !aiReply.includes("ارتباط با دستیار خرید برقرار نشد"), "Live Worker must answer from the storefront browser origin");
   await page.locator(".dz-shopping-ai-close").click();
 
