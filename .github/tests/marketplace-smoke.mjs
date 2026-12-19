@@ -8,28 +8,16 @@ const page = await browser.newPage({ viewport: { width: 390, height: 844 }, devi
 const pageErrors = [];
 page.on("pageerror", error => pageErrors.push(error.message));
 
-async function openPublishedPage(url) {
-  let lastError;
-  for (let attempt = 0; attempt < 18; attempt++) {
-    try {
-      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
-      if (response?.ok()) return response;
-      lastError = new Error("HTTP " + response?.status());
-    } catch (error) {
-      lastError = error;
-    }
+try {
+  // Pages deploy and browser smoke run independently on push; refresh until the new release marker is live.
+  let published = false;
+  for (let attempt = 0; attempt < 36; attempt++) {
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
+    const marker = await page.locator('meta[name="dz-release"]').getAttribute("content").catch(() => "");
+    if (marker === "2026.12.19-marketplace-ai-chat") { published = true; break; }
     await page.waitForTimeout(5000);
   }
-  throw lastError || new Error("Published site did not respond");
-}
-
-try {
-  // Wait for the newly committed version to appear on Pages, not just an older cached build.
-  await openPublishedPage(baseUrl);
-  await page.waitForFunction(() => {
-    const marker = document.querySelector('meta[name="dz-release"]');
-    return marker?.content === "2026.12.19-marketplace-ai-chat";
-  }, null, { timeout: 100000 });
+  assert.ok(published, "New marketplace release was not published to GitHub Pages");
 
   // Mobile navigation: exactly five links, all on the same row.
   await page.locator("#dzShoppingAssistantFab").waitFor({ state: "visible", timeout: 30000 });
@@ -37,7 +25,7 @@ try {
   assert.equal(await mobileLinks.count(), 5, "Mobile navigation must contain exactly five links");
   const boxes = await mobileLinks.evaluateAll(elements => elements.map(el => {
     const rect = el.getBoundingClientRect();
-    return { top: rect.top, bottom: rect.bottom, width: rect.width, display: getComputedStyle(el).display };
+    return { top: rect.top, width: rect.width, display: getComputedStyle(el).display };
   }));
   assert.ok(boxes.every(box => box.width > 0 && box.display !== "none"), "All five mobile items must be visible");
   assert.ok(Math.max(...boxes.map(box => box.top)) - Math.min(...boxes.map(box => box.top)) < 3, "Mobile items must share one row");
@@ -56,9 +44,17 @@ try {
   await page.waitForFunction(() => new URL(location.href).searchParams.has("category"), null, { timeout: 20000 });
   await page.locator("#categoryList .category-round-tile").first().waitFor({ state: "visible", timeout: 30000 });
 
-  // Home advertising is a large 16:9 frame with a counter and no row of three dots.
+  // Home has product recommendations but no category logo grid.
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
   await page.locator("#featured .offer-product").first().waitFor({ state: "visible", timeout: 30000 });
+  assert.equal(await page.locator("#homeCategories").count(), 0, "Category art must not be rendered on the homepage");
+  const logo = page.locator("img.brand-logo-full").first();
+  if (await logo.count()) {
+    await logo.waitFor({ state: "visible" });
+    await page.waitForFunction(el => el.complete && el.naturalWidth > 0, await logo.elementHandle(), { timeout: 15000 });
+  }
+
+  // Advertising is a large 16:9 frame with a counter and no row of three dots.
   const banner = page.locator("#homeBanner");
   await banner.waitFor({ state: "visible", timeout: 30000 });
   assert.equal(await page.locator("#homeBanner .home-ad-count").count(), 1, "Ad counter should be visible");
@@ -92,14 +88,14 @@ try {
   await page.locator("#dzShoppingAssistantFab").waitFor({ state: "visible" });
   assert.equal(await page.locator("nav.mobile-nav").isVisible(), false, "Mobile bottom navigation must stay hidden on desktop");
 
-  // Health-only request verifies Worker routing without spending model inference tokens.
+  // Worker health only; no model inference tokens are consumed in CI.
   const healthResponse = await fetch(assistantHealth);
   assert.equal(healthResponse.status, 200, "Shopping assistant Worker health endpoint should return HTTP 200");
   const health = await healthResponse.json();
   assert.equal(health.service, "digizero-shopping-assistant");
 
   assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur in the browser flows");
-  console.log("PASS: mobile layout, category routing, ads frame, product quantity, review composer, desktop layout, Supabase-backed catalog and Worker health.");
+  console.log("PASS: mobile layout, category routing, ad frame, product quantity, review composer, desktop layout, live catalog and Worker health.");
 } finally {
   await browser.close();
 }
