@@ -2,7 +2,7 @@ name: Test account, payments, settings and ads
 
 on:
   push:
-    branches: [feature/account-seller-dashboard]
+    branches: [main, feature/account-seller-dashboard]
   pull_request:
     branches: [main]
     paths:
