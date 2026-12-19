@@ -477,6 +477,35 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 .dz-shopping-ai-form textarea{flex:1;min-width:0;max-height:100px;min-height:42px;resize:vertical;border:1px solid #e2e4ec;border-radius:12px;padding:9px 10px;font-size:11px;outline:none}
 .dz-shopping-ai-form button{width:43px;height:42px;border:0;border-radius:12px;background:#6955c6;color:#fff;font-size:19px}
 @media(max-width:720px){#dzShoppingAssistantFab{right:14px;bottom:86px;width:57px;height:57px}.dz-shopping-ai-panel{right:10px;bottom:151px;width:calc(100vw - 20px);height:min(610px,calc(100dvh - 174px));border-radius:19px}}
+
+/* Digi Zero focused marketplace refinements */
+#homeBanner .home-ad-rotator{position:relative;width:100%;aspect-ratio:16/9!important;min-height:0!important;max-height:none!important;overflow:hidden;background:#fff;border-radius:inherit}
+#homeBanner .home-ad-slide{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease}
+#homeBanner .home-ad-slide.is-active{opacity:1;visibility:visible}
+#homeBanner .home-ad-image{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:#fff}
+#homeBanner .home-ad-caption,#homeBanner .home-ad-count,#homeBanner .home-ad-control,#homeBanner .home-ad-dots{display:none!important}
+#homeBanner.home-banner-ad{overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 12px 35px rgba(20,30,50,.08)}
+.category-direct-products{margin:28px 0 42px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.category-direct-products[hidden]{display:none!important}
+.category-direct-products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.category-direct-products-heading h2{margin:0;font-size:18px;color:var(--text)}.category-direct-products-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}.category-direct-products-heading>span{font-size:11px;color:var(--muted)}
+.category-direct-products-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.category-no-products{grid-column:1/-1}
+/* Full-screen AI workspace for mobile and desktop. */
+#dzShoppingAssistantRoot:has(.dz-shopping-ai-panel:not([hidden])){z-index:1000}
+#dzShoppingAssistantFab{z-index:1001}.dz-shopping-ai-panel{position:fixed!important;inset:0!important;z-index:1002!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f8f9ff!important;display:flex!important;flex-direction:column!important}
+.dz-shopping-ai-panel[hidden]{display:none!important}.dz-shopping-ai-head{min-height:76px;padding:14px clamp(18px,4vw,54px)!important;background:linear-gradient(110deg,#40328e 0%,#5b55c9 52%,#397fbd 100%)!important;box-shadow:0 6px 25px rgba(42,43,105,.18)}
+.dz-shopping-ai-head-copy b{font-size:15px!important}.dz-shopping-ai-head-copy small{font-size:11px!important}.dz-shopping-ai-body{width:100%;max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,48px)!important;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,rgba(119,111,225,.09),transparent 55%),linear-gradient(180deg,#fafaff,#f3f5fc)!important}
+.dz-shopping-ai-message{max-width:min(820px,90%);font-size:14px!important;padding:14px 18px!important;border-radius:18px!important;line-height:2!important;box-shadow:0 5px 18px rgba(40,45,90,.045)}.dz-shopping-ai-message.user{margin-left:auto;margin-right:0}
+.dz-shopping-ai-chips{gap:9px!important;margin:18px 0 22px!important}.dz-shopping-ai-chip{padding:10px 15px!important;font-size:12px!important;border-radius:22px!important;transition:.2s}.dz-shopping-ai-chip:hover{background:#f0edff;border-color:#cfc7ff;transform:translateY(-1px)}
+.dz-shopping-ai-products{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px!important;margin:20px 0!important}.dz-shopping-ai-product{padding:12px!important;border-radius:16px!important;min-height:86px;box-shadow:0 5px 20px rgba(35,45,80,.045);transition:transform .2s,box-shadow .2s}.dz-shopping-ai-product:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(35,45,80,.10)}.dz-shopping-ai-product img{width:66px!important;height:66px!important;border-radius:12px!important}.dz-shopping-ai-product-copy b{font-size:13px!important}.dz-shopping-ai-product-copy small{font-size:11px!important}
+.dz-shopping-ai-form{width:100%;max-width:1180px;margin:0 auto;padding:16px clamp(18px,4vw,54px) max(16px,env(safe-area-inset-bottom))!important;box-sizing:border-box;gap:12px!important;background:rgba(255,255,255,.92)!important;border-top:1px solid #e8e9f2!important}.dz-shopping-ai-form textarea{min-height:54px!important;max-height:160px!important;padding:14px 16px!important;border-radius:16px!important;font-size:14px!important;background:#fff!important}.dz-shopping-ai-form button{width:54px!important;height:54px!important;border-radius:16px!important;font-size:22px!important;flex:none}
+body.dz-ai-open{overflow:hidden!important}#dzShoppingAssistantFab.dz-ai-hidden{opacity:0;pointer-events:none;transform:scale(.7)}
+.dz-shopping-ai-thinking{display:flex;align-items:center;gap:12px;width:max-content;max-width:90%;margin:12px 0 18px;padding:14px 18px;border:1px solid #e7e3fa;border-radius:17px;background:#fff;color:#5d5791;box-shadow:0 7px 25px rgba(60,55,120,.07);font-size:12px}
+.dz-ai-thinking-orbit{position:relative;width:30px;height:30px;flex:none;border:2px solid #e4e0fa;border-top-color:#6b5bd1;border-right-color:#49a6d4;border-radius:50%;animation:dzAiSpin 1s linear infinite}.dz-ai-thinking-orbit:before,.dz-ai-thinking-orbit:after{content:'';position:absolute;border-radius:50%;background:#7265d4;animation:dzAiPulse 1.1s ease-in-out infinite alternate}.dz-ai-thinking-orbit:before{width:6px;height:6px;top:-3px;left:11px}.dz-ai-thinking-orbit:after{width:4px;height:4px;bottom:1px;right:-2px;background:#48a9d8;animation-delay:.35s}
+.dz-ai-thinking-copy{display:grid;gap:3px}.dz-ai-thinking-copy b{font-size:12px;font-weight:800}.dz-ai-thinking-copy small{font-size:10px;color:#9290ae}.dz-ai-thinking-dots{display:inline-flex;gap:3px;margin-inline-start:4px;vertical-align:middle}.dz-ai-thinking-dots i{width:4px;height:4px;border-radius:50%;background:#7768d2;animation:dzAiDot .9s infinite ease-in-out}.dz-ai-thinking-dots i:nth-child(2){animation-delay:.15s}.dz-ai-thinking-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dzAiSpin{to{transform:rotate(360deg)}}@keyframes dzAiPulse{to{transform:scale(1.7);opacity:.35}}@keyframes dzAiDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@media(max-width:720px){.dz-shopping-ai-head{min-height:68px!important;padding:10px 14px!important}.dz-shopping-ai-body{padding:18px 14px!important}.dz-shopping-ai-message{max-width:94%;font-size:13px!important}.dz-shopping-ai-products{grid-template-columns:1fr!important}.dz-shopping-ai-form{padding:10px 12px max(12px,env(safe-area-inset-bottom))!important}.category-direct-products{padding:14px;margin:20px 0 32px}.category-direct-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dz-ai-thinking-orbit,.dz-ai-thinking-orbit:before,.dz-ai-thinking-orbit:after,.dz-ai-thinking-dots i{animation:none!important}}
 </style><meta name="dz-release" content="2026.12.19-marketplace-ai-chat">\n</head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
@@ -487,7 +516,7 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
 <section class="home-offer home-section personal-recommendations"><div class="offer-heading"><div><b>پیشنهاد کالاها برای شما</b><small id="homeProductRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال آماده‌سازی پیشنهادها…</div></div></section><section class="home-section home-category-shortcut"><div class="offer-heading"><div><b>دسته‌بندی فروشگاه</b><small>انتخاب گروه کالا و مشاهده زیر‌دسته‌ها</small></div><a href="index.html?page=categories">مشاهده همه دسته‌بندی‌ها ←</a></div></section>
 
 </main></template>
-<template id="page-categories"><main class="container page page-categories"><header class="category-screen-heading"><div class="category-heading-brand"><img class="zc-brand-logo" src="./assets/digi-zero-logo.png?v=20261218-4" onerror="this.onerror=null;this.src=&quot;./assets/digi-zero-logo.png?v=20261218-4&quot;" alt="Digi Zero"><div><h1>دسته‌بندی‌ها</h1><p>انتخاب سرویس مورد نظر</p></div></div><a class="category-back" href="index.html" aria-label="بازگشت به خانه">←</a></header><div id="categoryScreenChildren"><div class="category-screen-list" id="categoryList"><div class="empty">در حال دریافت دسته‌بندی‌ها…</div></div></div></main></template>
+<template id="page-categories"><main class="container page page-categories"><header class="category-screen-heading"><div class="category-heading-brand"><img class="zc-brand-logo" src="./assets/digi-zero-logo.png?v=20261218-4" onerror="this.onerror=null;this.src=&quot;./assets/digi-zero-logo.png?v=20261218-4&quot;" alt="Digi Zero"><div><h1>دسته‌بندی‌ها</h1><p>انتخاب سرویس مورد نظر</p></div></div><a class="category-back" href="index.html" aria-label="بازگشت به خانه">←</a></header><div id="categoryScreenChildren"><div class="category-screen-list" id="categoryList"><div class="empty">در حال دریافت دسته‌بندی‌ها…</div></div></div><section id="categoryDirectProducts" class="category-direct-products" hidden><div class="category-direct-products-heading"><div><h2 id="categoryDirectProductsTitle">کالاهای این دسته</h2><p>محصولات ثبت‌شده در این گروه</p></div><span id="categoryDirectProductsCount"></span></div><div class="product-grid category-direct-products-grid" id="categoryDirectProductsGrid"></div></section></main></template>
 <template id="page-catalog"><main class="container page page-catalog">
 <header class="catalog-heading"><div><p class="crumb"><a href="index.html">خانه</a> / محصولات</p><h1 id="catalogTitle">محصولات دیجی زیرو</h1><p id="catalogDescription">سرویس مورد نظرت را انتخاب کن.</p></div><a class="catalog-builder-link" href="index.html?page=builder">ساخت کانفیگ سفارشی</a></header>
 <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="q" placeholder="جست‌وجوی نام محصول یا پروتکل" autocomplete="off"></label>
@@ -742,11 +771,11 @@ function initShoppingAssistant(root){
  const appendMessage=(role,text)=>{const node=document.createElement('div');node.className='dz-shopping-ai-message'+(role==='user'?' user':'');node.textContent=String(text||'');body.insertBefore(node,productHost);body.scrollTop=body.scrollHeight;return node};
  const getCatalog=async()=>{if(catalog)return catalog;if(!catalogPromise)catalogPromise=products().then(rows=>(catalog=rows)).catch(error=>{catalogPromise=null;throw error});return catalogPromise};
  const renderProducts=rows=>{productHost.replaceChildren();if(!rows?.length)return;const heading=document.createElement('div');heading.className='dz-shopping-ai-typing';heading.textContent='پیشنهادهای مرتبط';productHost.append(heading);rows.forEach(product=>{const link=document.createElement('a');link.className='dz-shopping-ai-product';link.href='index.html?page=product&slug='+encodeURIComponent(product.slug);const image=imageUrl(product);if(image){const img=document.createElement('img');img.src=image;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();link.append(img)}const copy=document.createElement('span');copy.className='dz-shopping-ai-product-copy';const title=document.createElement('b');title.textContent=product.title||'کالا';const price=document.createElement('small');price.textContent=money(product.price_minor,product.currency);copy.append(title,price);link.append(copy);productHost.append(link)});body.scrollTop=body.scrollHeight};
- const open=async()=>{panel.hidden=false;fab.setAttribute('aria-expanded','true');try{const rows=await getCatalog();if(!productHost.childElementCount){const featured=rows.filter(item=>item.featured);renderProducts(featured.length?featured.slice(0,3):rows.slice(0,3))}}catch(error){console.warn('Shopping assistant catalog load failed:',error);appendMessage('assistant','فعلاً نتوانستم کاتالوگ کالاها را دریافت کنم. اتصال فروشگاه را بررسی کن.')}body.scrollTop=body.scrollHeight;input.focus({preventScroll:true})};
- const hide=()=>{panel.hidden=true;fab.setAttribute('aria-expanded','false')};
- fab.addEventListener('click',()=>panel.hidden?open():hide());close.addEventListener('click',hide);
+ const open=async()=>{panel.hidden=false;document.body.classList.add('dz-ai-open');fab.classList.add('dz-ai-hidden');fab.setAttribute('aria-expanded','true');try{const rows=await getCatalog();if(!productHost.childElementCount){const featured=rows.filter(item=>item.featured);renderProducts(featured.length?featured.slice(0,3):rows.slice(0,3))}}catch(error){console.warn('Shopping assistant catalog load failed:',error);appendMessage('assistant','فعلاً نتوانستم کاتالوگ کالاها را دریافت کنم. اتصال فروشگاه را بررسی کن.')}body.scrollTop=body.scrollHeight;input.focus({preventScroll:true})};
+ const hide=()=>{panel.hidden=true;document.body.classList.remove('dz-ai-open');fab.classList.remove('dz-ai-hidden');fab.setAttribute('aria-expanded','false')};
+ fab.addEventListener('click',()=>panel.hidden?open():hide());close.addEventListener('click',hide);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)hide()});
  root.querySelectorAll('[data-ai-prompt]').forEach(button=>button.addEventListener('click',()=>{input.value=button.dataset.aiPrompt||'';form.requestSubmit()}));
- form.addEventListener('submit',async event=>{event.preventDefault();const message=input.value.trim();if(!message||sending)return;sending=true;input.value='';appendMessage('user',message);const typing=document.createElement('div');typing.className='dz-shopping-ai-typing';typing.textContent='در حال بررسی کالاها…';body.insertBefore(typing,productHost);const sendButton=form.querySelector('button');sendButton.disabled=true;try{const rows=await getCatalog(),historyForRequest=historyItems.slice(-6),payload={message,history:historyForRequest,products:rows.slice(0,30).map(p=>({slug:p.slug,title:p.title,brand:p.brand,description:p.short_description||p.description,price:money(p.price_minor,p.currency),type:p.product_type,stock:p.stock===null?'موجودی نامحدود':Number(p.stock)>0?String(p.stock)+' عدد':'ناموجود',featured:p.featured,category:p.category_id}))};const response=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||('خطای سرویس '+response.status));const reply=String(result.reply||'پاسخ خالی از سرویس دریافت شد.');historyItems.push({role:'user',content:message},{role:'assistant',content:reply});historyItems=historyItems.slice(-8);typing.remove();appendMessage('assistant',reply);const recommended=(result.recommended_slugs||[]).map(slug=>rows.find(p=>p.slug===slug)).filter(Boolean);
+ form.addEventListener('submit',async event=>{event.preventDefault();const message=input.value.trim();if(!message||sending)return;sending=true;input.value='';appendMessage('user',message);const typing=document.createElement('div');typing.className='dz-shopping-ai-thinking';typing.setAttribute('role','status');typing.setAttribute('aria-live','polite');typing.innerHTML='<span class="dz-ai-thinking-orbit" aria-hidden="true"></span><span class="dz-ai-thinking-copy"><b>در حال فکر کردن<span class="dz-ai-thinking-dots"><i></i><i></i><i></i></span></b><small>بررسی نیاز شما و مقایسه کالاهای موجود</small></span>';body.insertBefore(typing,productHost);const sendButton=form.querySelector('button');sendButton.disabled=true;try{const rows=await getCatalog(),historyForRequest=historyItems.slice(-6),payload={message,history:historyForRequest,products:rows.slice(0,30).map(p=>({slug:p.slug,title:p.title,brand:p.brand,description:p.short_description||p.description,price:money(p.price_minor,p.currency),type:p.product_type,stock:p.stock===null?'موجودی نامحدود':Number(p.stock)>0?String(p.stock)+' عدد':'ناموجود',featured:p.featured,category:p.category_id}))};const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),45000);let response,result;try{response=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});result=await response.json().catch(()=>({}));}finally{window.clearTimeout(timeout)}if(!response.ok)throw new Error(result.error||('خطای سرویس '+response.status));const reply=String(result.reply||'پاسخ خالی از سرویس دریافت شد.');historyItems.push({role:'user',content:message},{role:'assistant',content:reply});historyItems=historyItems.slice(-8);typing.remove();appendMessage('assistant',reply);const recommended=(result.recommended_slugs||[]).map(slug=>rows.find(p=>p.slug===slug)).filter(Boolean);
    const terms=message.toLocaleLowerCase('fa').split(/\s+/).filter(term=>term.length>1);
    const relevant=rows.filter(product=>terms.some(term=>(String(product.title||'')+' '+String(product.brand||'')+' '+String(product.short_description||'')).toLocaleLowerCase('fa').includes(term))).slice(0,3);
    const featured=rows.filter(product=>product.featured).slice(0,3);
@@ -989,16 +1018,13 @@ async function init_index(){
     const image=supabase.storage.from('store-ads').getPublicUrl(ad.image_path).data.publicUrl;
     const target=String(ad.target_url||'index.html?page=catalog');
     const external=/^https:\/\//i.test(target);
-    const label='تبلیغ '+(index+1)+' از '+activeAds.length+': '+String(ad.title||'');
-    return '<a class="home-ad-link home-ad-slide'+(index===0?' is-active':'')+'" data-home-ad-slide href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+escapeHtml(label)+'" aria-hidden="'+(index===0?'false':'true')+'" tabindex="'+(index===0?'0':'-1')+'"><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ad.alt_text||ad.title)+'" loading="'+(index===0?'eager':'lazy')+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ad.title)+'</b><i>مشاهده ←</i></span></a>';
+    return '<a class="home-ad-link home-ad-slide'+(index===0?' is-active':'')+'" data-home-ad-slide href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+escapeHtml(ad.alt_text||ad.title||'تبلیغ فروشگاه')+'" aria-hidden="'+(index===0?'false':'true')+'" tabindex="'+(index===0?'0':'-1')+'"><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ad.alt_text||ad.title||'تبلیغ فروشگاه')+'" loading="'+(index===0?'eager':'lazy')+'"></a>';
    }).join('');
-   const controlsMarkup=activeAds.length>1?'<button class="home-ad-control home-ad-control-prev" type="button" data-home-ad-step="-1" aria-label="تبلیغ قبلی">‹</button><button class="home-ad-control home-ad-control-next" type="button" data-home-ad-step="1" aria-label="تبلیغ بعدی">›</button>':'';
    bannerNode.classList.add('home-banner-ad');bannerNode.classList.remove('home-banner-ad-empty');
-   bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+'<span class="home-ad-count" data-home-ad-count>'+fa(1)+' / '+fa(activeAds.length)+'</span>'+controlsMarkup+'</div>';
+   bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+'</div>';
    const slideNodes=[...bannerNode.querySelectorAll('[data-home-ad-slide]')];
-   let activeIndex=0;
-   let rotationTimer=null;
-   const activateAd=(nextIndex)=>{
+   let activeIndex=0,rotationTimer=null;
+   const activateAd=nextIndex=>{
     if(!bannerNode.isConnected||!slideNodes.length)return;
     activeIndex=(nextIndex+slideNodes.length)%slideNodes.length;
     slideNodes.forEach((slide,index)=>{
@@ -1007,27 +1033,13 @@ async function init_index(){
      slide.setAttribute('aria-hidden',String(!active));
      slide.tabIndex=active?0:-1;
     });
-    const counter=bannerNode.querySelector('[data-home-ad-count]');
-    if(counter)counter.textContent=fa(activeIndex+1)+' / '+fa(slideNodes.length);
    };
-   const restartRotation=()=>{
-    if(rotationTimer!==null)window.clearInterval(rotationTimer);
-    rotationTimer=null;
-    if(slideNodes.length<2)return;
+   if(slideNodes.length>1){
     rotationTimer=window.setInterval(()=>{
-     if(!bannerNode.isConnected){
-      window.clearInterval(rotationTimer);
-      rotationTimer=null;
-      return;
-     }
+     if(!bannerNode.isConnected){window.clearInterval(rotationTimer);return}
      activateAd(activeIndex+1);
     },5000);
-   };
-   bannerNode.querySelectorAll('[data-home-ad-step]').forEach(button=>button.addEventListener('click',()=>{
-    activateAd(activeIndex+Number(button.dataset.homeAdStep||0));
-    restartRotation();
-   }));
-   restartRotation();
+   }
   }else if(bannerNode){bannerNode.hidden=true;bannerNode.innerHTML='';}
   const quick=[
    {label:'پروکسی',sub:'اتصال سریع',icon:'network',href:categoryBySlug['proxy']?'index.html?page=catalog&category='+encodeURIComponent(categoryBySlug['proxy'].id):'index.html?page=categories'},
@@ -1050,9 +1062,10 @@ async function init_index(){
 
 async function init_categories(){
  const root=document.querySelector('#categoryList');if(!root)return;
+ const productSection=document.querySelector('#categoryDirectProducts');
  try{
   const supabase=await getSupabase();
-  const {data,error}=await supabase.from('product_categories').select('id,name,slug,parent_id').eq('is_active',true).order('sort_order').order('name');
+  const {data,error}=await supabase.from('product_categories').select('id,name,slug,parent_id,description').eq('is_active',true).order('sort_order').order('name');
   if(error)throw error;
   const all=data||[],roots=all.filter(c=>!c.parent_id),params=new URLSearchParams(location.search),selectedId=params.get('category'),selected=all.find(c=>c.id===selectedId);
   const heading=document.querySelector('.category-heading-brand h1'),subtitle=document.querySelector('.category-heading-brand p'),back=document.querySelector('.category-back');
@@ -1061,12 +1074,23 @@ async function init_categories(){
    zcRecordBrowse('categories',selected.id);
    const children=all.filter(c=>c.parent_id===selected.id);
    if(heading)heading.textContent=selected.name;
-   if(subtitle)subtitle.textContent=children.length?'زیر‌دسته‌های '+selected.name:'کالاهای '+selected.name;
+   if(subtitle)subtitle.textContent=children.length?'زیر‌دسته‌ها و کالاهای '+selected.name:'کالاهای '+selected.name;
    if(back)back.href='index.html?page=categories';
    if(!children.length){location.href='index.html?page=catalog&category='+encodeURIComponent(selected.id);return}
    root.setAttribute('aria-label','زیر‌دسته‌های '+selected.name);
    root.innerHTML=children.map(c=>'<a class="category-round-tile dz-subcategory-tile" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'" aria-label="'+escapeHtml(c.name)+'"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></a>').join('');
+   if(productSection){
+    productSection.hidden=false;
+    const productRows=await products();
+    if(!root.isConnected)return;
+    const categoryProducts=productRows.filter(p=>p.category_id===selected.id);
+    const title=document.querySelector('#categoryDirectProductsTitle'),count=document.querySelector('#categoryDirectProductsCount'),grid=document.querySelector('#categoryDirectProductsGrid');
+    if(title)title.textContent='کالاهای '+selected.name;
+    if(count)count.textContent=fa(categoryProducts.length)+' کالا';
+    if(grid)grid.innerHTML=categoryProducts.map(productCard).join('')||'<div class="empty category-no-products">هنوز کالایی مستقیماً در این دسته ثبت نشده است.</div>';
+   }
   }else{
+   if(productSection)productSection.hidden=true;
    if(heading)heading.textContent='دسته‌بندی‌ها';if(subtitle)subtitle.textContent='یک گروه کالا را انتخاب کن';if(back)back.href='index.html';
    root.setAttribute('aria-label','دسته‌بندی‌های اصلی فروشگاه');
    root.innerHTML=roots.map(c=>{
