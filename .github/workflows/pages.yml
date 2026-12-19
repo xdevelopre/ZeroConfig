@@ -105,6 +105,20 @@ jobs:
             const home = await openPage('index.html', 'store-home', { width: 1365, height: 900 }, true);
             await home.locator('#app h1').first().waitFor({ state: 'visible', timeout: 30000 });
             if (await home.locator('#zcWelcome').count()) failures.push('Welcome overlay must remain removed from the storefront');
+            await home.waitForFunction(() => typeof window.zcRecordBrowse === 'function' && document.querySelector('#homeRecommendedCategories'), null, { timeout: 20000 });
+            const recommendationProbe = await home.evaluate(() => {
+              zcRecordBrowse('products', '__recommendation-test-product__');
+              zcRecordBrowse('categories', '__recommendation-test-category__');
+              const history = zcReadBrowseHistory();
+              return {
+                productTracked: history.products.some(item => item.id === '__recommendation-test-product__'),
+                categoryTracked: history.categories.some(item => item.id === '__recommendation-test-category__'),
+                productRanked: zcRankViewed([{ id: '__recommendation-test-product__', title: 'test' }], 'products').length === 1,
+                categoryRanked: zcRankViewed([{ id: '__recommendation-test-category__', name: 'test' }], 'categories').length === 1
+              };
+            });
+            if (Object.values(recommendationProbe).some(value => !value)) failures.push('Local browse history and personalized recommendation ranking failed: ' + JSON.stringify(recommendationProbe));
+            reports.push({ personalizedRecommendations: 'product/category views tracked locally and ranked successfully' });
             const adAssets = await home.evaluate(async () => {
               const [cssResponse, adminResponse] = await Promise.all([
                 fetch('./storefront-reference.css?v=15'), fetch('./admin.html')
