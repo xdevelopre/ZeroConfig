@@ -778,9 +778,9 @@ async function init_index(){
  const quickCategoriesNode=pageRoot.querySelector('#homeQuickCategories');
  const featuredNode=pageRoot.querySelector('#featured');
  const homeCategoriesNode=pageRoot.querySelector('#homeCategories');
- const supabase=await getSupabase();
- if(!pageRoot.isConnected)return;
  try{
+  const supabase=await getSupabase();
+  if(!pageRoot.isConnected)return;
   const [p,c,ads]=await Promise.all([products(),supabase.from('product_categories').select('id,name,slug,description,parent_id').eq('is_active',true).order('sort_order'),supabase.from('store_ads').select('id,title,image_path,target_url,alt_text,sort_order').eq('is_active',true).order('sort_order').order('updated_at',{ascending:false}).limit(10)]);
   if(!pageRoot.isConnected)return;
   if(c.error)throw c.error;
