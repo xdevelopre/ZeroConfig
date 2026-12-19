@@ -42,6 +42,9 @@ try {
   assert.ok(Math.abs(mobileAiFrame.width - mobileAiFrame.viewportWidth) < 2 && Math.abs(mobileAiFrame.height - mobileAiFrame.viewportHeight) < 2, "AI page must fill the mobile viewport");
   await page.locator("#dzShoppingAssistantProducts .dz-shopping-ai-product").first().waitFor({ state: "visible", timeout: 30000 });
   await page.route("https://digizero-shopping-assistant.limochat-ai.workers.dev/chat", async route => {
+    if (route.request().method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "https://xdevelopre.github.io", "access-control-allow-methods": "POST, GET, OPTIONS", "access-control-allow-headers": "content-type" } });
+    }
     await new Promise(resolve => setTimeout(resolve, 900));
     await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "https://xdevelopre.github.io" }, body: JSON.stringify({ reply: "پیشنهادها بررسی شدند.", recommended_slugs: [] }) });
   });
@@ -49,6 +52,7 @@ try {
   await page.locator("#dzShoppingAssistantForm button[type='submit']").click();
   await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "visible", timeout: 5000 });
   await page.locator(".dz-shopping-ai-thinking").waitFor({ state: "hidden", timeout: 10000 });
+  await page.getByText("پیشنهادها بررسی شدند.").waitFor({ state: "visible", timeout: 5000 });
   await page.locator(".dz-shopping-ai-close").click();
 
   // Category root icons open a dedicated subcategory page.
