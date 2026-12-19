@@ -1106,14 +1106,14 @@ async function init_catalog(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s);
  const params=new URLSearchParams(location.search),categoryId=params.get('category'),quickUseCase=params.get('usecase');
  $('#q').value=params.get('q')||'';
- let all=[],categoryName='';
+ let all=[],categoryName='',matchingCategoryIds=[];
  try{
   const [productsResult,categoriesResult]=await Promise.all([products(),supabase.from('product_categories').select('id,name,description,parent_id').eq('is_active',true)]);
   all=productsResult;
   if(categoriesResult.error)throw categoriesResult.error;
   const allCategories=categoriesResult.data||[];
   const category=allCategories.find(x=>x.id===categoryId);
-  const matchingCategoryIds=category&&!category.parent_id?[category.id,...allCategories.filter(x=>x.parent_id===category.id).map(x=>x.id)]:[categoryId];
+  matchingCategoryIds=category&&!category.parent_id?[category.id,...allCategories.filter(x=>x.parent_id===category.id).map(x=>x.id)]:[categoryId];
   if(category){categoryName=category.name;zcRecordBrowse('categories',category.id);if(category.parent_id)zcRecordBrowse('categories',category.parent_id);$('#catalogTitle').textContent=category.name;$('#catalogDescription').textContent=category.description||'پلن‌های فعال این دسته';}
   else if(quickUseCase==='gaming'){$('#catalogTitle').textContent='سرویس‌های مناسب گیمینگ';$('#catalogDescription').textContent='محصولات مرتبط با بازی و تأخیر کمتر';}
   else{$('#catalogTitle').textContent='محصولات دیجی زیرو';$('#catalogDescription').textContent='همه سرویس‌های فعال، بدون فیلترهای اضافی';}
