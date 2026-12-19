@@ -606,6 +606,9 @@ function zcRankViewed(items,kind){
   return y.count-x.count||y.last-x.last;
  });
 }
+window.zcReadBrowseHistory=zcReadBrowseHistory;
+window.zcRecordBrowse=zcRecordBrowse;
+window.zcRankViewed=zcRankViewed;
 
 let zcVisitorIdCache=null;
 function zcVisitorId(){
