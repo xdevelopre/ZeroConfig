@@ -398,14 +398,93 @@ button:active,.btn:active,.icon-btn:active{transform:translateY(1px) scale(.975)
  #homeCategories .dz-category-tile-image,.category-round-image{width:74px;height:74px}
 }
 </style>
-</head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
+<style id="dz-final-marketplace-ui">
+@media(max-width:720px){
+ nav.mobile-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:1fr!important;grid-auto-flow:column!important;align-items:center!important;justify-content:stretch!important;gap:0!important;flex-wrap:nowrap!important;width:100%!important;min-height:62px;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important}
+ nav.mobile-nav>a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;width:100%!important;padding:2px 0!important;white-space:nowrap!important;overflow:hidden}
+ nav.mobile-nav .nav-icon{display:grid!important;place-items:center!important;width:100%!important;height:27px!important;margin:0!important}
+ nav.mobile-nav .nav-icon .nav-svg{width:21px!important;height:21px!important}
+ nav.mobile-nav small{display:block!important;max-width:100%;font-size:clamp(8px,2.1vw,10px)!important;line-height:1.2!important}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:721px){nav.mobile-nav{display:none!important}}
+#homeBanner.home-banner-ad{display:block!important;width:100%;margin:16px 0 24px;border-radius:20px!important;overflow:hidden!important;background:#fff!important}
+#homeBanner .home-ad-rotator{position:relative;width:100%;aspect-ratio:16/9!important;min-height:190px;max-height:680px;overflow:hidden;border-radius:inherit;background:#f7f8fa}
+#homeBanner .home-ad-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
+#homeBanner .home-ad-slide .home-ad-image{display:block;width:100%!important;height:100%!important;aspect-ratio:unset!important;object-fit:contain!important;object-position:center!important;background:#fff!important}
+#homeBanner .home-ad-caption{position:absolute!important;inset:auto 0 0!important;min-height:48px;padding:10px 15px!important;background:linear-gradient(transparent,rgba(13,19,30,.76))!important;color:#fff!important}
+#homeBanner .home-ad-dots{display:none!important}
+#homeBanner .home-ad-count{position:absolute;z-index:5;top:12px;left:12px;padding:5px 9px;border-radius:20px;background:rgba(16,23,35,.58);color:#fff;font-size:10px;font-weight:800;direction:ltr}
+#homeBanner .home-ad-control{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(16,23,35,.5);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer}
+#homeBanner .home-ad-control-prev{left:12px}#homeBanner .home-ad-control-next{right:12px}
+@media(max-width:600px){#homeBanner.home-banner-ad{margin:10px 0 18px;border-radius:14px!important}#homeBanner .home-ad-rotator{min-height:160px;max-height:260px;aspect-ratio:16/9!important}#homeBanner .home-ad-caption{min-height:40px;padding:7px 10px!important}#homeBanner .home-ad-caption b{font-size:10px}#homeBanner .home-ad-count{top:7px;left:7px;font-size:9px}#homeBanner .home-ad-control{width:30px;height:30px;font-size:20px}#homeBanner .home-ad-control-prev{left:7px}#homeBanner .home-ad-control-next{right:7px}}
+.category-screen-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(108px,1fr))!important;gap:22px 12px!important;align-items:start}
+.category-round-tile{display:flex!important;min-width:0;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:4px!important;border:0!important;background:transparent!important;text-align:center!important;text-decoration:none!important;color:#343a46!important}
+.category-round-image{display:block!important;width:86px!important;height:86px!important;overflow:hidden;border-radius:50%!important;background:#f2f4f7!important}
+.category-round-image .dz-category-art{display:block;width:100%;height:100%}
+.category-round-tile b{display:block;font-size:11px!important;line-height:1.6!important;font-weight:750!important;max-width:100%}
+.category-round-tile:focus-visible .category-round-image{outline:3px solid #e60012;outline-offset:3px}
+@media(max-width:720px){.category-screen-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 5px!important}.category-round-image{width:min(19vw,78px)!important;height:min(19vw,78px)!important}.category-round-tile b{font-size:9px!important}}
+.dz-product-chat-button{width:100%;min-height:42px;margin:9px 0 3px;border:1px solid #ddd7ff;border-radius:12px;background:linear-gradient(100deg,#f7f3ff,#eef4ff);color:#5d4cb1;font-size:12px;font-weight:850;cursor:pointer}
+.dz-store-chat-shell{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:12px;min-height:520px}
+.dz-store-chat-list,.dz-store-chat-thread{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dz-store-chat-list{display:flex;flex-direction:column}
+.dz-store-chat-list-head,.dz-store-chat-thread-head{padding:14px 15px;border-bottom:1px solid #edf0f4}
+.dz-store-chat-list-head b,.dz-store-chat-thread-head b{font-size:13px}
+.dz-store-chat-list-head small,.dz-store-chat-thread-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.dz-store-chat-list-items{overflow:auto;max-height:580px}
+.dz-store-chat-list-item{display:flex;width:100%;align-items:center;gap:10px;padding:12px;border:0;border-bottom:1px solid #f1f2f5;background:#fff;text-align:right;cursor:pointer}
+.dz-store-chat-list-item.active{background:#f5f2ff}
+.dz-store-chat-avatar{width:38px;height:38px;flex:none;border-radius:13px;background:linear-gradient(145deg,#eee7ff,#e6f0ff);display:grid;place-items:center;color:#6252b5;font-size:16px;font-weight:900}
+.dz-store-chat-list-copy{min-width:0;flex:1}
+.dz-store-chat-list-copy b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-store-chat-list-copy small{display:block;margin-top:3px;color:#8a919c;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-store-chat-list-time{font-size:8px;color:#9aa0aa;white-space:nowrap}
+.dz-store-chat-thread{display:flex;flex-direction:column;min-height:520px}
+.dz-store-chat-thread-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dz-store-chat-thread-head a{font-size:10px;color:var(--red)}
+.dz-store-chat-messages{display:flex;flex:1;flex-direction:column;gap:9px;min-height:280px;max-height:480px;overflow:auto;padding:16px;background:linear-gradient(180deg,#fafbfe,#f7f8fb)}
+.dz-store-chat-message{max-width:min(82%,540px);padding:10px 12px;border-radius:14px 14px 4px 14px;background:#fff;border:1px solid #edf0f4;box-shadow:0 2px 6px rgba(20,30,50,.03);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.9}
+.dz-store-chat-message.mine{align-self:flex-end;border-color:#e4dcff;background:#f0ecff;border-radius:14px 14px 14px 4px}
+.dz-store-chat-message time{display:block;margin-top:5px;text-align:left;color:#949ba6;font-size:8px;direction:ltr}
+.dz-store-chat-compose{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid #edf0f4;background:#fff}
+.dz-store-chat-compose textarea{flex:1;min-width:0;min-height:42px;max-height:105px;resize:vertical;border:1px solid #e3e7ed;border-radius:12px;padding:9px 11px;font-size:11px;outline:none}
+.dz-store-chat-compose button{min-width:68px;min-height:42px;border:0;border-radius:11px;background:#6955c6;color:#fff;font-size:11px;font-weight:800}
+.dz-store-chat-empty{display:grid;place-items:center;flex:1;padding:30px;text-align:center;color:#9299a5;font-size:11px;line-height:2}
+@media(max-width:720px){.dz-store-chat-shell{grid-template-columns:1fr;min-height:0}.dz-store-chat-list-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}.dz-store-chat-list-item{padding:9px;min-width:0}.dz-store-chat-thread{min-height:420px}.dz-store-chat-messages{min-height:230px;max-height:42vh}}
+#dzShoppingAssistantRoot{position:relative;z-index:80}
+#dzShoppingAssistantFab{position:fixed;right:22px;bottom:22px;z-index:80;width:64px;height:64px;border:1px solid #e7e1ff;border-radius:50%;background:linear-gradient(145deg,#fff,#f6f1ff);box-shadow:0 10px 30px rgba(91,70,180,.23),0 0 0 5px rgba(142,116,231,.08);display:grid;place-items:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#dzShoppingAssistantFab:hover{transform:translateY(-3px) scale(1.03)}
+#dzShoppingAssistantFab svg{width:34px;height:34px}
+.dz-shopping-ai-panel{position:fixed;right:22px;bottom:98px;z-index:81;width:min(410px,calc(100vw - 24px));height:min(640px,calc(100dvh - 125px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #e8e4f6;border-radius:22px;background:#fff;box-shadow:0 22px 65px rgba(22,28,49,.24)}
+.dz-shopping-ai-panel[hidden]{display:none!important}
+.dz-shopping-ai-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(115deg,#5141a9,#5a72d5);color:#fff}
+.dz-shopping-ai-head-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.4)}
+.dz-shopping-ai-head-mark svg{width:25px;height:25px}
+.dz-shopping-ai-head-copy{flex:1;min-width:0}.dz-shopping-ai-head-copy b{display:block;font-size:12px}.dz-shopping-ai-head-copy small{display:block;font-size:9px;color:#e3e4ff;margin-top:2px}
+.dz-shopping-ai-close{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+.dz-shopping-ai-body{flex:1;min-height:0;overflow:auto;padding:13px;background:linear-gradient(180deg,#fbfaff,#f6f8ff)}
+.dz-shopping-ai-message{max-width:92%;margin:0 0 10px;padding:10px 12px;border:1px solid #ebe8f6;border-radius:14px 14px 14px 4px;background:#fff;color:#343747;font-size:11px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.dz-shopping-ai-message.user{margin-right:auto;border-color:#e1e7ff;background:#edf1ff;border-radius:14px 14px 4px 14px}
+.dz-shopping-ai-typing{color:#7770a6;font-size:10px;padding:5px 8px}
+.dz-shopping-ai-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.dz-shopping-ai-chip{padding:7px 9px;border:1px solid #e5e0f6;border-radius:18px;background:#fff;color:#6656b3;font-size:9px}
+.dz-shopping-ai-products{display:grid;gap:7px;margin:9px 0}
+.dz-shopping-ai-product{display:flex;align-items:center;gap:9px;min-width:0;padding:8px;border:1px solid #e9e7f2;border-radius:12px;background:#fff;color:inherit;text-decoration:none}
+.dz-shopping-ai-product img{width:48px;height:48px;flex:none;border-radius:8px;object-fit:contain;background:#f5f6f8}
+.dz-shopping-ai-product-copy{display:grid;gap:4px;min-width:0;flex:1}.dz-shopping-ai-product-copy b{font-size:10px;line-height:1.6}.dz-shopping-ai-product-copy small{font-size:9px;color:#737b8a}
+.dz-shopping-ai-form{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid #eeedf3;background:#fff}
+.dz-shopping-ai-form textarea{flex:1;min-width:0;max-height:100px;min-height:42px;resize:vertical;border:1px solid #e2e4ec;border-radius:12px;padding:9px 10px;font-size:11px;outline:none}
+.dz-shopping-ai-form button{width:43px;height:42px;border:0;border-radius:12px;background:#6955c6;color:#fff;font-size:19px}
+@media(max-width:720px){#dzShoppingAssistantFab{right:14px;bottom:86px;width:57px;height:57px}.dz-shopping-ai-panel{right:10px;bottom:151px;width:calc(100vw - 20px);height:min(610px,calc(100dvh - 174px));border-radius:19px}}
+</style></head><body><div data-shell-header></div><div id="app"></div><div id="page-templates" hidden aria-hidden="true"><template id="page-index"><main class="container page page-home">
 <section class="home-status"><span>اتصال و وضعیت سرویس‌ها</span><span class="status-ok"><i class="status-dot"></i> وضعیت سفارش‌ها قابل پیگیری است</span></section>
 <header class="storefront-heading"><h1>فروشگاه دیجی زیرو</h1><p>انتخاب و خرید سرویس‌های دیجیتال</p></header>
 <section class="home-banner home-ad-strip" id="homeBanner" aria-label="تبلیغات" hidden></section>
 
 
 
-<section class="home-offer home-section personal-recommendations"><div class="offer-heading"><div><b>پیشنهاد کالاها برای شما</b><small id="homeProductRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال آماده‌سازی پیشنهادها…</div></div></section><section class="home-section home-personal-category-section"><div class="offer-heading"><div><b>دسته‌بندی‌های پیشنهادی</b><small id="homeCategoryRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=categories">همه دسته‌بندی‌ها ←</a></div><div id="homeRecommendedCategories" class="home-recommended-categories"><span class="empty">در حال آماده‌سازی…</span></div></section>
+<section class="home-offer home-section personal-recommendations"><div class="offer-heading"><div><b>پیشنهاد کالاها برای شما</b><small id="homeProductRecommendationHint">بر اساس بازدیدهای شما</small></div><a href="index.html?page=catalog">مشاهده همه ←</a></div><div class="offer-products" id="featured"><div class="empty">در حال آماده‌سازی پیشنهادها…</div></div></section><section class="home-section home-category-shortcut"><div class="offer-heading"><div><b>دسته‌بندی فروشگاه</b><small>انتخاب گروه کالا و مشاهده زیر‌دسته‌ها</small></div><a href="index.html?page=categories">مشاهده همه دسته‌بندی‌ها ←</a></div></section>
 
 </main></template>
 <template id="page-categories"><main class="container page page-categories"><header class="category-screen-heading"><div class="category-heading-brand"><img class="zc-brand-logo" src="./assets/digi-zero-logo.webp?v=20261218-4" onerror="this.onerror=null;this.src=&quot;./assets/digi-zero-logo.png?v=20261218-4&quot;" alt="Digi Zero"><div><h1>دسته‌بندی‌ها</h1><p>انتخاب سرویس مورد نظر</p></div></div><a class="category-back" href="index.html" aria-label="بازگشت به خانه">←</a></header><div class="category-screen-list" id="categoryList"><div class="empty">در حال دریافت دسته‌بندی‌ها…</div></div></main></template>
@@ -525,22 +604,28 @@ function createZcSupabaseClient(createClient){
 async function getSupabase(){
  if(!supabasePromise){
   supabasePromise=(async()=>{
-   const cdns=[
-    'https://esm.sh/@supabase/supabase-js@2.49.1?bundle',
-    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm'
-   ];
+   const existing=window.supabase?.createClient;
+   if(typeof existing==='function')return createZcSupabaseClient(existing);
+   const cdns=['https://esm.sh/@supabase/supabase-js@2.49.1?bundle','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm','https://cdn.skypack.dev/@supabase/supabase-js@2.49.1'];
    let lastError=null;
    for(const url of cdns){
-    try{
-     const sdk=await import(url);
-     if(typeof sdk.createClient!=='function')throw new Error('Supabase SDK entry point is unavailable');
-     return createZcSupabaseClient(sdk.createClient);
-    }catch(error){
-     lastError=error;
-     console.warn('Supabase SDK CDN unavailable:',url,error?.message||error);
-    }
+    try{const sdk=await import(url),create=sdk.createClient||sdk.default?.createClient;if(typeof create!=='function')throw new Error('Supabase SDK entry point is unavailable');return createZcSupabaseClient(create)}
+    catch(error){lastError=error;console.warn('Supabase SDK ESM CDN unavailable:',url,error?.message||error)}
    }
-   throw new Error('کتابخانه اتصال از دو مسیر بارگیری نشد. اینترنت را بررسی و دوباره تلاش کنید.');
+   const scriptCdn=['https://unpkg.com/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js'];
+   for(const url of scriptCdn){
+    try{
+     await new Promise((resolve,reject)=>{
+      const script=document.createElement('script'),timeout=window.setTimeout(()=>{script.remove();reject(new Error('SDK script load timeout'))},14000);
+      script.src=url;script.async=true;script.crossOrigin='anonymous';
+      script.onload=()=>{window.clearTimeout(timeout);typeof window.supabase?.createClient==='function'?resolve():reject(new Error('UMD SDK did not expose createClient'))};
+      script.onerror=()=>{window.clearTimeout(timeout);script.remove();reject(new Error('SDK script download failed'))};
+      document.head.appendChild(script);
+     });
+     return createZcSupabaseClient(window.supabase.createClient);
+    }catch(error){lastError=error;console.warn('Supabase SDK UMD CDN unavailable:',url,error?.message||error)}
+   }
+   throw new Error('کتابخانه اتصال از چند مسیر بارگیری نشد. اینترنت یا مسدودکننده‌های شبکه را بررسی و دوباره تلاش کنید.');
   })().catch(error=>{supabasePromise=null;throw error});
  }
  return supabasePromise;
@@ -795,17 +880,6 @@ async function init_index(){
   const chosen=viewedProducts.length?viewedProducts.slice(0,3):(p.filter(x=>x.featured).slice(0,3).length?p.filter(x=>x.featured).slice(0,3):p.slice(0,3));
   const productHint=pageRoot.querySelector('#homeProductRecommendationHint');
   if(productHint)productHint.textContent=viewedProducts.length?'بر اساس کالاهایی که بیشتر دیده‌ای':'پیشنهادهای منتخب برای شروع خرید';
-  const viewedCategories=zcRankViewed(categories,'categories');
-  const categoryProductCounts=new Map();
-  p.forEach(item=>{if(item.category_id)categoryProductCounts.set(item.category_id,(categoryProductCounts.get(item.category_id)||0)+1)});
-  const categorySuggestions=(viewedCategories.length?viewedCategories:rootCategories.slice().sort((a,b)=>{
-   const count=category=>categoryProductCounts.get(category.id)||categories.filter(child=>child.parent_id===category.id).reduce((sum,child)=>sum+(categoryProductCounts.get(child.id)||0),0);
-   return count(b)-count(a);
-  })).slice(0,6);
-  const categoryHint=pageRoot.querySelector('#homeCategoryRecommendationHint');
-  if(categoryHint)categoryHint.textContent=viewedCategories.length?'بر اساس دسته‌بندی‌هایی که بازدید کرده‌ای':'دسته‌های پیشنهادی برای شروع';
-  const categorySuggestionsNode=pageRoot.querySelector('#homeRecommendedCategories');
-  if(categorySuggestionsNode)categorySuggestionsNode.innerHTML=categorySuggestions.map(category=>'<a class="home-recommended-category" href="index.html?page=catalog&category='+encodeURIComponent(category.id)+'">'+escapeHtml(category.name)+'<span>مشاهده ←</span></a>').join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
   const activeAds=ads.data||[];
   if(activeAds.length&&bannerNode){
    bannerNode.hidden=false;
@@ -816,12 +890,10 @@ async function init_index(){
     const label='تبلیغ '+(index+1)+' از '+activeAds.length+': '+String(ad.title||'');
     return '<a class="home-ad-link home-ad-slide'+(index===0?' is-active':'')+'" data-home-ad-slide href="'+escapeHtml(target)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+escapeHtml(label)+'" aria-hidden="'+(index===0?'false':'true')+'" tabindex="'+(index===0?'0':'-1')+'"><img class="home-ad-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(ad.alt_text||ad.title)+'" loading="'+(index===0?'eager':'lazy')+'"><span class="home-ad-caption"><small>تبلیغات</small><b>'+escapeHtml(ad.title)+'</b><i>مشاهده ←</i></span></a>';
    }).join('');
-   const dotMarkup=activeAds.length>1?'<div class="home-ad-dots" role="group" aria-label="انتخاب تبلیغ">'+activeAds.map((ad,index)=>'<button class="home-ad-dot'+(index===0?' is-active':'')+'" type="button" data-home-ad-index="'+index+'" aria-label="نمایش تبلیغ '+(index+1)+'" aria-pressed="'+(index===0?'true':'false')+'"></button>').join('')+'</div>':'';
-   bannerNode.classList.add('home-banner-ad');
-   bannerNode.classList.remove('home-banner-ad-empty');
-   bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+dotMarkup+'</div>';
+   const controlsMarkup=activeAds.length>1?'<button class="home-ad-control home-ad-control-prev" type="button" data-home-ad-step="-1" aria-label="تبلیغ قبلی">‹</button><button class="home-ad-control home-ad-control-next" type="button" data-home-ad-step="1" aria-label="تبلیغ بعدی">›</button>':'';
+   bannerNode.classList.add('home-banner-ad');bannerNode.classList.remove('home-banner-ad-empty');
+   bannerNode.innerHTML='<div class="home-ad-rotator" data-home-ad-rotator>'+slideMarkup+'<span class="home-ad-count" data-home-ad-count>'+fa(1)+' / '+fa(activeAds.length)+'</span>'+controlsMarkup+'</div>';
    const slideNodes=[...bannerNode.querySelectorAll('[data-home-ad-slide]')];
-   const dotNodes=[...bannerNode.querySelectorAll('[data-home-ad-index]')];
    let activeIndex=0;
    let rotationTimer=null;
    const activateAd=(nextIndex)=>{
@@ -833,11 +905,8 @@ async function init_index(){
      slide.setAttribute('aria-hidden',String(!active));
      slide.tabIndex=active?0:-1;
     });
-    dotNodes.forEach((dot,index)=>{
-     const active=index===activeIndex;
-     dot.classList.toggle('is-active',active);
-     dot.setAttribute('aria-pressed',String(active));
-    });
+    const counter=bannerNode.querySelector('[data-home-ad-count]');
+    if(counter)counter.textContent=fa(activeIndex+1)+' / '+fa(slideNodes.length);
    };
    const restartRotation=()=>{
     if(rotationTimer!==null)window.clearInterval(rotationTimer);
@@ -852,8 +921,8 @@ async function init_index(){
      activateAd(activeIndex+1);
     },5000);
    };
-   dotNodes.forEach((dot,index)=>dot.addEventListener('click',()=>{
-    activateAd(index);
+   bannerNode.querySelectorAll('[data-home-ad-step]').forEach(button=>button.addEventListener('click',()=>{
+    activateAd(activeIndex+Number(button.dataset.homeAdStep||0));
     restartRotation();
    }));
    restartRotation();
@@ -878,31 +947,35 @@ async function init_index(){
 }
 
 async function init_categories(){
- const root=document.querySelector('#categoryList');
- if(!root)return;
+ const root=document.querySelector('#categoryList');if(!root)return;
  try{
   const supabase=await getSupabase();
-  const {data,error}=await supabase.from('product_categories').select('id,name,slug,parent_id').eq('is_active',true).order('sort_order');
+  const {data,error}=await supabase.from('product_categories').select('id,name,slug,parent_id').eq('is_active',true).order('sort_order').order('name');
   if(error)throw error;
-  const all=data||[],roots=all.filter(c=>!c.parent_id);
-  document.getElementById('categoryScreenChildren')?.remove();
-  const children=document.createElement('section');
-  children.className='home-category-children';children.id='categoryScreenChildren';children.hidden=true;root.after(children);
-  root.innerHTML=roots.map(c=>'<button type="button" class="category-round-tile" data-category-root="'+c.id+'" aria-expanded="false"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></button>').join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
-  root.addEventListener('click',event=>{
-   const button=event.target.closest('[data-category-root]');if(!button||!root.contains(button))return;
-   const id=button.dataset.categoryRoot;zcRecordBrowse('categories',id);
-   const wasOpen=button.getAttribute('aria-expanded')==='true';root.querySelectorAll('[data-category-root]').forEach(item=>item.setAttribute('aria-expanded','false'));
-   if(wasOpen){children.hidden=true;children.innerHTML='';return}
-   const parent=all.find(item=>item.id===id),items=all.filter(item=>item.parent_id===id);button.setAttribute('aria-expanded','true');
-   children.innerHTML='<div class="home-category-children-head"><b>'+escapeHtml(parent?.name||'زیر‌دسته‌ها')+'</b><a href="index.html?page=catalog&category='+encodeURIComponent(id)+'">مشاهده همه کالاها ←</a></div><div class="home-category-children-grid">'+items.map(item=>'<a class="dz-subcategory-tile" href="index.html?page=catalog&category='+encodeURIComponent(item.id)+'"><span class="dz-subcategory-image" aria-hidden="true">'+categoryArtMarkup(item.slug,item.name)+'</span><b>'+escapeHtml(item.name)+'</b></a>').join('')+'</div>';children.hidden=!items.length;
-  });
- }catch(error){
-  console.error('Categories failed:',error);
-  const networkFailure=error instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(String(error?.message||''));
-  showZcRetry(root,networkFailure?'اتصال به سرویس دسته‌بندی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'دریافت دسته‌بندی‌ها ناموفق بود. دوباره تلاش کن.',()=>init_categories());
- }
-}async function init_catalog(){
+  const all=data||[],roots=all.filter(c=>!c.parent_id),params=new URLSearchParams(location.search),selectedId=params.get('category'),selected=all.find(c=>c.id===selectedId);
+  const heading=document.querySelector('.category-heading-brand h1'),subtitle=document.querySelector('.category-heading-brand p'),back=document.querySelector('.category-back');
+  if(selected&&selected.parent_id){location.href='index.html?page=catalog&category='+encodeURIComponent(selected.id);return}
+  if(selected){
+   zcRecordBrowse('categories',selected.id);
+   const children=all.filter(c=>c.parent_id===selected.id);
+   if(heading)heading.textContent=selected.name;
+   if(subtitle)subtitle.textContent=children.length?'زیر‌دسته‌های '+selected.name:'کالاهای '+selected.name;
+   if(back)back.href='index.html?page=categories';
+   if(!children.length){location.href='index.html?page=catalog&category='+encodeURIComponent(selected.id);return}
+   root.setAttribute('aria-label','زیر‌دسته‌های '+selected.name);
+   root.innerHTML=children.map(c=>'<a class="category-round-tile" href="index.html?page=catalog&category='+encodeURIComponent(c.id)+'" aria-label="'+escapeHtml(c.name)+'"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></a>').join('');
+  }else{
+   if(heading)heading.textContent='دسته‌بندی‌ها';if(subtitle)subtitle.textContent='یک گروه کالا را انتخاب کن';if(back)back.href='index.html';
+   root.setAttribute('aria-label','دسته‌بندی‌های اصلی فروشگاه');
+   root.innerHTML=roots.map(c=>{
+    const childCount=all.filter(child=>child.parent_id===c.id).length;
+    const href=childCount?'index.html?page=categories&category='+encodeURIComponent(c.id):'index.html?page=catalog&category='+encodeURIComponent(c.id);
+    return '<a class="category-round-tile" href="'+href+'" aria-label="'+escapeHtml(c.name)+'"><span class="category-round-image" aria-hidden="true">'+categoryArtMarkup(c.slug,c.name)+'</span><b>'+escapeHtml(c.name)+'</b></a>';
+   }).join('')||'<div class="empty">هنوز دسته‌بندی فعالی ثبت نشده است.</div>';
+  }
+ }catch(error){console.error('Categories failed:',error);const networkFailure=error instanceof TypeError||/network|fetch|timeout|connection|بارگیری/i.test(String(error?.message||''));showZcRetry(root,networkFailure?'اتصال به سرویس دسته‌بندی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.':'دریافت دسته‌بندی‌ها ناموفق بود. دوباره تلاش کن.',()=>init_categories())}
+}
+async function init_catalog(){
  const supabase=await getSupabase(),$=s=>document.querySelector(s);
  const params=new URLSearchParams(location.search),categoryId=params.get('category'),quickUseCase=params.get('usecase');
  $('#q').value=params.get('q')||'';
