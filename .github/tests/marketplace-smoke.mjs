@@ -18,7 +18,7 @@ try {
     releaseCheckUrl.searchParams.set("dz-release-check", "20261219-cors-categories-v3");
     await page.goto(releaseCheckUrl.href, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null);
     const marker = await page.locator('meta[name="dz-release"]').getAttribute("content").catch(() => "");
-    if (marker === "2026.12.19-marketplace-ai-cors-categories-v3") { published = true; break; }
+    if (marker === "2026.12.19-marketplace-ai-cors-categories-v4") { published = true; break; }
     await page.waitForTimeout(5000);
   }
   assert.ok(published, "New marketplace release was not published to GitHub Pages");
