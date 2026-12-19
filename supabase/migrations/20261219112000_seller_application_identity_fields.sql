@@ -12,7 +12,7 @@ declare
   v_remainder integer;
   v_check integer;
 begin
-  if p_value !~ '^[0-9]{10}$' or p_value ~ '^([0-9])\\1{9}$' then
+  if p_value !~ '^[0-9]{10}$' or p_value ~ '^([0-9])\1{9}$' then
     return false;
   end if;
   v_sum :=
