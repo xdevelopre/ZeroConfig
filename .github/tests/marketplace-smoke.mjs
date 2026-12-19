@@ -6,7 +6,9 @@ const assistantHealth = "https://digizero-shopping-assistant.limochat-ai.workers
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 const pageErrors = [];
+const consoleErrors = [];
 page.on("pageerror", error => pageErrors.push(error.message));
+page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
 
 try {
   // Pages deploy and browser smoke run independently on push; refresh until the new release marker is live.
@@ -78,7 +80,7 @@ try {
     itemsText: document.querySelector("#items")?.innerText?.slice(0, 500),
     pageText: document.querySelector("#app")?.innerText?.slice(0, 900)
   }));
-  assert.ok(populatedChildDebug.cards > 0, "Selected VLESS subcategory must show its products: " + JSON.stringify(populatedChildDebug));
+  assert.ok(populatedChildDebug.cards > 0, "Selected VLESS subcategory must show its products: " + JSON.stringify({ ...populatedChildDebug, consoleErrors }));
 
   // Home has product recommendations but no category logo grid.
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
