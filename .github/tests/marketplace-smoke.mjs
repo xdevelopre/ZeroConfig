@@ -136,27 +136,39 @@ try {
   assert.ok(Math.abs(desktopAiFrame.width - desktopAiFrame.viewportWidth) < 2 && Math.abs(desktopAiFrame.height - desktopAiFrame.viewportHeight) < 2, "AI page must fill the desktop viewport");
   await page.locator(".dz-shopping-ai-close").click();
 
-  // Worker health only; no model inference tokens are consumed in CI.
+  // The browser interaction above already performs one real model inference.
+  // Verify service health and the CORS allowlist here without a duplicate AI request.
   const healthResponse = await fetch(assistantHealth);
   assert.equal(healthResponse.status, 200, "Shopping assistant Worker health endpoint should return HTTP 200");
   const health = await healthResponse.json();
   assert.equal(health.service, "digizero-shopping-assistant");
-  const liveChatResponse = await fetch(assistantHealth.replace("/health", "/chat"), {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      message: "سلام، از کاتالوگ چه محصولی برای تست پیشنهاد می‌کنی؟",
-      history: [],
-      products: [{ slug: "dz-smoke-product", title: "محصول آزمایشی دیجی زیرو", description: "محصول نمونه برای بررسی ارتباط دستیار", price: "رایگان", type: "digital", stock: "موجود", category: "آزمایشی" }]
-    })
+
+  const chatEndpoint = assistantHealth.replace("/health", "/chat");
+  const allowedPreflight = await fetch(chatEndpoint, {
+    method: "OPTIONS",
+    headers: {
+      "Origin": "https://xdevelopre.github.io",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
   });
-  assert.equal(liveChatResponse.status, 200, "Live shopping assistant Worker chat endpoint should return HTTP 200");
-  const liveChat = await liveChatResponse.json();
-  assert.ok(typeof liveChat.reply === "string" && liveChat.reply.trim().length > 0, "Live shopping assistant Worker should return a non-empty answer");
-  assert.ok(Array.isArray(liveChat.recommended_slugs), "Live shopping assistant Worker should return a recommendations array");
+  assert.equal(allowedPreflight.status, 204, "Allowed storefront CORS preflight should return HTTP 204");
+  assert.equal(allowedPreflight.headers.get("access-control-allow-origin"), "https://xdevelopre.github.io");
+
+  const blockedPreflight = await fetch(chatEndpoint, {
+    method: "OPTIONS",
+    headers: {
+      "Origin": "https://untrusted.example",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
+  });
+  assert.equal(blockedPreflight.status, 204, "Blocked CORS preflight still returns an empty OPTIONS response");
+  assert.notEqual(blockedPreflight.headers.get("access-control-allow-origin"), "https://untrusted.example",
+    "Untrusted origins must not receive Access-Control-Allow-Origin");
 
   assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur in the browser flows");
-  console.log("PASS: mobile layout, category routing, ad frame, product quantity, review composer, desktop layout, live catalog and Worker health.");
+  console.log("PASS: mobile layout, category routing, ad frame, product quantity, review composer, desktop layout, live catalog, Worker health and CORS.");
 } finally {
   await browser.close();
 }
