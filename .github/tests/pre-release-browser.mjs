@@ -63,8 +63,8 @@ assert.match(sellerSource, /p_national_id:nationalId/, 'Seller application must 
 assert.ok(adminHtml.includes('r.national_id'), 'Admin seller review must display the applicant national ID');
 assert.match(indexHtml, /zc_browse_history_v1/, 'Personalized recommendations must persist local browsing history');
 assert.match(indexHtml, /zcRankViewed\(p,'products'\)/, 'Home products must be ranked by actual product views');
-assert.match(indexHtml, /zcRankViewed\(categories,'categories'\)/, 'Home categories must be ranked by actual category views');
-assert.match(homeTemplate, /id="homeRecommendedCategories"/, 'Home must render personalized category recommendations');
+assert.match(indexHtml, /zcRecordBrowse\('categories'/, 'Category visits must be recorded for relevant browsing history');
+assert.match(homeTemplate, /homeProductRecommendationHint/, 'Home must explain its product recommendation source');
 assert.match(indexHtml, /stock_max/, 'Cart quantity must respect the product stock limit');
 assert.match(indexHtml, /product_reviews/);
 assert.match(indexHtml, /dz-product-highlights/);
